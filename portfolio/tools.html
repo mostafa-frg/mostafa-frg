@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#05060f">
-<meta name="description" content="A professional engineering tool library for networking, cybersecurity, SOC, Linux, Ubuntu, Kali Linux, Linux terminal, Bash scripting and development.">
+<meta name="description" content="Technical utilities for network engineering, cybersecurity, security operations, Linux administration, shell scripting and software development.">
 <meta name="robots" content="index,follow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://speed.cloudflare.com https://cloudflare-dns.com https://api.ipify.org https://api.macvendors.com https://crt.sh; form-action 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/refinement.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/evolve-theme.css">
@@ -20,15 +20,15 @@
 <main id="main-content">
 <section class="portal-hero"><div class="wrap">
 <div class="portal-kicker">EVOLVE / ENGINEERING TOOL LIBRARY</div>
-<div class="hero-row"><div><h1>One intelligence workspace.<br><em>Every technical workflow.</em></h1><p class="portal-lead">A practical library for network engineering, defensive security, SOC operations, Linux administration, Ubuntu, Kali Linux, Linux terminal and Bash scripting. Search by task, open a tool and get a clear result.</p></div>
+<div class="hero-row"><div><h1>Technical utilities.<br><em>Organized by discipline.</em></h1><p class="portal-lead">A searchable collection of utilities for network engineering, defensive security, security operations, Linux administration, Bash scripting and development. Select a category or search by task to find the relevant tool.</p></div>
 <div class="hero-stats"><div class="hero-stat"><strong id="heroToolTotal">—</strong><span>TOOLS</span></div><div class="hero-stat"><strong>10</strong><span>TOOL DOMAINS</span></div></div></div>
 <div class="portal-search"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="toolSearch">Search all tools</label><input id="toolSearch" type="search" placeholder="Search a tool, command, protocol or task…" autocomplete="off" aria-controls="toolGrid"><kbd>CTRL / ⌘ K</kbd></div>
 </div></section>
 <section class="portal-main"><div class="wrap directory-layout">
 <aside class="directory-sidebar" aria-label="Tool workspaces"><div class="sidebar-title">Browse workspaces</div><nav class="category-tabs" id="categoryTabs" aria-label="Filter tools"></nav><div class="sidebar-help"><strong>Processing is transparent</strong>Local analyzers stay in your browser. External lookups are labeled. Command builders generate text only; they never execute commands on your device.</div></aside>
 <div class="directory-content">
-<div class="directory-toolbar"><div><div class="eyebrow" id="categoryEyebrow">COMPLETE LIBRARY</div><h2 id="categoryTitle">All tools</h2><p id="directorySubhead">Choose a tool to open its dedicated workspace.</p></div><div class="directory-tools-meta"><span class="result-count" id="resultCount">Loading tools…</span><label class="sort-control">SORT <select id="toolSort" aria-label="Sort tools"><option value="featured">Recommended</option><option value="az">Name A–Z</option></select></label></div></div>
-<div class="guest-access-note"><span class="guest-status-dot" aria-hidden="true"></span><div><strong>PUBLIC TOOL LIBRARY</strong><span>Use browser tools and command builders without creating an account. Your inputs stay in your browser unless a tool clearly identifies an external lookup.</span></div><a href="auth.html">Sign in for workspace access →</a></div>
+<div class="directory-toolbar"><div><div class="eyebrow" id="categoryEyebrow">COMPLETE LIBRARY</div><h2 id="categoryTitle">All tools</h2><p id="directorySubhead">Select a tool to view its inputs, output and operating notes.</p></div><div class="directory-tools-meta"><span class="result-count" id="resultCount">Loading tools…</span><label class="sort-control">SORT <select id="toolSort" aria-label="Sort tools"><option value="featured">Recommended</option><option value="az">Name A–Z</option></select></label></div></div>
+<div class="guest-access-note"><span class="guest-status-dot" aria-hidden="true"></span><div><strong>PUBLIC TOOL LIBRARY</strong><span>Public tools are available without an account. Local tools process input in the browser; tools that use external services identify the provider.</span></div><a href="auth.html">Sign in for workspace access →</a></div>
 <div class="tool-directory-grid" id="toolGrid" aria-live="polite" aria-busy="false"></div>
 <div class="directory-empty" id="noTools" hidden><strong>No matching tools</strong><p>Try a broader search or select another workspace.</p><button type="button" id="clearToolSearch">Clear search</button></div>
 <div class="portal-note"><strong>Operational boundary.</strong> Browser tools analyze the data you provide. Command builders create reviewed command examples and do not execute them. Network lookups send only the necessary query to the named provider. Use scanning and diagnostic workflows only on systems you own or are authorized to assess.</div>

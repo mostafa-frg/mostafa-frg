@@ -1,0 +1,21 @@
+/* EVOLVE identity for every page: deep navy stage, blue + pink light.
+body.portal:not([data-theme=light]){--lime:#8fb4ff;--cyan:#ff6db4}
+   Light theme stays available through the theme switch on portal pages. */
+body.portal:not([data-theme=light]){--p-bg:#05060f;--p-surface:#0a0d1f;--p-surface-2:#101434;--p-ink:#eef2ff;--p-muted:#9aa8d4;--p-line:rgba(130,150,255,.2);--p-accent:#7aa8ff;--p-accent-2:#ff4fa8;--p-shadow:0 18px 50px rgba(0,0,0,.45);color-scheme:dark}
+body.portal:not([data-theme=light]){background:radial-gradient(ellipse 50% 40% at 0% 0%,rgba(30,110,255,.16),transparent 70%),radial-gradient(ellipse 45% 40% at 100% 12%,rgba(255,40,150,.13),transparent 70%),#05060f;background-attachment:fixed}
+body.portal:not([data-theme=light]) .top{background:linear-gradient(180deg,#080a1a,#05060f);border-bottom:1px solid var(--p-line)}
+body.portal:not([data-theme=light]) .brand{color:#fff}
+body.portal:not([data-theme=light]) .brand-mark{background:linear-gradient(145deg,#2f6bff,#8a4dff 55%,#ff4fa8);box-shadow:0 0 18px rgba(120,100,255,.45)}
+body.portal:not([data-theme=light]) .navlinks a.active,body.portal:not([data-theme=light]) .navlinks a:hover{background:rgba(110,140,255,.16);color:#fff}
+body.portal:not([data-theme=light]) .portal-hero:not(.evolve-hero){background:radial-gradient(ellipse at 85% 0%,rgba(255,40,150,.14),transparent 50%),radial-gradient(ellipse at 10% 90%,rgba(30,110,255,.16),transparent 55%),transparent}
+body.portal:not([data-theme=light]) h1 em{background:linear-gradient(95deg,#4d8dff,#b66bff 50%,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body.portal:not([data-theme=light]) .domain-card,body.portal:not([data-theme=light]) .quick-link,body.portal:not([data-theme=light]) .tool-card,body.portal:not([data-theme=light]) .hero-stat{background:linear-gradient(145deg,rgba(18,22,52,.82),rgba(8,10,26,.9));border-color:var(--p-line)}
+body.portal:not([data-theme=light]) .domain-card:hover,body.portal:not([data-theme=light]) .quick-link:hover,body.portal:not([data-theme=light]) .tool-card:hover{border-color:rgba(255,79,168,.55);box-shadow:0 0 0 1px rgba(255,79,168,.25),0 16px 50px rgba(60,80,255,.22)}
+body.portal:not([data-theme=light]) input,body.portal:not([data-theme=light]) select,body.portal:not([data-theme=light]) textarea{background:#080b1c;color:var(--p-ink);border-color:var(--p-line)}
+body.portal:not([data-theme=light]) :focus-visible{outline-color:#ff4fa8}
+body.portal:not([data-theme=light]) .portal-footer{background:#04050c;border-top:1px solid var(--p-line)}
+/* pages built on site.css only (auth, dashboard, 404, lab) */
+body:not(.portal){--bg:#05060f;--bg2:#0a0d1f;--panel:#0a0d1f;--ink:#eef2ff;--muted:#9aa8d4;--line:rgba(130,150,255,.2);--lime:#8fb4ff;--cyan:#ff6db4;background:radial-gradient(ellipse 50% 40% at 0% 0%,rgba(30,110,255,.16),transparent 70%),radial-gradient(ellipse 45% 40% at 100% 12%,rgba(255,40,150,.13),transparent 70%),#05060f;background-attachment:fixed}
+body:not(.portal) .top{background:linear-gradient(180deg,#080a1a,#05060f)}
+body:not(.portal) .brand-mark{background:linear-gradient(145deg,#2f6bff,#8a4dff 55%,#ff4fa8)}
+body:not(.portal) ::selection{background:#ff4fa8;color:#fff}

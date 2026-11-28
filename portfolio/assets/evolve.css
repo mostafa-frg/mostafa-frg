@@ -1,0 +1,41 @@
+/* EVOLVE hero: dark stage with blue + pink light, canvas fills the section */
+.portal .evolve-hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(100svh - 64px,860px);display:flex;align-items:center;padding:56px 0 48px;background:#04050d;color:#eef2ff;border-bottom:1px solid rgba(120,140,255,.16)}
+.portal .evolve-hero #evolveCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.2s ease}
+.portal .evolve-hero.ready #evolveCanvas{opacity:1}
+.portal .evolve-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 60% at 8% 70%,rgba(30,110,255,.30),transparent 70%),radial-gradient(ellipse 42% 58% at 96% 28%,rgba(255,40,150,.26),transparent 70%),radial-gradient(ellipse 30% 40% at 72% 50%,rgba(90,70,255,.14),transparent 70%)}
+.portal .evolve-hero.no-webgl .evolve-glow{background:radial-gradient(circle at 70% 50%,rgba(255,40,150,.35),transparent 45%),radial-gradient(circle at 40% 60%,rgba(30,110,255,.4),transparent 55%)}
+.portal .evolve-hero:after{display:none!important}
+.portal .evolve-content{position:relative;z-index:2;pointer-events:none}
+.portal .evolve-content a,.evolve-content input,.evolve-content button,.evolve-content .hero-stat{pointer-events:auto}
+.portal .evolve-hero .hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.portal .evolve-copy{max-width:640px}
+.portal .evolve-hero .portal-kicker{color:#8fb4ff;letter-spacing:.28em;text-shadow:0 0 18px rgba(60,130,255,.6)}
+.portal .evolve-hero h1{font-size:clamp(46px,7.2vw,104px);line-height:.98;letter-spacing:-.05em;color:#fff;margin:.2em 0 .3em;text-shadow:0 0 40px rgba(80,120,255,.35)}
+.portal .evolve-hero h1 em{font-style:normal;background:linear-gradient(95deg,#4d8dff 0%,#b66bff 50%,#ff3d9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(255,60,160,.35))}
+.portal .evolve-hero .portal-lead{color:#b9c4e6;max-width:560px}
+.portal .evolve-hero .portal-search{background:rgba(10,12,30,.62);border:1px solid rgba(130,150,255,.3);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.02),0 10px 50px rgba(30,70,255,.22);transition:border-color .25s,box-shadow .25s}
+.portal .evolve-hero .portal-search:focus-within{border-color:#ff4fa8;box-shadow:0 0 0 3px rgba(255,79,168,.18),0 10px 60px rgba(255,40,150,.25)}
+.portal .evolve-hero .portal-search input{color:#eef2ff}.evolve-hero .portal-search input::placeholder{color:#8a96bd}
+.portal .evolve-hero .portal-search kbd,.evolve-hero .search-icon{color:#9fb0e6;border-color:rgba(130,150,255,.3)}
+.portal .evolve-hero .public-access-hint{color:#9aa8d4}.evolve-hero .public-access-hint a{color:#ff7cc0}.evolve-hero .public-access-hint span{color:#4d8dff}
+.portal .evolve-hero .hero-stats{display:flex;gap:12px;flex-wrap:wrap}
+.portal .evolve-hero .hero-stat{background:rgba(10,12,30,.55);border:1px solid rgba(130,150,255,.24);backdrop-filter:blur(12px);min-width:130px}
+.portal .evolve-hero .hero-stat strong{color:#fff;background:linear-gradient(90deg,#6aa2ff,#ff6db4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.portal .evolve-hero .hero-stat span{color:#9aa8d4}
+/* header on the home page sits on the dark stage in both themes */
+body.evolve-home.portal .top{background:linear-gradient(180deg,#080a1a,#05060f);border-bottom:1px solid rgba(120,140,255,.18);--p-ink:#eef2ff}
+body.evolve-home.portal .top .brand,body.evolve-home.portal .top .navlinks a,body.evolve-home.portal .top .theme-switch,body.evolve-home.portal .top .menu{color:#dfe6ff}
+body.evolve-home.portal .top .brand-sub{color:#8fb4ff}
+body.evolve-home.portal .top .navlinks a:hover{color:#ff7cc0}
+@media(max-width:700px){.portal .evolve-hero{min-height:auto;padding:440px 0 36px;align-items:flex-end}.portal .evolve-hero #evolveCanvas{height:470px;bottom:auto}.portal .evolve-hero h1{font-size:clamp(40px,13vw,60px)}.portal .evolve-hero .hero-stat{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){.evolve-hero #evolveCanvas{transition:none}}
+.evolve-hero .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+body.evolve-home.portal .top .navlinks a{background:transparent;border-color:transparent}
+body.evolve-home.portal .top .navlinks a.active,body.evolve-home.portal .top .navlinks a[aria-current]{color:#fff;background:rgba(110,140,255,.18);border-color:rgba(130,150,255,.35)}
+body.evolve-home.portal .top .theme-switch,body.evolve-home.portal .top .palette-trigger{background:rgba(255,255,255,.05);border:1px solid rgba(130,150,255,.3);color:#dfe6ff}
+body.evolve-home.portal .top .theme-switch:hover,body.evolve-home.portal .top .palette-trigger:hover{border-color:#ff4fa8;color:#fff}
+.portal .evolve-hero .hero-stats{flex-direction:row;margin-top:4px}
+
+body.evolve-home.portal .top .menu{background:rgba(255,255,255,.05);border:1px solid rgba(130,150,255,.3);color:#dfe6ff}
+@media(max-width:1100px){.portal .evolve-copy{max-width:min(560px,52vw)}}@media(max-width:700px){.portal .evolve-copy{max-width:none}}

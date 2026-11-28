@@ -52,3 +52,18 @@ body:not(.portal) .field{background:#080b1c;color:#eef2ff;border-color:rgba(130,
 body:not(.portal) .btn.primary{background:linear-gradient(100deg,#326dff,#b34fff 55%,#ff4fa8);color:#fff}
 body:not(.portal) a{color:#a9c5ff}
 body:not(.portal) ::selection{background:#ff4fa8;color:#fff}
+
+
+/* EVOLVE primary section navigation */
+body.portal .top{position:sticky;top:0;z-index:80;backdrop-filter:blur(18px)}
+body.portal .nav{min-height:76px;gap:16px}
+body.portal .brand{flex-shrink:0}
+body.portal .navlinks{justify-content:flex-end;gap:3px;min-width:0}
+body.portal .navlinks a{position:relative;white-space:nowrap;padding:11px 10px;border:1px solid transparent;border-radius:8px;font-size:12px;letter-spacing:.005em}
+body.portal .navlinks a:hover{background:var(--p-surface-2);border-color:var(--p-line);color:var(--p-ink)}
+body.portal .navlinks a.active{background:color-mix(in srgb,var(--p-accent) 10%,var(--p-surface));border-color:color-mix(in srgb,var(--p-accent) 30%,var(--p-line));color:var(--p-accent)}
+body.portal .navlinks a.active:after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;background:var(--p-accent)}
+body.portal .nav-actions{flex-shrink:0}
+@media(min-width:1181px){body.portal .navlinks{flex:1 1 auto}body.portal .brand-sub{display:none}}
+@media(min-width:851px) and (max-width:1180px){body.portal .nav{row-gap:8px}body.portal .navlinks{justify-content:center;gap:5px}body.portal .navlinks a{padding:9px 12px}}
+@media(max-width:850px){body.portal .nav{min-height:68px}body.portal .navlinks{gap:4px}body.portal .navlinks a{border-radius:8px}body.portal .navlinks a.active:after{left:12px;right:auto;width:22px;bottom:5px}}

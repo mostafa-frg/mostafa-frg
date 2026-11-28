@@ -19,3 +19,36 @@ body:not(.portal){--bg:#05060f;--bg2:#0a0d1f;--panel:#0a0d1f;--ink:#eef2ff;--mut
 body:not(.portal) .top{background:linear-gradient(180deg,#080a1a,#05060f)}
 body:not(.portal) .brand-mark{background:linear-gradient(145deg,#2f6bff,#8a4dff 55%,#ff4fa8)}
 body:not(.portal) ::selection{background:#ff4fa8;color:#fff}
+
+/* Final brand and component alignment. */
+body.portal .brand-mark:after,body:not(.portal) .brand-mark:after{content:"E";font-family:var(--p-font,Inter,system-ui,sans-serif);font-weight:900;letter-spacing:-.08em}
+body.portal:not([data-theme=light]) .directory-hero,
+body.portal:not([data-theme=light]) .hero,
+body.portal:not([data-theme=light]) .section{background-color:transparent}
+body.portal:not([data-theme=light]) .panel,
+body.portal:not([data-theme=light]) .project,
+body.portal:not([data-theme=light]) .domain-card,
+body.portal:not([data-theme=light]) .quick-link,
+body.portal:not([data-theme=light]) .tool-card,
+body.portal:not([data-theme=light]) .hero-stat{color:var(--p-ink);background:linear-gradient(145deg,rgba(18,22,52,.9),rgba(8,10,26,.94));border-color:var(--p-line)}
+body.portal:not([data-theme=light]) .project p,
+body.portal:not([data-theme=light]) .panel p,
+body.portal:not([data-theme=light]) .lead,
+body.portal:not([data-theme=light]) .platform-lead{color:var(--p-muted)}
+body.portal:not([data-theme=light]) .btn,
+body.portal:not([data-theme=light]) .filter,
+body.portal:not([data-theme=light]) .search{border-color:var(--p-line)}
+body.portal:not([data-theme=light]) .btn.primary{background:linear-gradient(100deg,#326dff,#b34fff 55%,#ff4fa8);color:#fff;border-color:transparent}
+body:not(.portal) .brand{color:#eef2ff}
+body:not(.portal) .brand-mark:after{color:#fff}
+body:not(.portal) .hero,
+body:not(.portal) .footer{background:transparent}
+body:not(.portal) .panel,
+body:not(.portal) .auth-card{background:linear-gradient(145deg,#10142d,#090b1b);border-color:rgba(130,150,255,.2);color:#eef2ff;box-shadow:0 18px 50px rgba(0,0,0,.42)}
+body:not(.portal) .lead,
+body:not(.portal) .notice,
+body:not(.portal) .auth-foot{color:#9aa8d4}
+body:not(.portal) .field{background:#080b1c;color:#eef2ff;border-color:rgba(130,150,255,.24)}
+body:not(.portal) .btn.primary{background:linear-gradient(100deg,#326dff,#b34fff 55%,#ff4fa8);color:#fff}
+body:not(.portal) a{color:#a9c5ff}
+body:not(.portal) ::selection{background:#ff4fa8;color:#fff}

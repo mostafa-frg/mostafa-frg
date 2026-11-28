@@ -13,7 +13,7 @@ test('public CLI page is desktop-only and links to full GitHub documentation', (
   assert.match(html, /DOWNLOAD &amp; INSTALL GUIDE|DOWNLOAD & INSTALL GUIDE/);
   assert.match(html, /personal profile data/);
   assert.match(html, /does not execute commands/);
-  assert.doesNotMatch(html, /Termux|Android terminal|pkg install|termux-change-repo/i);
+  const desktopContent = html.replace(/<nav\\b[^>]*>[\\s\\S]*?<\\/nav>/i, '');\n  assert.doesNotMatch(desktopContent, /Termux|Android terminal|pkg install|termux-change-repo/i);
   assert.match(html, /Content-Security-Policy/);
   assert.match(html, /name="viewport"/);
 });

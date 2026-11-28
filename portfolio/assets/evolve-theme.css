@@ -75,3 +75,11 @@ body.portal .nav-actions{flex-shrink:0}
  body.portal .navlinks a{padding:8px 10px;font-size:11px}
  body.portal .nav-actions{margin-left:auto}
 }
+
+/* Expanded primary navigation for the Kali Linux and Termux destinations. */
+@media(min-width:1181px) and (max-width:1540px){
+ body.portal .nav{height:auto;min-height:76px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:8px}
+ body.portal .navlinks{order:3;flex:1 0 100%;justify-content:center;flex-wrap:wrap;gap:4px}
+ body.portal .navlinks a{padding:8px 10px;font-size:11px}
+ body.portal .nav-actions{margin-left:auto}
+}

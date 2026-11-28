@@ -67,3 +67,11 @@ body.portal .nav-actions{flex-shrink:0}
 @media(min-width:1181px){body.portal .navlinks{flex:1 1 auto}body.portal .brand-sub{display:none}}
 @media(min-width:851px) and (max-width:1180px){body.portal .nav{row-gap:8px}body.portal .navlinks{justify-content:center;gap:5px}body.portal .navlinks a{padding:9px 12px}}
 @media(max-width:850px){body.portal .nav{min-height:68px}body.portal .navlinks{gap:4px}body.portal .navlinks a{border-radius:8px}body.portal .navlinks a.active:after{left:12px;right:auto;width:22px;bottom:5px}}
+
+/* Tablet navigation: keep every destination visible without horizontal clipping. */
+@media(min-width:851px) and (max-width:1180px){
+ body.portal .nav{height:auto;min-height:76px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:8px}
+ body.portal .navlinks{order:3;flex:1 0 100%;justify-content:center;flex-wrap:wrap;gap:4px}
+ body.portal .navlinks a{padding:8px 10px;font-size:11px}
+ body.portal .nav-actions{margin-left:auto}
+}

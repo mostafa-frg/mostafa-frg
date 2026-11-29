@@ -1,6 +1,6 @@
 # Independent Developer Platform
 
-A product-oriented engineering platform for developers, infrastructure engineers, and security practitioners. The current repository is an active development baseline; the temporary product name and visual identity are not final.
+MOSTA is an independent technical platform for network engineering, cybersecurity, systems administration and developer workflows. Its identity is built around clarity, precision, practical engineering and responsible security.
 
 ## Product scope
 
@@ -58,4 +58,4 @@ Open portfolio/index.html for static UI inspection. Browser-only tools can be ex
 
 ## Current status
 
-This repository is under productization. The current UI, tool registry, and backend are being reviewed for product-level architecture, accessibility, maintainability, security, and operational readiness. The current branding is temporary.
+This repository is under productization. The current UI, tool registry, and backend are being reviewed for product-level architecture, accessibility, maintainability, security, and operational readiness. The MOSTA identity is the product's primary brand system.

@@ -41,7 +41,7 @@ jobs:
       - name: Run particle runtime contract tests
         run: |
           node --check portfolio/assets/premium-scenes.js
-          node --test portfolio/tests/premium-scenes-runtime.test.mjs
+          node --test portfolio/tests/*.mjs
 
       - name: Run pytest suites
         run: python -m pytest -q cyber-labs/tests

@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d"><title id="t">MOSTA symbol</title><desc id="d">An original geometric M monogram formed from connected circuit paths.</desc><defs><linearGradient id="g" x1="18" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#eaffc5"/><stop offset=".48" stop-color="#b8ff3b"/><stop offset="1" stop-color="#55d9f2"/></linearGradient><filter id="f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M64 5 112 32v64l-48 27L16 96V32L64 5Z" fill="#0b151d" stroke="#b8ff3b" stroke-opacity=".72" stroke-width="2"/><path d="M29 91V38q0-7 7-7 4 0 7 4l21 27 21-27q3-4 7-4 7 0 7 7v53H83V55L69 73q-5 6-10 0L45 55v36H29Z" fill="url(#g)" filter="url(#f)"/><path d="M9 23h15M104 23h15M9 105h15M104 105h15" stroke="#55d9f2" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="23" r="4" fill="#55d9f2"/><circle cx="120" cy="23" r="4" fill="#55d9f2"/><circle cx="8" cy="105" r="4" fill="#55d9f2"/><circle cx="120" cy="105" r="4" fill="#55d9f2"/><path d="M64 15v14M64 99v14" stroke="#b8ff3b" stroke-opacity=".45" stroke-width="1.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">MOSTA</title>
+  <desc id="desc">A minimal architectural M monogram in a restrained navy square with a precise blue accent.</desc>
+  <rect x="2" y="2" width="92" height="92" rx="18" fill="#0B1422"/>
+  <rect x="2.75" y="2.75" width="90.5" height="90.5" rx="17.25" fill="none" stroke="#26384D" stroke-width="1.5"/>
+  <path d="M19 70V26h10l19 23 19-23h10v44H66V43L48 64 30 43v27H19Z" fill="#F3F6FA"/>
+  <path d="M66 70V43L48 64" fill="none" stroke="#55B8E8" stroke-width="3" stroke-linecap="square" opacity=".98"/>
+  <path d="M19 78h58" stroke="#55B8E8" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+</svg>

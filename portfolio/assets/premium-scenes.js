@@ -222,6 +222,12 @@ function setView(key){
  if(reduced){viewMorph=1;draw()}else schedule();
 }
 document.addEventListener('mosta:view',event=>setView(event.detail&&event.detail.view));
+document.addEventListener('click',event=>{
+ const control=event.target.closest('[data-category],[data-filter],[data-scene-view],[data-tab]');
+ if(!control)return;
+ const key=control.dataset.sceneView||control.dataset.category||control.dataset.filter||control.dataset.tab;
+ if(key)setView(key);
+},true);
 function schedule(){if(visible&&!document.hidden&&!reduced&&!raf)raf=requestAnimationFrame(draw)}
 function onContextLost(event){event.preventDefault();if(raf)cancelAnimationFrame(raf);raf=0;visible=false;host.dataset.sceneState='context-lost';fallbackStop=startFallback(canvas,true)}
 function onContextRestored(){try{initializeGL();if(fallbackStop){fallbackStop();fallbackStop=null}canvas.style.display='';visible=!document.hidden;host.dataset.renderer='webgl';host.dataset.sceneState='ready';resize();draw();schedule()}catch(e){console.error('MOSTA WebGL restore failed',e);host.dataset.sceneState='restore-failed';if(!fallbackStop)fallbackStop=startFallback(canvas,true)}}

@@ -164,9 +164,9 @@ function mountScene(host,kind,label,sub){
  const resize=()=>{const r=host.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};
  const draw=()=>{
   if(!active)return;t+=reduced?0:.008;ctx.clearRect(0,0,w,h);
-  const scale=Math.min(w,h)*.38,rot=t*.35+px*.42,tilt=.18+py*.22,projected=vertices.map(([x,y,z])=>{
+  const wide=w>=820,scale=Math.min(w*(wide?.38:.44),h*(wide?.36:.40)),centerX=wide&&host.classList.contains('mosta-scene-page-hero')?w*.76:(wide?.74:.5),rot=t*.35+px*.42,tilt=.18+py*.22,projected=vertices.map(([x,y,z])=>{
    const X=x*Math.cos(rot)-z*Math.sin(rot),Z=x*Math.sin(rot)+z*Math.cos(rot),Y=y*Math.cos(tilt)-Z*Math.sin(tilt),D=y*Math.sin(tilt)+Z*Math.cos(tilt),pers=3.7/(3.7+D);
-   return{x:w*.52+X*scale*pers,y:h*.49+Y*scale*pers,z:D};
+   return{x:centerX+X*scale*pers,y:h*.49+Y*scale*pers,z:D};
   });
   faces.forEach(([ids,c])=>{ctx.beginPath();ids.forEach((id,i)=>{const p=projected[id];if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.closePath();ctx.fillStyle=palette[c%palette.length]+'12';ctx.fill()});
   edges.forEach(([ia,ib,c])=>{const a=projected[ia],b=projected[ib];ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=palette[c%palette.length];ctx.globalAlpha=.48+Math.max(0,1-(a.z+b.z)/2)*.22;ctx.lineWidth=kind==='vesper'?1.15:1.35;ctx.shadowBlur=kind==='vesper'?12:7;ctx.shadowColor=palette[c%palette.length];ctx.stroke()});
@@ -181,6 +181,6 @@ function mountScene(host,kind,label,sub){
 }
 if(scenePage!=='index.html'){
  const cfg=scenePage==='vesper.html'?['vesper','VESPER / PARTICLE MOTION','A LIVING INTERFACE']:sceneMap[scenePage];
- if(cfg){const host=scenePage==='vesper.html'?document.querySelector('#vesperStage'):document.querySelector('.directory-hero .wrap,.portal-hero .wrap,.hero .wrap,.auth-card,.dash-head');if(host){host.classList.add('mosta-scene-host');mountScene(host,...cfg)}}
+ if(cfg){const host=scenePage==='vesper.html'?document.querySelector('#vesperStage'):document.querySelector('.directory-hero .wrap,.portal-hero .wrap,.hero .wrap,.auth-card,.dash-head');if(host){host.classList.add('mosta-scene-host');if(scenePage==='auth.html')host.classList.add('mosta-scene-auth');if(scenePage==='dashboard.html')host.classList.add('mosta-scene-dashboard');if(!['auth.html','dashboard.html','vesper.html'].includes(scenePage))host.classList.add('mosta-scene-page-hero');mountScene(host,...cfg)}}
 }
 })();

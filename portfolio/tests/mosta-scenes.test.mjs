@@ -56,6 +56,8 @@ test('3D primitives, pointer interaction and accessibility are implemented',()=>
  for(const primitive of ['function box(','function rod(','function sphere(','function torus(','function build()','pers=3.7/(3.7+D)','pointermove','prefers-reduced-motion','IntersectionObserver'])
   assert.ok(js.includes(primitive),'missing 3D feature: '+primitive);
  assert.ok(js.includes("kind==='vesper'"));
+ assert.ok(js.includes("centerX=wide&&host.classList.contains('mosta-scene-page-hero')?w*.76"),'hero model must occupy the dedicated right-side visual stage');
+ assert.ok(js.includes('Math.min(w*(wide?.38:.44),h*(wide?.36:.40))'),'model scale must be bounded by host dimensions and remain legible');
 });
 
 test('scene styling remains responsive and does not replace MOSTA branding',()=>{
@@ -63,4 +65,6 @@ test('scene styling remains responsive and does not replace MOSTA branding',()=>
  assert.ok(css.includes('#vesperStage'));
  assert.ok(css.includes('@media(max-width:820px)'));
  assert.ok(css.includes('prefers-reduced-motion:reduce'));
+ assert.ok(css.includes('.mosta-scene-page-hero{min-height:290px!important'));
+ assert.ok(css.includes('.mosta-scene-dashboard>.mosta-scene-canvas{opacity:.92}'));
 });

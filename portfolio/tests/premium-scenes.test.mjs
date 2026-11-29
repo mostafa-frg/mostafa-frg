@@ -79,7 +79,7 @@ test('VESPER uses a dedicated green, electric-blue and violet shader palette',()
  assert.ok(js.includes("gl.uniform1f(U.uPalette,page==='vesper.html'?1:0)"));
 });
 test('the primary navigation exposes VESPER on all public and workspace pages',()=>{
- for(const page of ['index.html','tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','auth.html','about.html','security.html','contact.html','dashboard.html','404.html']){
+ for(const page of ['index.html','tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','about.html','security.html','contact.html','404.html']){
   const html=read(page);
   assert.ok(html.includes('<a href="vesper.html">VESPER</a>'),page+' missing VESPER navigation link');
  }

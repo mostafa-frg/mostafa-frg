@@ -1,6 +1,6 @@
 /* MOSTA page-specific visual direction system — external stylesheet for strict CSP. */
 .mosta-scene-host{position:relative!important;isolation:isolate;overflow:hidden}
-.mosta-scene-host>.mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:.96}
+.mosta-scene-host>.mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none;opacity:1;visibility:visible}
 .portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:min(100svh - 64px,860px);display:flex;align-items:center}
 .portal-hero.mosta-scene-host>.wrap,.directory-hero.mosta-scene-host>.wrap,.hero.mosta-scene-host>.wrap{position:relative;z-index:2;width:100%;pointer-events:none}
 .portal-hero.mosta-scene-host .wrap :is(a,button,input,select,textarea,label,[tabindex],[role=button]),.directory-hero.mosta-scene-host .wrap :is(a,button,input,select,textarea,label,[tabindex],[role=button]),.hero.mosta-scene-host .wrap :is(a,button,input,select,textarea,label,[tabindex],[role=button]){pointer-events:auto}

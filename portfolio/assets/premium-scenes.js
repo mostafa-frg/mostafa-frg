@@ -197,7 +197,27 @@ function onContextLost(event){event.preventDefault();if(raf)cancelAnimationFrame
 function onContextRestored(){host.dataset.sceneState='context-restored-fallback';visible=!document.hidden;if(fallbackStop){/* Keep the 2D scene until a full GPU resource rebuild is safe. */}else fallbackStop=startFallback(canvas,true)}
 canvas.addEventListener('webglcontextlost',onContextLost,false);canvas.addEventListener('webglcontextrestored',onContextRestored,false);
 function coord(e){const r=canvas.getBoundingClientRect();return [((e.clientX-r.left)/r.width)*2-1,-(((e.clientY-r.top)/r.height)*2-1)]}
-host.addEventListener('pointermove',e=>{const p=coord(e);tx=p[0];ty=p[1]},{passive:true});host.addEventListener('pointerleave',()=>{tx=ty=0});host.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button,input,select,textarea,label'))pulse()},{passive:true});
-const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!reduced&&!raf)raf=requestAnimationFrame(draw);else if(!visible&&raf){cancelAnimationFrame(raf);raf=0}});io.observe(host);addEventListener('resize',()=>{resize();draw()},{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible&&!reduced&&!raf)raf=requestAnimationFrame(draw)});resize();draw();if(!reduced)raf=requestAnimationFrame(draw);host.classList.add('premium-scene-ready');
+const onPointerMove=e=>{const p=coord(e);tx=p[0];ty=p[1]};
+const onPointerLeave=()=>{tx=ty=0};
+const onPointerDown=e=>{if(!e.target.closest('a,button,input,select,textarea,label'))pulse()};
+host.addEventListener('pointermove',onPointerMove,{passive:true});
+host.addEventListener('pointerleave',onPointerLeave);
+host.addEventListener('pointerdown',onPointerDown,{passive:true});
+const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)schedule();else if(raf){cancelAnimationFrame(raf);raf=0}}):null;
+if(io)io.observe(host);
+const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{resize();if(reduced)draw();else schedule()}):null;
+if(ro)ro.observe(host);
+const onResize=()=>{resize();draw()};
+const onVisibility=()=>{if(!document.hidden)schedule()};
+const onMotionChange=e=>{reduced=e.matches;if(reduced){if(raf)cancelAnimationFrame(raf);raf=0;draw()}else schedule()};
+addEventListener('resize',onResize,{passive:true});
+document.addEventListener('visibilitychange',onVisibility);
+if(reducedQuery.addEventListener)reducedQuery.addEventListener('change',onMotionChange);
+else if(reducedQuery.addListener)reducedQuery.addListener(onMotionChange);
+host.dataset.scene=page;
+host.dataset.renderer='webgl';
+host.dataset.sceneState='ready';
+resize();draw();schedule();
+
 }catch(e){console.error('MOSTA EVOLVE scene error',e);host.dataset.scene=page;host.dataset.sceneState='initialization-failed';host.classList.add('scene-fallback');if(!host.querySelector('.mosta-scene-fallback-canvas'))startFallback(canvas)}
 })();

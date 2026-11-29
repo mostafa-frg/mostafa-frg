@@ -18,6 +18,8 @@ test('premium scenes are loaded with external CSP-compatible assets on every int
  }
  const js=read('assets/premium-scenes.js');
  assert.ok(!js.includes("document.createElement('style')"),'scene engine must not inject inline styles under strict CSP');
+ assert.ok(!js.includes('mosta-scene-caption')&&!js.includes('mosta-scene-hit'),'avoid generic overlays and redundant rotate controls');
+ assert.ok(js.includes('s+=uSceneOffset'),'scene must support page-specific composition offsets');
 });
 test('each page selects its own scene and a matching host selector',()=>{
  const js=read('assets/premium-scenes.js');
@@ -29,7 +31,7 @@ test('each page selects its own scene and a matching host selector',()=>{
 });
 test('premium models include interactive WebGL, reduced-motion and lifecycle safeguards',()=>{
  const js=read('assets/premium-scenes.js');
- for(const token of ['getContext(\'webgl\'','pointermove','pointerdown','prefers-reduced-motion','IntersectionObserver','visibilitychange','requestAnimationFrame','function wing(','function tube(','function ell(','BLUE=vec3(.12,.46,1.)','uForm','uScatter'])
+ for(const token of ['getContext(\'webgl\'','pointermove','pointerdown','prefers-reduced-motion','IntersectionObserver','visibilitychange','requestAnimationFrame','function wing(','function tube(','function ell(','BLUE=vec3(.12,.46,1.)','uForm','aScatter','uSceneOffset'])
   assert.ok(js.includes(token),'missing scene capability '+token);
 });
 test('external scene stylesheet provides responsive sizing and accessible interaction',()=>{

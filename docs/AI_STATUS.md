@@ -107,7 +107,7 @@ Never delete a known blocker simply because a new agent starts a session.
 
 - PR: https://github.com/mostafa-frg/mostafa-frg/pull/41
 - Branch: `feat/mosta-20261129-04-signature-tab-scenes`.
-- Source implementation head: `070ec83e3bd6e2a979e39bad2eab01fd3437fb7f`; subsequent PR head `f77ad888b72744f6287650cb93da77bfd3cd7baa` adds documentation/PR status only.
+- Source implementation head: `070ec83e3bd6e2a979e39bad2eab01fd3437fb7f`; later PR commits update only shared handoff/status documentation and PR metadata, not application source.
 - Each of the 13 interior routes has its own scene profile: palette, framing scale, motion amplitude and rotation rate. Existing route-specific procedural geometry and category-driven morphing are retained.
 - Scene CSS and JS references are versioned on all 13 interior pages to avoid stale cached assets.
 - Added route/model/profile/cache regression coverage and aligned the existing VESPER palette test with the new profile contract.

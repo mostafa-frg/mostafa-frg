@@ -13,25 +13,25 @@
 <body class="portal tool-directory">
 <a class="skip-link" href="#main-content">Skip to tools</a>
 <header class="top"><div class="nav">
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MOSTA <span class="brand-sub">ENGINEERING INTELLIGENCE</span></a>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MOSTA <span class="brand-sub">ENGINEERING SYSTEMS</span></a>
 <button class="menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">MENU</button>
 <nav class="navlinks" id="siteNav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="tools.html">Tool Library</a><a href="systems.html">Systems</a><a href="terminal-tools.html">Desktop CLI</a><a href="kali.html">Kali Linux</a><a href="termux.html">Termux</a><a href="projects.html">Labs &amp; Projects</a><a href="auth.html">Workspace</a><a href="about.html">About</a><a href="security.html">Security</a><a href="contact.html">Support</a></nav><div class="nav-actions"><button class="theme-switch" id="themeSwitch" type="button" aria-label="Toggle color theme">◐ DARK</button></div>
 </div></header>
 <main id="main-content">
 <section class="portal-hero"><div class="wrap">
 <div class="portal-kicker">MOSTA / ENGINEERING TOOL LIBRARY</div>
-<div class="hero-row"><div><h1>Technical utilities.<br><em>Organized by discipline.</em></h1><p class="portal-lead">A searchable collection of utilities for network engineering, defensive security, security operations, Linux administration, Bash scripting and development. Select a category or search by task to find the relevant tool.</p></div>
+<div class="hero-row"><div><h1>Technical utilities.<br><em>Organized by discipline.</em></h1><p class="portal-lead">Search or browse utilities for networking, security, SOC, Linux, Bash and development.</p></div>
 <div class="hero-stats"><div class="hero-stat"><strong id="heroToolTotal">—</strong><span>TOOLS</span></div><div class="hero-stat"><strong>10</strong><span>TOOL DOMAINS</span></div></div></div>
 <div class="portal-search"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="toolSearch">Search all tools</label><input id="toolSearch" type="search" placeholder="Search a tool, command, protocol or task…" autocomplete="off" aria-controls="toolGrid"><kbd>CTRL / ⌘ K</kbd></div>
 </div></section>
 <section class="portal-main"><div class="wrap directory-layout">
-<aside class="directory-sidebar" aria-label="Tool workspaces"><div class="sidebar-title">Browse workspaces</div><nav class="category-tabs" id="categoryTabs" aria-label="Filter tools"></nav><div class="sidebar-help"><strong>Processing is transparent</strong>Local analyzers stay in your browser. External lookups are labeled. Command builders generate text only; they never execute commands on your device.</div></aside>
+<aside class="directory-sidebar" aria-label="Tool workspaces"><div class="sidebar-title">Browse workspaces</div><nav class="category-tabs" id="categoryTabs" aria-label="Filter tools"></nav><div class="sidebar-help"><strong>Processing is transparent</strong>Local tools run in your browser. External lookups are labeled. Command builders output text only.</div></aside>
 <div class="directory-content">
-<div class="directory-toolbar"><div><div class="eyebrow" id="categoryEyebrow">COMPLETE LIBRARY</div><h2 id="categoryTitle">All tools</h2><p id="directorySubhead">Select a tool to view its inputs, output and operating notes.</p></div><div class="directory-tools-meta"><span class="result-count" id="resultCount">Loading tools…</span><label class="sort-control">SORT <select id="toolSort" aria-label="Sort tools"><option value="featured">Recommended</option><option value="az">Name A–Z</option></select></label></div></div>
-<div class="guest-access-note"><span class="guest-status-dot" aria-hidden="true"></span><div><strong>PUBLIC TOOL LIBRARY</strong><span>Public tools are available without an account. Local tools process input in the browser; tools that use external services identify the provider.</span></div><a href="auth.html">Sign in for workspace access →</a></div>
+<div class="directory-toolbar"><div><div class="eyebrow" id="categoryEyebrow">COMPLETE LIBRARY</div><h2 id="categoryTitle">All tools</h2><p id="directorySubhead">Select a tool to open it.</p></div><div class="directory-tools-meta"><span class="result-count" id="resultCount">Loading tools…</span><label class="sort-control">SORT <select id="toolSort" aria-label="Sort tools"><option value="featured">Recommended</option><option value="az">Name A–Z</option></select></label></div></div>
+<div class="guest-access-note"><span class="guest-status-dot" aria-hidden="true"></span><div><strong>PUBLIC TOOL LIBRARY</strong><span>No account required. Local tools run in your browser; external services are named.</span></div><a href="auth.html">Sign in for workspace access →</a></div>
 <div class="tool-directory-grid" id="toolGrid" aria-live="polite" aria-busy="false"></div>
 <div class="directory-empty" id="noTools" hidden><strong>No matching tools</strong><p>Try a broader search or select another workspace.</p><button type="button" id="clearToolSearch">Clear search</button></div>
-<div class="portal-note"><strong>Operational boundary.</strong> Browser tools analyze the data you provide. Command builders create reviewed command examples and do not execute them. Network lookups send only the necessary query to the named provider. Use scanning and diagnostic workflows only on systems you own or are authorized to assess.</div>
+<div class="portal-note"><strong>Operational boundary.</strong> Command builders generate text and never execute it. Lookups send only the required query to the named provider. Test only systems you own or are authorized to assess.</div>
 </div></div></section>
 <div class="tool-modal" id="toolModal" hidden><div class="tool-modal-backdrop" data-close-tool></div><section class="tool-modal-panel" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle">
 <div class="tool-modal-head"><div><div class="eyebrow" id="toolModalCategory">TOOL WORKSPACE</div><h2 id="toolModalTitle">Tool</h2></div><button class="modal-close" type="button" data-close-tool aria-label="Close tool">×</button></div>

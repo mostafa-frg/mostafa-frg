@@ -8,7 +8,7 @@ const install = await readFile(new URL('../../desktop/INSTALL.md', import.meta.u
 const styles = await readFile(new URL('../assets/terminal-tools.css', import.meta.url), 'utf8');
 
 test('public CLI page is desktop-only and links to full GitHub documentation', () => {
-  assert.match(html, /Windows 10\/11, Linux distributions, and macOS/);
+  assert.match(html, /Windows 10\/11, Linux and macOS/);
   assert.match(html, /OPEN FULL CLI CATALOG ON GITHUB/);
   assert.match(html, /DOWNLOAD &amp; INSTALL GUIDE|DOWNLOAD & INSTALL GUIDE/);
   assert.match(html, /personal profile data/);

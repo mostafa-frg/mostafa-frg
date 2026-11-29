@@ -9,7 +9,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 | MOSTA-20261129-01 | Interior 3D sculptures: tube-helper repair and VESPER | ChatGPT | MERGED — VERIFY PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | Completed; homepage EVOLVE remains protected | PR #33 merged; runtime visual QA is tracked by MOSTA-20261129-04 |
 | MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
-| MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | CLAIMED | `feat/mosta-20261129-04-signature-tab-scenes` / PR pending | `portfolio/assets/premium-scenes.js`, `portfolio/assets/premium-scenes.css`, `portfolio/tests/mosta-scenes.test.mjs`, `portfolio/tests/premium-scenes-visibility.test.mjs`, relevant page asset references; homepage EVOLVE renderer forbidden | Upgrade each tab's scene identity and motion; add delivery/cache safeguards and exact-route tests; run CI and verify Preview before any merge |
+| MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | IN PROGRESS — CI PENDING | `feat/mosta-20261129-04-signature-tab-scenes` / [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | `portfolio/assets/premium-scenes.js`, `portfolio/assets/premium-scenes.css`, `portfolio/tests/mosta-scenes.test.mjs`, `portfolio/tests/premium-scenes-visibility.test.mjs`, relevant page asset references; homepage EVOLVE renderer forbidden | Upgrade each tab's scene identity and motion; add delivery/cache safeguards and exact-route tests; run CI and verify Preview before any merge |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -155,3 +155,15 @@ Before ending a work session, each agent must:
 - Current main already maps distinct procedural point sculptures to interior pages, but all share one renderer and a mostly shared blue/pink palette; no desktop/mobile browser screenshot evidence is recorded. The new task targets distinct scene character and visible, consistent EVOLVE-grade motion without replacing the homepage.
 - Required acceptance: each route has a distinct recognizable model; smooth formation/rotation/pointer response; responsive desktop/mobile stage; reduced-motion still frame; graceful WebGL fallback; all page references versioned consistently; route and runtime contract tests; exact-head CI; visual QA status reported honestly.
 - No Production settings, secrets, databases, DNS, or account-level resources may be changed. Keep the PR Draft until tests, independent review, and visual verification are complete.
+
+
+### 2026-11-29 — MOSTA-20261129-04 implementation handoff
+- Branch: `feat/mosta-20261129-04-signature-tab-scenes`.
+- PR: https://github.com/mostafa-frg/mostafa-frg/pull/41 (OPEN, DRAFT).
+- PR head at creation: `cf9ce8695760fb8701ad4a7b6f1b3cb9e6147db2`; base: `f0048e4378ee5dc05cc89917fce581c405d6afe4`.
+- Changed files: interior scene renderer, 13 interior HTML asset references, regression tests, and this ledger.
+- Added 13 per-route scene profiles with distinct palette IDs, framing scales, motion amplitudes and spin factors; extended the WebGL shader with per-route palette selection and motion control; preserved existing route-specific geometry and category morphing.
+- Added cache-versioned CSS/JS references to all 13 interior pages. Homepage index/evolve renderer unchanged.
+- Added `portfolio/tests/premium-scenes-identity.test.mjs` for route geometry, profile uniqueness, motion uniforms, category morph restoration, versioned assets and homepage isolation.
+- Tests/CI: PENDING at PR creation. Browser desktop/mobile visual QA: NOT RUN. Production deployment: NOT RUN.
+- Next action: inspect exact-head GitHub Actions results, fix any failures without weakening assertions, then obtain independent review and real browser visual evidence. Do not merge or deploy this branch to Production.

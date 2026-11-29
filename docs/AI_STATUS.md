@@ -1,10 +1,10 @@
 # MOSTA — Shared Project Status
 
-**Last reconciled:** 2026-11-29  
+**Last reconciled:** 2026-11-29 21:30 UTC  
 **Repository:** `mostafa-frg/mostafa-frg`  
 **Default branch:** `main`  
-**Verified main SHA:** `8fc75c8ffae2cd2b7bc0dcb1a6996123766e6bad`  
-**Commit:** `feat(portfolio): enrich interior sculptures with EVOLVE-grade particle detailing (#29)`
+**Verified main SHA:** `f0048e4378ee5dc05cc89917fce581c405d6afe4`  
+**Commit:** `Fix MOSTA particle scene visibility and tab morphing`
 
 > This file is a snapshot, not a live feed. Every agent must re-check GitHub before acting and update this file through a PR when state changes.
 
@@ -99,3 +99,23 @@ Never delete a known blocker simply because a new agent starts a session.
 - Browser runtime / desktop-mobile visual QA: NOT RUN.
 - Production deployment: NOT RUN.
 - Do not merge or claim visual completion until exact-head CI and real browser QA are recorded.
+
+
+## 8. MOSTA-20261129-04 — Per-tab 3D signature upgrade
+
+**State:** IMPLEMENTED ON DRAFT PR; EXACT-HEAD CI PASSED; VISUAL QA PENDING.
+
+- PR: https://github.com/mostafa-frg/mostafa-frg/pull/41
+- Branch: `feat/mosta-20261129-04-signature-tab-scenes`.
+- Source implementation head: `070ec83e3bd6e2a979e39bad2eab01fd3437fb7f`; subsequent PR head `f77ad888b72744f6287650cb93da77bfd3cd7baa` adds documentation/PR status only.
+- Each of the 13 interior routes has its own scene profile: palette, framing scale, motion amplitude and rotation rate. Existing route-specific procedural geometry and category-driven morphing are retained.
+- Scene CSS and JS references are versioned on all 13 interior pages to avoid stale cached assets.
+- Added route/model/profile/cache regression coverage and aligned the existing VESPER palette test with the new profile contract.
+- Exact-head Lab Checks runs `46312360475` and `46312355154`: SUCCESS. Portfolio/particle tests: **182/182 passed**; backend-security, Python tests, and offline lab smoke checks passed.
+- Portfolio validation run `46312360477`: SUCCESS; deployment skipped on PR event. Platform validation/security run `46312360469`: SUCCESS; deployment skipped on PR event.
+- Main commit `f0048e4378ee5dc05cc89917fce581c405d6afe4` had successful main-branch Lab Checks `46308027902`, Portfolio deployment `46308027835`, and platform deployment `46308027878`.
+- Homepage `index.html`, `evolve.js`, and `evolve.css` are unchanged.
+- Real-browser desktop/mobile visual QA: **NOT RUN**. Production deployment: **NOT RUN**. PR remains Draft; do not merge until independent review and browser visual evidence are recorded.
+
+### Next action
+Run independent review, then real-browser desktop/mobile visual QA for all interior routes. If any scene is missing or clipped, fix it on the task branch and rerun the exact-head checks. Do not alter the homepage EVOLVE renderer.

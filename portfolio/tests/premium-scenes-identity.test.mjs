@@ -72,7 +72,7 @@ test('category morphing restores the page palette and animates the target geomet
 });
 
 test('all interior pages request versioned scene assets to avoid stale cached renders', () => {
-  const version = 'v=mosta-scenes-20261129-04';
+  const version = 'v=mosta-scenes-20261130-01';
   for (const page of Object.keys(routes)) {
     const html = read(page);
     assert.ok(html.includes('assets/premium-scenes.css?' + version), page + ' must load versioned scene CSS');

@@ -181,3 +181,12 @@ Before ending a work session, each agent must:
 - Verified `origin/feat/mosta-20261129-04-signature-tab-scenes` HEAD is `7417a555a4664c74b1ab5dfdc0d8ce749bc81369` (2 docs-only commits past the `070ec83` head CI ran against; application source unchanged since then).
 - Scope: real-browser desktop + mobile visual QA of all 13 interior routes on PR #41; fix only evidence-backed root causes on this same branch; homepage `index.html`/`evolve.js`/`evolve.css` are out of scope and will not be touched.
 - Lease: `portfolio/assets/premium-scenes.js` and the 13 interior HTML files, for defect fixes only. Will record release in the handoff below.
+
+
+### 2026-11-29 — MOSTA-20261129-04 takeover and cache-reference correction
+- User requested continuation after the previous visual-QA session stopped. ChatGPT resumed coordination and took over the narrow source-fix lease; Claude's prior QA lease is superseded for this continuation.
+- Independent source audit found duplicated cache query parameters on `about.html`, `auth.html`, `projects.html`, and `vesper.html` (for example, `?v=mosta-scenes-20261129-04?v=mosta-scenes-20261129-04`). This is malformed cache-versioning and the prior substring-only test did not detect it.
+- Normalized all four stylesheet and runtime references to exactly one `?v=mosta-scenes-20261129-04` parameter.
+- Strengthened the route asset regression test to assert exactly one stylesheet/runtime reference per page and reject repeated cache-version parameters.
+- Homepage EVOLVE files remain untouched. No production deployment or merge performed.
+- Next: run exact-head CI, inspect any failures, then complete real-browser desktop/mobile visual QA for all 13 routes. Keep PR #41 Draft until review and visual evidence are complete.

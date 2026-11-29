@@ -127,3 +127,18 @@ Run independent review, then real-browser desktop/mobile visual QA for all inter
 - Strengthened route regression coverage to require exactly one scene CSS and JS reference per interior page and reject duplicate `?v=` parameters.
 - Static source audit passed: 13/13 interior routes have one versioned CSS and JS reference; 13/13 scene profiles have unique palettes; homepage `index.html` is unchanged. Exact-head CI and browser visual QA still need re-running.
 - PR #41 remains Draft; no Production deployment or merge.
+
+
+## 10. 2026-11-30 continuation — exact-head CI verified
+
+**Current PR head:** `f70236e2caf5115a8f9aae8dbd47a665fb960eb2`  
+**State:** CI VERIFIED / STATIC ROUTE AUDIT VERIFIED / BROWSER VISUAL QA NOT RUN.
+
+- Lab Checks run `46314512711` (run 1477): SUCCESS. Both `python` and `backend-security` jobs succeeded; the Python job includes `node --check portfolio/assets/premium-scenes.js` and `node --test portfolio/tests/*.mjs`, plus all lab smoke tests.
+- Portfolio validation run `46314512723` (run 538): SUCCESS. All required-file, YAML, JS syntax, regex/platform/tool-closure/terminal tests, HTML-link/navigation, privacy-indexing and size-budget steps passed. Its `deploy` job was SKIPPED because this is a pull-request validation, not a main-branch production deployment.
+- Platform run `46314512760` (run 563): security-tests and validate succeeded; deploy job SKIPPED.
+- The earlier intermediate head `b232e09c91c3861c61bef667bede3ba34e93ae1f` had a Lab Checks failure; the subsequent current-head run above passed. Do not carry the intermediate failure forward as current status.
+- Static audit on current branch: 13/13 interior pages have one versioned scene stylesheet and runtime reference, valid scene hosts and distinct scene models/palettes. Homepage `portfolio/index.html` is unchanged from `main`.
+- Real browser desktop/mobile screenshots, actual GPU rendering/frame-rate validation, and live visual QA remain NOT RUN. No production deployment or merge.
+
+**Next owner/action:** perform real browser visual QA on a deployed Preview or local browser. Do not mark visual completion or merge until the rendered result is inspected.

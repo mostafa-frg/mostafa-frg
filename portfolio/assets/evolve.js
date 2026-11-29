@@ -196,10 +196,10 @@ function draw(t){
   if(!reduce)st.form=Math.min(1,st.form+0.0075);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform1f(U.uTime,reduce?2.0:t);gl.uniform1f(U.uForm,st.form);gl.uniform1f(U.uAspect,aspect);gl.uniform1f(U.uDpr,dpr);
-  gl.uniform1f(U.uScale,wide?Math.min(0.64,0.50*aspect/1.6+0.10):0.66);
+  gl.uniform1f(U.uScale,wide?Math.min(0.57,0.45*aspect/1.6+0.09):0.66);
   gl.uniform1f(U.uScroll,st.scroll);gl.uniform1f(U.uPulseT,st.pulseT);
   gl.uniform2f(U.uRot,yaw,pitch);gl.uniform2f(U.uMouse,st.mouseX,st.mouseY);
-  gl.uniform2f(U.uOff,wide?0.44:0.0,wide?-0.06:-0.04);gl.uniform2f(U.uPulseP,st.px,st.py);
+  gl.uniform2f(U.uOff,wide?0.44:0.0,wide?-0.02:-0.04);gl.uniform2f(U.uPulseP,st.px,st.py);
   gl.drawArrays(gl.POINTS,0,N);
 }
 let raf=0;

@@ -15,7 +15,7 @@ const scenes={
 'auth.html':['lock','IDENTITY GATE','SECURE ACCESS'],
 'dashboard.html':['dashboard','OPS CONSOLE','WORKSPACE TELEMETRY'],
 '404.html':['portal','ROUTE PORTAL','NAVIGATION SYSTEM'],
-'ve sper.html':['vesper','VESPER / PARTICLE MOTION','A LIVING INTERFACE']
+'vesper.html':['vesper','VESPER / PARTICLE MOTION','A LIVING INTERFACE']
 };
 const cfg=scenes[page];if(!cfg)return;
 const host=page==='vesper.html'?document.querySelector('#vesperStage'):document.querySelector('.directory-hero .wrap,.portal-hero .wrap,.hero .wrap,.auth-card,.dash-head');
@@ -28,14 +28,14 @@ const style=document.createElement('style');style.textContent=`
 .mosta-scene-host .mosta-scene-caption{position:absolute;z-index:3;right:18px;bottom:12px;display:flex;flex-direction:column;gap:4px;text-align:right;pointer-events:none;text-shadow:0 2px 12px #05060f}
 .mosta-scene-caption span{font:700 10px ui-monospace,monospace;letter-spacing:.2em;color:#dbe7ff}
 .mosta-scene-caption small{font:9px ui-monospace,monospace;letter-spacing:.12em;color:#8fb4ff}
-.mosta-scene-host .mosta-scene-hit{position:absolute;z-index:4;inset:0;border:0;background:transparent;cursor:grab;touch-action:pan-y}
+.mosta-scene-host .mosta-scene-hit{position:absolute;z-index:4;top:12px;right:12px;width:42px;height:42px;border:1px solid rgba(143,180,255,.38);border-radius:50%;background:rgba(8,12,30,.68);color:#b8d4ff;font:20px ui-monospace,monospace;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(8px)}
 .mosta-scene-host .mosta-scene-hit:active{cursor:grabbing}
 .mosta-scene-host .mosta-scene-hit:focus-visible{outline:2px solid #62d7ee;outline-offset:-5px}
 @media(max-width:760px){.mosta-scene-host{min-height:390px!important}.mosta-scene-host .mosta-scene-caption{right:10px;bottom:8px}}
 `;document.head.append(style);
 const canvas=document.createElement('canvas');canvas.className='mosta-scene-canvas';canvas.setAttribute('aria-hidden','true');
 const cap=document.createElement('div');cap.className='mosta-scene-caption';const label=document.createElement('span'),sub=document.createElement('small');label.textContent=cfg[1];sub.textContent=cfg[2];cap.append(label,sub);
-const hit=document.createElement('button');hit.type='button';hit.className='mosta-scene-hit';hit.setAttribute('aria-label','Interact with the 3D '+cfg[0]+' model. Drag or move pointer to rotate; tap to trigger a light pulse.');
+const hit=document.createElement('button');hit.type='button';hit.className='mosta-scene-hit';hit.textContent='↻';hit.setAttribute('aria-label','Interact with the 3D '+cfg[0]+' model. Drag or move pointer to rotate; tap to trigger a light pulse.');
 host.append(canvas,cap,hit);
 const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl){host.classList.add('no-webgl');return;}
 let seed=0x51a7;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
@@ -94,7 +94,7 @@ function draw(){raf=0;if(!visible||document.hidden)return;const t=(performance.n
 function pulseAt(){pulse++;host.animate([{filter:'brightness(1)'},{filter:'brightness(1.32)'},{filter:'brightness(1)'}],{duration:520,easing:'ease-out'});if(reduced)draw()}
 host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=-((e.clientY-r.top)/r.height-.5)*2},{passive:true});
 host.addEventListener('pointerleave',()=>{tx=ty=0});
-hit.addEventListener('click',pulseAt);
+hit.addEventListener('click',pulseAt);host.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button,input,select,textarea,label'))pulseAt()},{passive:true});
 hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pulseAt()}});
 const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!reduced&&!raf)raf=requestAnimationFrame(draw);else if(!visible)cancelAnimationFrame(raf)});io.observe(host);
 addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible&&!reduced&&!raf)raf=requestAnimationFrame(draw)});

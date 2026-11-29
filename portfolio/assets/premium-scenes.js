@@ -119,7 +119,12 @@ build();
   for(let i=0;i<count;i++){const y=1-2*(i+.5)/count,a=i*2.39996323,q=Math.sqrt(1-y*y),x=q*Math.cos(a),z=q*Math.sin(a);
    add([cx+x*rx,cy+y*ry,cz+z*rz],[x,y,z],kind)}
  };
- if(type==='dragon'){
+ if(type==='radar'){
+  /* Radar sweep ticks and target lock brackets — no mascot silhouette. */
+  for(let i=0;i<48;i++){const a=i*Math.PI/24,x=Math.cos(a),y=Math.sin(a);line([x*1.10,y*1.10,.02],[x*1.22,y*1.22,.02],.008,i%4===0?3:2,22)}
+  for(let i=0;i<6;i++){const a=i*1.047,x=Math.cos(a),y=Math.sin(a);tube([[x*.50,y*.50,.10],[x*.62,y*.50,.10],[x*.62,y*.62,.10]],.012,3,30,6)}
+  halo(0,0,-.08,1.38,1.38,.18,1800,1);
+ }else if(type==='dragon'){
   /* articulated scale rows, wing spars, dorsal light-spines and whisker filaments */
   for(let row=0;row<19;row++){const t=row/18,y=.48-t*1.65,x=Math.sin(t*5.4)*.34+t*.30,z=Math.cos(t*4.4)*.13;
    for(let col=-2;col<=2;col++){const xx=x+col*.047;ell(xx,y,z+.095,.027,.034,.018,(row+col)%3===0?3:1,34)}}

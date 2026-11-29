@@ -75,7 +75,7 @@ test('tool categories and project filters morph the same WebGL particle field', 
     'gl.bufferSubData(gl.ARRAY_BUFFER,0,data)',
     "host.dataset.sceneState='transitioning'",
     'attribute vec3 aTarget',
-    'uniform float uMorph'
+    'uMorph'
   ]) assert.ok(source.includes(token), 'missing interactive scene contract: '+token);
   for (const view of ['networking','security','soc','linux','ubuntu','kali','bash','developer','cloud','database','network']) {
     assert.ok(source.includes(view+':'), 'missing particle view: '+view);

@@ -81,7 +81,11 @@ test('VESPER uses a dedicated green, electric-blue and violet shader palette',()
  assert.ok(js.includes('VESPER_GREEN=vec3(.06,.96,.58)'));
  assert.ok(js.includes('VESPER_BLUE=vec3(.08,.48,1.)'));
  assert.ok(js.includes('VESPER_VIOLET=vec3(.62,.28,1.)'));
- assert.ok(js.includes("palette=page==='vesper.html'?1:0"));
+ assert.ok(js.includes('palette=profile.palette'));
+ assert.ok(js.includes("'vesper.html':{palette:12"));
+ assert.ok(js.includes('VESPER_GREEN=vec3(.06,.96,.58)'));
+ assert.ok(js.includes('VESPER_BLUE=vec3(.08,.48,1.)'));
+ assert.ok(js.includes('VESPER_VIOLET=vec3(.62,.28,1.)'));
 });
 test('the primary navigation exposes VESPER on all public and workspace pages',()=>{
  for(const page of ['index.html','tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','about.html','security.html','contact.html','404.html']){

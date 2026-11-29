@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 const pages={
- 'tools.html':'toolbox','systems.html':'systems','terminal-tools.html':'terminal',
+ 'tools.html':'matrix','systems.html':'server','terminal-tools.html':'workstation',
  'kali.html':'dragon','termux.html':'phone','projects.html':'orbit','about.html':'core',
  'security.html':'shield','contact.html':'signal','auth.html':'lock',
  'dashboard.html':'dashboard','404.html':'portal','vesper.html':'vesper'
@@ -24,12 +24,12 @@ test('each page selects its own scene and a matching host selector',()=>{
  for(const [page,model] of Object.entries(pages)){
   assert.ok(js.includes("'"+page+"':['"+model+"'"),'missing model mapping for '+page);
  }
- for(const selector of ['.directory-hero .wrap','.portal-hero .wrap','.hero .wrap','.auth-card','.dash-head','#vesperStage'])
+ for(const selector of ["document.querySelector('.portal-hero,.directory-hero,.hero')","document.querySelector(page==='auth.html'?'.auth-card':'.dash-head')",'document.querySelector(\'#vesperStage\')'])
   assert.ok(js.includes(selector),'missing scene host selector '+selector);
 });
 test('premium models include interactive WebGL, reduced-motion and lifecycle safeguards',()=>{
  const js=read('assets/premium-scenes.js');
- for(const token of ['getContext(\'webgl\'','pointermove','pointerdown','prefers-reduced-motion','IntersectionObserver','visibilitychange','requestAnimationFrame','function wing(','function tube(','function ell('])
+ for(const token of ['getContext(\'webgl\'','pointermove','pointerdown','prefers-reduced-motion','IntersectionObserver','visibilitychange','requestAnimationFrame','function wing(','function tube(','function ell(','BLUE=vec3(.12,.46,1.)','uForm','uScatter'])
   assert.ok(js.includes(token),'missing scene capability '+token);
 });
 test('external scene stylesheet provides responsive sizing and accessible interaction',()=>{

@@ -62,9 +62,10 @@ test('all interior pages request versioned scene assets to avoid stale cached re
     const html = read(page);
     assert.ok(html.includes('assets/premium-scenes.css?' + version), page + ' must load versioned scene CSS');
     assert.ok(html.includes('assets/premium-scenes.js?' + version), page + ' must load versioned scene runtime');
-    assert.equal((html.match(/assets\\/premium-scenes\\.css\\?/g) || []).length, 1, page + ' must load the scene stylesheet exactly once');
-    assert.equal((html.match(/assets\\/premium-scenes\\.js\\?/g) || []).length, 1, page + ' must load the scene runtime exactly once');
-    assert.doesNotMatch(html, /premium-scenes\\.(?:css|js)\\?[^"']*\\?v=/, page + ' must not contain duplicated cache-version parameters');
+    assert.equal(html.split('assets/premium-scenes.css?').length - 1, 1, page + ' must load the scene stylesheet exactly once');
+    assert.equal(html.split('assets/premium-scenes.js?').length - 1, 1, page + ' must load the scene runtime exactly once');
+    assert.ok(!html.includes('assets/premium-scenes.css?' + version + '?v='), page + ' must not duplicate the CSS cache version');
+    assert.ok(!html.includes('assets/premium-scenes.js?' + version + '?v='), page + ' must not duplicate the JS cache version');
   }
   const home = read('index.html');
   assert.ok(home.includes('assets/evolve.js'), 'homepage must keep its EVOLVE renderer');

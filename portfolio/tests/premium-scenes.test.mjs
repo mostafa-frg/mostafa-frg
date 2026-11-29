@@ -39,3 +39,18 @@ test('external scene stylesheet provides responsive sizing and accessible intera
  for(const token of ['.mosta-scene-canvas','.mosta-scene-tools','.mosta-scene-kali','.mosta-scene-termux','.mosta-scene-projects','mask-image','@media(max-width:760px)','prefers-reduced-motion'])
   assert.ok(css.includes(token),'missing scene style '+token);
 });
+
+test('the legacy 2D scene renderer is removed so each page has exactly one scene engine',()=>{
+ const site=read('assets/site.js');
+ assert.ok(!site.includes('function mountScene('),'legacy Canvas2D renderer must not coexist with WebGL');
+ assert.ok(!site.includes('getContext(\'2d\''),'site.js must not mount a second scene canvas');
+ assert.ok(!site.includes('mosta-scene-caption'),'legacy duplicate captions must not be injected');
+ const js=read('assets/premium-scenes.js');
+ assert.ok(js.includes('getContext(\'webgl\''),'single WebGL scene engine must remain active');
+});
+
+test('hero content keeps real controls clickable above the visual canvas',()=>{
+ const css=read('assets/premium-scenes.css');
+ assert.ok(css.includes(':is(a,button,input,select,textarea,label,[tabindex],[role=button])'),'hero interactive controls must restore pointer events');
+ assert.ok(css.includes('pointer-events:none'),'decorative hero content layer must not intercept the scene');
+});

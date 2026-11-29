@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d"><title id="t">MOSTA symbol</title><desc id="d">An original geometric M monogram formed from connected circuit paths.</desc><defs><linearGradient id="g" x1="18" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#eaffc5"/><stop offset=".48" stop-color="#b8ff3b"/><stop offset="1" stop-color="#55d9f2"/></linearGradient><filter id="f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M64 5 112 32v64l-48 27L16 96V32L64 5Z" fill="#0b151d" stroke="#b8ff3b" stroke-opacity=".72" stroke-width="2"/><path d="M29 91V38q0-7 7-7 4 0 7 4l21 27 21-27q3-4 7-4 7 0 7 7v53H83V55L69 73q-5 6-10 0L45 55v36H29Z" fill="url(#g)" filter="url(#f)"/><path d="M9 23h15M104 23h15M9 105h15M104 105h15" stroke="#55d9f2" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="23" r="4" fill="#55d9f2"/><circle cx="120" cy="23" r="4" fill="#55d9f2"/><circle cx="8" cy="105" r="4" fill="#55d9f2"/><circle cx="120" cy="105" r="4" fill="#55d9f2"/><path d="M64 15v14M64 99v14" stroke="#b8ff3b" stroke-opacity=".45" stroke-width="1.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">MOSTA monogram</title>
+  <desc id="desc">A precise geometric M monogram built from interlocking technical paths inside a restrained hexagonal frame.</desc>
+  <defs>
+    <linearGradient id="mark" x1="22" y1="18" x2="106" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8f7ff"/>
+      <stop offset=".48" stop-color="#65d5ef"/>
+      <stop offset="1" stop-color="#4385f5"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="15" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7adff2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#4c7ee8" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 7 111 34v60l-47 27-47-27V34L64 7Z" fill="#0a1424" stroke="url(#frame)" stroke-width="2.5"/>
+  <path d="M31 91V39h10l23 28 23-28h10v52H85V57L64 82 43 57v34H31Z" fill="url(#mark)"/>
+  <path d="M17 34h12M99 34h12M17 94h12M99 94h12" stroke="#65d5ef" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <circle cx="15" cy="34" r="3" fill="#65d5ef"/>
+  <circle cx="113" cy="34" r="3" fill="#65d5ef"/>
+  <circle cx="15" cy="94" r="3" fill="#4385f5"/>
+  <circle cx="113" cy="94" r="3" fill="#4385f5"/>
+</svg>

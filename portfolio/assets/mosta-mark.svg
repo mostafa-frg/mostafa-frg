@@ -1,22 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-  <title id="title">MOSTA monogram</title>
-  <desc id="desc">A precise geometric M monogram built from interlocking technical paths inside a restrained hexagonal frame.</desc>
-  <defs>
-    <linearGradient id="mark" x1="22" y1="18" x2="106" y2="110" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#d8f7ff"/>
-      <stop offset=".48" stop-color="#65d5ef"/>
-      <stop offset="1" stop-color="#4385f5"/>
-    </linearGradient>
-    <linearGradient id="frame" x1="15" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7adff2" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#4c7ee8" stop-opacity=".55"/>
-    </linearGradient>
-  </defs>
-  <path d="M64 7 111 34v60l-47 27-47-27V34L64 7Z" fill="#0a1424" stroke="url(#frame)" stroke-width="2.5"/>
-  <path d="M31 91V39h10l23 28 23-28h10v52H85V57L64 82 43 57v34H31Z" fill="url(#mark)"/>
-  <path d="M17 34h12M99 34h12M17 94h12M99 94h12" stroke="#65d5ef" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-  <circle cx="15" cy="34" r="3" fill="#65d5ef"/>
-  <circle cx="113" cy="34" r="3" fill="#65d5ef"/>
-  <circle cx="15" cy="94" r="3" fill="#4385f5"/>
-  <circle cx="113" cy="94" r="3" fill="#4385f5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">MOSTA</title>
+  <desc id="desc">A minimal architectural M monogram in a restrained navy square with a precise blue accent.</desc>
+  <rect x="2" y="2" width="92" height="92" rx="18" fill="#0B1422"/>
+  <rect x="2.75" y="2.75" width="90.5" height="90.5" rx="17.25" fill="none" stroke="#26384D" stroke-width="1.5"/>
+  <path d="M19 70V26h10l19 23 19-23h10v44H66V43L48 64 30 43v27H19Z" fill="#F3F6FA"/>
+  <path d="M66 70V43L48 64" fill="none" stroke="#55B8E8" stroke-width="3" stroke-linecap="square" opacity=".98"/>
+  <path d="M19 78h58" stroke="#55B8E8" stroke-width="2" stroke-linecap="round" opacity=".72"/>
 </svg>

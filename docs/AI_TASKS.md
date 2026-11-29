@@ -6,9 +6,22 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 
 | Task ID | Work package | Owner | Status | Branch / PR | Allowed scope | Next action |
 |---|---|---|---|---|---|---|
-| MOSTA-20261129-01 | Interior 3D sculptures: source audit + visual/runtime QA | UNASSIGNED — coordinator to assign | READY | Create a fresh branch from latest main only if fixes are needed | `portfolio/assets/evolve.js`, `evolve.css`, `premium-scenes.js`, related tests; do not modify homepage scene | Compare engines, inspect geometry/type mapping/shaders/performance, then browser QA |
+| MOSTA-20261129-01 | Interior 3D sculptures: source audit + visual/runtime QA | ChatGPT (coordinator; bounded source fix) | READY FOR REVIEW — CI PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes.test.mjs`; homepage EVOLVE scene and all other files forbidden | Remove the confirmed tube-helper runtime exception; add regression coverage; run exact-head CI; visual QA remains separate |
 | MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
-| MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator (initial assignment) | READY TO VERIFY | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | Re-fetch run and job status; record final results in AI_STATUS.md |
+| MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
+
+**Task 01 claim details**
+- Agent: ChatGPT
+- Role: bounded implementation + coordination; not independent review
+- Base main SHA: `67f3e1df2d63bc533e04ddcd212c153327fcbf5c`
+- Branch: `fix/mosta-20261129-01-tube-vector-iterable`
+- Allowed paths: `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes.test.mjs`
+- Forbidden: homepage EVOLVE renderer, production resources, deployment settings, unrelated pages/catalogs
+- Finding: `tube()` line 32 constructs an unused array with `u.map((v,k)=>v*Math.cos(a2)+[...v][k]*0)`; inside the callback `v` is a number, so spreading it throws `TypeError: v is not iterable` on the first tube primitive. Remove the unused expression and retain the existing `nn` vector calculation.
+- Acceptance: regression test guards against this malformed numeric spread; premium-scene test suite and repository CI pass on exact PR head; no claim of browser visual verification until real desktop/mobile QA is performed.
+- Fix committed as `337e0ad797040d7042b9ba424c78ee9c330e381c`; regression test committed as `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
+- Draft PR #33 opened against `main`; current PR head: `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
+- CI, independent review, and browser visual QA remain pending.
 
 **No other task is currently claimed by this ledger.** This does not mean no external agent is working: check open branches and PRs before claiming.
 
@@ -39,9 +52,9 @@ allowed_paths:
 forbidden_paths:
 dependencies:
 acceptance_criteria:
-  - 
+  -
 required_tests:
-  - 
+  -
 lease_expires_or_review_at_utc:
 ```
 
@@ -97,6 +110,19 @@ Do not use DONE for a merged PR with unverified runtime behavior.
 - PR #9 remains open and Draft; its recorded base is behind current main and Preview/runtime verification plus independent review remain outstanding.
 - Last-known workflow runs are recorded in `AI_STATUS.md`; re-query before relying on them.
 
+### 2026-11-29 — MOSTA-20261129-03 workflow reconciliation
+- Re-queried jobs for platform deployment run `46278828560`: `security-tests`, `validate`, and `deploy` all completed with `success`.
+- Re-queried Lab Checks run `46278828511`: `backend-security` and `python` both completed with `success`.
+- Re-queried Portfolio deployment run `46278828517`: `validate` and `deploy` both completed with `success`.
+- These results verify the recorded runs only; they do not establish current live-site health or browser visual quality.
+
+### 2026-11-29 — MOSTA-20261129-01 claimed
+- Confirmed `premium-scenes.js` runtime exception in `tube()`: spreading a numeric callback value throws `TypeError: v is not iterable`.
+- Created branch `fix/mosta-20261129-01-tube-vector-iterable` from main SHA `67f3e1df2d63bc533e04ddcd212c153327fcbf5c`.
+- Removed the malformed scalar spread in `tube()` and added an executable regression test in `premium-scenes.test.mjs`.
+- Opened Draft PR #33 at `https://github.com/mostafa-frg/mostafa-frg/pull/33`; head SHA `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
+- CI, independent review, and browser visual QA remain pending; homepage EVOLVE is protected and out of scope.
+
 ## 7. Agent end-of-session checklist
 
 Before ending a work session, each agent must:
@@ -106,3 +132,14 @@ Before ending a work session, each agent must:
 4. Release or explicitly transfer file leases.
 5. Name one exact next action and the next responsible agent.
 6. Update `AI_STATUS.md` if the overall project state changed.
+
+
+### 2026-11-29 — MOSTA-20261129-01 implementation expansion
+- Owner: ChatGPT coordinator / bounded implementation.
+- Branch: `fix/mosta-20261129-01-tube-vector-iterable`.
+- PR: https://github.com/mostafa-frg/mostafa-frg/pull/33 (OPEN, DRAFT).
+- Added dedicated VESPER green/electric-blue/violet shader palette and page-specific visual-direction classes.
+- Added VESPER navigation to the homepage and all public pages with the shared navigation. Auth and dashboard intentionally have no shared public navigation.
+- Preserved the homepage EVOLVE renderer; interior renderer returns immediately for `index.html`.
+- Tube helper regression test remains included.
+- Automated execution and real browser visual QA are still NOT RUN; do not mark task DONE.

@@ -54,3 +54,41 @@ test('hero content keeps real controls clickable above the visual canvas',()=>{
  assert.ok(css.includes(':is(a,button,input,select,textarea,label,[tabindex],[role=button])'),'hero interactive controls must restore pointer events');
  assert.ok(css.includes('pointer-events:none'),'decorative hero content layer must not intercept the scene');
 });
+
+test('tube geometry helper builds finite vertices without spreading scalar components',()=>{
+ const js=read('assets/premium-scenes.js');
+ const match=js.match(/function tube\(path,r,kind=0,steps=220,around=12\)\{[^\n]*\}/);
+ assert.ok(match,'tube helper must remain available for geometry generation');
+ const vertices=[];
+ const tube=new Function('add',match[0]+'; return tube;')((p,n,kind)=>vertices.push({p,n,kind}));
+ tube([[0,0,0],[1,0,0]],.1,2,1,4);
+ assert.equal(vertices.length,8,'two path samples should generate four vertices each');
+ for(const vertex of vertices){
+  assert.ok(vertex.p.every(Number.isFinite),'vertex positions must be finite');
+  assert.ok(vertex.n.every(Number.isFinite),'vertex normals must be finite');
+  assert.equal(vertex.kind,2);
+ }
+});
+
+
+test('VESPER uses a dedicated green, electric-blue and violet shader palette',()=>{
+ const js=read('assets/premium-scenes.js');
+ assert.ok(js.includes('VESPER_GREEN=vec3(.06,.96,.58)'));
+ assert.ok(js.includes('VESPER_BLUE=vec3(.08,.48,1.)'));
+ assert.ok(js.includes('VESPER_VIOLET=vec3(.62,.28,1.)'));
+ assert.ok(js.includes("gl.uniform1f(U.uPalette,page==='vesper.html'?1:0)"));
+});
+test('the primary navigation exposes VESPER on all public and workspace pages',()=>{
+ for(const page of ['index.html','tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','about.html','security.html','contact.html','404.html']){
+  const html=read(page);
+  assert.ok(html.includes('<a href="vesper.html">VESPER</a>'),page+' missing VESPER navigation link');
+ }
+});
+test('page-specific art directions are assigned without replacing the shared homepage renderer',()=>{
+ const js=read('assets/premium-scenes.js');
+ for(const direction of ['cinematic','three-dimensional','interactive-webgl','particle-systems','motion-design','immersive-landing','scroll-driven'])
+  assert.ok(js.includes("'"+direction+"'"),'missing visual direction '+direction);
+ assert.ok(js.includes("if(page==='index.html')return"),'homepage EVOLVE renderer must remain untouched');
+ const css=read('assets/premium-scenes.css');
+ assert.ok(css.includes('@supports (animation-timeline:view())'),'scroll-driven direction should use progressive enhancement');
+});

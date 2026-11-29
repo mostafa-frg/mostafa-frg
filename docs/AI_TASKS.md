@@ -10,6 +10,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 | MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
 | MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | READY FOR REVIEW — VISUAL QA PENDING | `feat/mosta-20261129-04-signature-tab-scenes` / [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `portfolio/tests/premium-scenes.test.mjs`, the 13 interior HTML asset references, `docs/AI_TASKS.md`; homepage EVOLVE renderer forbidden | Obtain independent review and real desktop/mobile browser visual QA; keep Draft until evidence exists |
+| MOSTA-20261130-01 | Fix interior scene boot on extensionless Worker routes | ChatGPT | IN PROGRESS | `fix/mosta-extensionless-scene-routes-20261130` | `portfolio/assets/premium-scenes.js`, route regression test, task ledger; homepage EVOLVE protected | Normalize `/tools` to `tools.html`, verify on live Browser Run after deploy |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -198,3 +199,11 @@ Before ending a work session, each agent must:
 - An earlier intermediate commit `b232e09c91c3861c61bef667bede3ba34e93ae1f` had a Lab Checks failure, superseded by the passing exact-head run.
 - Current static source audit passes 13/13 route hosts, unique models/palettes, single versioned CSS/JS references; homepage remains unchanged.
 - Remaining blocker: actual desktop/mobile browser visual QA and GPU rendering/performance evidence. Keep PR #41 Draft; do not merge/deploy until that gate is completed.
+
+
+### 2026-11-30 — MOSTA-20261130-01 claimed
+- Live Browser Run against the deployed Worker returned HTTP 200 for `/tools`, but the page pathname normalized to `/tools` while `premium-scenes.js` only recognized `tools.html`; the runtime exited before selecting a scene profile or creating a canvas (`.mosta-scene-host` was absent).
+- Scope: normalize extensionless Worker paths and trailing slashes to the existing `.html` route identifiers; preserve `/` as `index.html` and keep homepage EVOLVE untouched.
+- Add an executable route resolver regression test for root, extensionless, `.html`, and trailing-slash paths.
+- Bump the scene CSS/JS cache key on all 13 interior routes to `mosta-scenes-20261130-01` so clients cannot reuse the runtime that failed to recognize extensionless routes.
+- Required next: exact-head CI, merge/deploy, then Browser Run desktop/mobile verification that each route creates its expected scene host and canvas with no page errors.

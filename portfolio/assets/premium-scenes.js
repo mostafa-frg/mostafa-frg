@@ -22,17 +22,6 @@ const host=page==='vesper.html'?document.querySelector('#vesperStage'):document.
 if(!host||host.dataset.sceneReady)return;
 host.dataset.sceneReady='premium';
 host.classList.add('mosta-scene-host','mosta-scene-page-hero');
-const style=document.createElement('style');style.textContent=`
-.mosta-scene-host{position:relative!important;isolation:isolate;min-height:360px;overflow:visible}
-.mosta-scene-host .mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:1}
-.mosta-scene-host .mosta-scene-caption{position:absolute;z-index:3;right:18px;bottom:12px;display:flex;flex-direction:column;gap:4px;text-align:right;pointer-events:none;text-shadow:0 2px 12px #05060f}
-.mosta-scene-caption span{font:700 10px ui-monospace,monospace;letter-spacing:.2em;color:#dbe7ff}
-.mosta-scene-caption small{font:9px ui-monospace,monospace;letter-spacing:.12em;color:#8fb4ff}
-.mosta-scene-host .mosta-scene-hit{position:absolute;z-index:4;top:12px;right:12px;width:42px;height:42px;border:1px solid rgba(143,180,255,.38);border-radius:50%;background:rgba(8,12,30,.68);color:#b8d4ff;font:20px ui-monospace,monospace;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(8px)}
-.mosta-scene-host .mosta-scene-hit:active{cursor:grabbing}
-.mosta-scene-host .mosta-scene-hit:focus-visible{outline:2px solid #62d7ee;outline-offset:-5px}
-@media(max-width:760px){.mosta-scene-host{min-height:390px!important}.mosta-scene-host .mosta-scene-caption{right:10px;bottom:8px}}
-`;document.head.append(style);
 const canvas=document.createElement('canvas');canvas.className='mosta-scene-canvas';canvas.setAttribute('aria-hidden','true');
 const cap=document.createElement('div');cap.className='mosta-scene-caption';const label=document.createElement('span'),sub=document.createElement('small');label.textContent=cfg[1];sub.textContent=cfg[2];cap.append(label,sub);
 const hit=document.createElement('button');hit.type='button';hit.className='mosta-scene-hit';hit.textContent='↻';hit.setAttribute('aria-label','Interact with the 3D '+cfg[0]+' model. Drag or move pointer to rotate; tap to trigger a light pulse.');

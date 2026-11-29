@@ -1,10 +1,10 @@
 # MOSTA — Shared Project Status
 
-**Last reconciled:** 2026-11-29  
+**Last reconciled:** 2026-11-29 21:30 UTC  
 **Repository:** `mostafa-frg/mostafa-frg`  
 **Default branch:** `main`  
-**Verified main SHA:** `8fc75c8ffae2cd2b7bc0dcb1a6996123766e6bad`  
-**Commit:** `feat(portfolio): enrich interior sculptures with EVOLVE-grade particle detailing (#29)`
+**Verified main SHA:** `f0048e4378ee5dc05cc89917fce581c405d6afe4`  
+**Commit:** `Fix MOSTA particle scene visibility and tab morphing`
 
 > This file is a snapshot, not a live feed. Every agent must re-check GitHub before acting and update this file through a PR when state changes.
 
@@ -99,3 +99,46 @@ Never delete a known blocker simply because a new agent starts a session.
 - Browser runtime / desktop-mobile visual QA: NOT RUN.
 - Production deployment: NOT RUN.
 - Do not merge or claim visual completion until exact-head CI and real browser QA are recorded.
+
+
+## 8. MOSTA-20261129-04 — Per-tab 3D signature upgrade
+
+**State:** IMPLEMENTED ON DRAFT PR; EXACT-HEAD CI PASSED; VISUAL QA PENDING.
+
+- PR: https://github.com/mostafa-frg/mostafa-frg/pull/41
+- Branch: `feat/mosta-20261129-04-signature-tab-scenes`.
+- Source implementation head: `070ec83e3bd6e2a979e39bad2eab01fd3437fb7f`; later PR commits update only shared handoff/status documentation and PR metadata, not application source.
+- Each of the 13 interior routes has its own scene profile: palette, framing scale, motion amplitude and rotation rate. Existing route-specific procedural geometry and category-driven morphing are retained.
+- Scene CSS and JS references are versioned on all 13 interior pages to avoid stale cached assets.
+- Added route/model/profile/cache regression coverage and aligned the existing VESPER palette test with the new profile contract.
+- Exact-head Lab Checks runs `46312360475` and `46312355154`: SUCCESS. Portfolio/particle tests: **182/182 passed**; backend-security, Python tests, and offline lab smoke checks passed.
+- Portfolio validation run `46312360477`: SUCCESS; deployment skipped on PR event. Platform validation/security run `46312360469`: SUCCESS; deployment skipped on PR event.
+- Main commit `f0048e4378ee5dc05cc89917fce581c405d6afe4` had successful main-branch Lab Checks `46308027902`, Portfolio deployment `46308027835`, and platform deployment `46308027878`.
+- Homepage `index.html`, `evolve.js`, and `evolve.css` are unchanged.
+- Real-browser desktop/mobile visual QA: **NOT RUN**. Production deployment: **NOT RUN**. PR remains Draft; do not merge until independent review and browser visual evidence are recorded.
+
+### Next action
+Run independent review, then real-browser desktop/mobile visual QA for all interior routes. If any scene is missing or clipped, fix it on the task branch and rerun the exact-head checks. Do not alter the homepage EVOLVE renderer.
+
+
+## 9. MOSTA-20261129-04 continuation — cache-reference correction
+- User requested continuation after work stopped; ChatGPT resumed from the shared branch and took over the limited source-fix lease.
+- Corrected duplicated cache-version parameters in `about.html`, `auth.html`, `dashboard.html`, `projects.html`, and `vesper.html`.
+- Strengthened route regression coverage to require exactly one scene CSS and JS reference per interior page and reject duplicate `?v=` parameters.
+- Static source audit passed: 13/13 interior routes have one versioned CSS and JS reference; 13/13 scene profiles have unique palettes; homepage `index.html` is unchanged. Exact-head CI and browser visual QA still need re-running.
+- PR #41 remains Draft; no Production deployment or merge.
+
+
+## 10. 2026-11-30 continuation — exact-head CI verified
+
+**Current PR head:** `f70236e2caf5115a8f9aae8dbd47a665fb960eb2`  
+**State:** CI VERIFIED / STATIC ROUTE AUDIT VERIFIED / BROWSER VISUAL QA NOT RUN.
+
+- Lab Checks run `46314512711` (run 1477): SUCCESS. Both `python` and `backend-security` jobs succeeded; the Python job includes `node --check portfolio/assets/premium-scenes.js` and `node --test portfolio/tests/*.mjs`, plus all lab smoke tests.
+- Portfolio validation run `46314512723` (run 538): SUCCESS. All required-file, YAML, JS syntax, regex/platform/tool-closure/terminal tests, HTML-link/navigation, privacy-indexing and size-budget steps passed. Its `deploy` job was SKIPPED because this is a pull-request validation, not a main-branch production deployment.
+- Platform run `46314512760` (run 563): security-tests and validate succeeded; deploy job SKIPPED.
+- The earlier intermediate head `b232e09c91c3861c61bef667bede3ba34e93ae1f` had a Lab Checks failure; the subsequent current-head run above passed. Do not carry the intermediate failure forward as current status.
+- Static audit on current branch: 13/13 interior pages have one versioned scene stylesheet and runtime reference, valid scene hosts and distinct scene models/palettes. Homepage `portfolio/index.html` is unchanged from `main`.
+- Real browser desktop/mobile screenshots, actual GPU rendering/frame-rate validation, and live visual QA remain NOT RUN. No production deployment or merge.
+
+**Next owner/action:** perform real browser visual QA on a deployed Preview or local browser. Do not mark visual completion or merge until the rendered result is inspected.

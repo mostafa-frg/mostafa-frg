@@ -6,9 +6,10 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 
 | Task ID | Work package | Owner | Status | Branch / PR | Allowed scope | Next action |
 |---|---|---|---|---|---|---|
-| MOSTA-20261129-01 | Interior 3D sculptures: source audit + visual/runtime QA | ChatGPT (coordinator; bounded source fix) | READY FOR REVIEW — CI PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes.test.mjs`; homepage EVOLVE scene and all other files forbidden | Remove the confirmed tube-helper runtime exception; add regression coverage; run exact-head CI; visual QA remains separate |
+| MOSTA-20261129-01 | Interior 3D sculptures: tube-helper repair and VESPER | ChatGPT | MERGED — VERIFY PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | Completed; homepage EVOLVE remains protected | PR #33 merged; runtime visual QA is tracked by MOSTA-20261129-04 |
 | MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
+| MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | READY FOR REVIEW — VISUAL QA PENDING | `feat/mosta-20261129-04-signature-tab-scenes` / [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `portfolio/tests/premium-scenes.test.mjs`, the 13 interior HTML asset references, `docs/AI_TASKS.md`; homepage EVOLVE renderer forbidden | Obtain independent review and real desktop/mobile browser visual QA; keep Draft until evidence exists |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -23,7 +24,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 - Draft PR #33 opened against `main`; current PR head: `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
 - CI, independent review, and browser visual QA remain pending.
 
-**No other task is currently claimed by this ledger.** This does not mean no external agent is working: check open branches and PRs before claiming.
+Task 04 is the active interior-scene lease. The homepage EVOLVE renderer (`portfolio/assets/evolve.js` and `evolve.css`) is explicitly protected. Check this ledger before taking overlapping work.
 
 ## 2. Agent roster and assignment defaults
 
@@ -143,3 +144,57 @@ Before ending a work session, each agent must:
 - Preserved the homepage EVOLVE renderer; interior renderer returns immediately for `index.html`.
 - Tube helper regression test remains included.
 - Automated execution and real browser visual QA are still NOT RUN; do not mark task DONE.
+
+
+### 2026-11-29 — MOSTA-20261129-04 claimed
+- Owner: ChatGPT (implementation + coordination).
+- Base main SHA: `f0048e4378ee5dc05cc89917fce581c405d6afe4`.
+- Branch: `feat/mosta-20261129-04-signature-tab-scenes`.
+- Scope: page-specific interior 3D scene identity, animation, responsive visibility, asset delivery/cache busting, and regression coverage. Homepage EVOLVE source is forbidden.
+- Baseline evidence: PR #33, #35 and #36 are merged; latest main Lab Checks run `46308027902`, Portfolio deployment run `46308027835`, and platform deployment run `46308027878` all succeeded for `f0048e4378ee5dc05cc89917fce581c405d6afe4`. These checks do not prove real-browser visual appearance.
+- Current main already maps distinct procedural point sculptures to interior pages, but all share one renderer and a mostly shared blue/pink palette; no desktop/mobile browser screenshot evidence is recorded. The new task targets distinct scene character and visible, consistent EVOLVE-grade motion without replacing the homepage.
+- Required acceptance: each route has a distinct recognizable model; smooth formation/rotation/pointer response; responsive desktop/mobile stage; reduced-motion still frame; graceful WebGL fallback; all page references versioned consistently; route and runtime contract tests; exact-head CI; visual QA status reported honestly.
+- No Production settings, secrets, databases, DNS, or account-level resources may be changed. Keep the PR Draft until tests, independent review, and visual verification are complete.
+
+
+### 2026-11-29 — MOSTA-20261129-04 implementation handoff
+- Branch: `feat/mosta-20261129-04-signature-tab-scenes`.
+- PR: https://github.com/mostafa-frg/mostafa-frg/pull/41 (OPEN, DRAFT).
+- PR head at creation: `cf9ce8695760fb8701ad4a7b6f1b3cb9e6147db2`; base: `f0048e4378ee5dc05cc89917fce581c405d6afe4`.
+- Changed files: `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `portfolio/tests/premium-scenes.test.mjs`, 13 interior HTML asset references, and this ledger.
+- Added 13 per-route scene profiles with distinct palette IDs, framing scales, motion amplitudes and spin factors; extended the WebGL shader with per-route palette selection and motion control; preserved existing route-specific geometry and category morphing.
+- Added cache-versioned CSS/JS references to all 13 interior pages. Homepage index/evolve renderer unchanged.
+- Added `portfolio/tests/premium-scenes-identity.test.mjs` for route geometry, profile uniqueness, motion uniforms, category morph restoration, versioned assets and homepage isolation.
+- Exact-head CI: PASS on `070ec83e3bd6e2a979e39bad2eab01fd3437fb7f`. Lab Checks runs `46312360475` and `46312355154` succeeded; Node portfolio/particle suite: 182/182 passed; backend security, Python tests, and lab smoke checks passed. Portfolio validation run `46312360477` succeeded; platform validation/security run `46312360469` succeeded. Deployment jobs were skipped for the PR event.
+- Browser desktop/mobile visual QA: NOT RUN. Production deployment: NOT RUN.
+- Next action: inspect exact-head GitHub Actions results, fix any failures without weakening assertions, then obtain independent review and real browser visual evidence. Do not merge or deploy this branch to Production.
+
+
+### 2026-11-29 — MOSTA-20261129-04 exact-head CI update
+- PR #41 remains OPEN / DRAFT, head `070ec83e3bd6e2a979e39bad2eab01fd3437fb7f`, base `main` at `f0048e4378ee5dc05cc89917fce581c405d6afe4`.
+- Lab Checks `46312360475` and `46312355154`: SUCCESS on the exact head. Portfolio + particle runtime contract suite: 182 tests passed, 0 failed. Python pytest, offline network/PCAP/HTTP/Flask smoke tests, shell installer and Docker Compose checks passed. Backend security checks passed.
+- Portfolio workflow `46312360477`: validation passed; deployment skipped because this is a pull request. Platform workflow `46312360469`: validation and security tests passed; deploy skipped because this is a pull request.
+- Browser visual QA remains NOT RUN; no Production deployment or merge was performed.
+
+### 2026-11-29 — MOSTA-20261129-04 claimed by Claude Code for visual/runtime QA
+- Owner for this step: Claude Code (independent reviewer role for this task only; did not author the implementation commits).
+- Verified `origin/feat/mosta-20261129-04-signature-tab-scenes` HEAD is `7417a555a4664c74b1ab5dfdc0d8ce749bc81369` (2 docs-only commits past the `070ec83` head CI ran against; application source unchanged since then).
+- Scope: real-browser desktop + mobile visual QA of all 13 interior routes on PR #41; fix only evidence-backed root causes on this same branch; homepage `index.html`/`evolve.js`/`evolve.css` are out of scope and will not be touched.
+- Lease: `portfolio/assets/premium-scenes.js` and the 13 interior HTML files, for defect fixes only. Will record release in the handoff below.
+
+
+### 2026-11-29 — MOSTA-20261129-04 takeover and cache-reference correction
+- User requested continuation after the previous visual-QA session stopped. ChatGPT resumed coordination and took over the narrow source-fix lease; Claude's prior QA lease is superseded for this continuation.
+- Independent source audit found duplicated cache query parameters on `about.html`, `auth.html`, `projects.html`, and `vesper.html` (for example, `?v=mosta-scenes-20261129-04?v=mosta-scenes-20261129-04`). This is malformed cache-versioning and the prior substring-only test did not detect it.
+- Normalized all four stylesheet and runtime references to exactly one `?v=mosta-scenes-20261129-04` parameter.
+- Strengthened the route asset regression test to assert exactly one stylesheet/runtime reference per page and reject repeated cache-version parameters.
+- Homepage EVOLVE files remain untouched. No production deployment or merge performed.
+- Next: run exact-head CI, inspect any failures, then complete real-browser desktop/mobile visual QA for all 13 routes. Keep PR #41 Draft until review and visual evidence are complete.
+
+
+### 2026-11-30 — MOSTA-20261129-04 exact-head CI completion
+- Current PR #41 head `f70236e2caf5115a8f9aae8dbd47a665fb960eb2` has successful Lab Checks run `46314512711` (both Python and backend-security jobs), portfolio validation run `46314512723`, and platform security/validation run `46314512760`.
+- All three workflow deploy jobs were skipped; no Production deployment occurred.
+- An earlier intermediate commit `b232e09c91c3861c61bef667bede3ba34e93ae1f` had a Lab Checks failure, superseded by the passing exact-head run.
+- Current static source audit passes 13/13 route hosts, unique models/palettes, single versioned CSS/JS references; homepage remains unchanged.
+- Remaining blocker: actual desktop/mobile browser visual QA and GPU rendering/performance evidence. Keep PR #41 Draft; do not merge/deploy until that gate is completed.

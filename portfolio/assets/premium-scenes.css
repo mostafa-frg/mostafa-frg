@@ -1,21 +1,42 @@
-/* EVOLVE-grade scene staging. CSP-safe external stylesheet. */
+/* MOSTA page-specific visual direction system — external stylesheet for strict CSP. */
 .mosta-scene-host{position:relative!important;isolation:isolate;overflow:hidden}
-.mosta-scene-host>.mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:1}
-.mosta-scene-host>.mosta-scene-caption{position:absolute;z-index:3;right:clamp(16px,3vw,42px);bottom:18px;display:flex;flex-direction:column;gap:5px;text-align:right;pointer-events:none;text-shadow:0 2px 14px #05060f}
-.mosta-scene-caption span{font:700 10px ui-monospace,monospace;letter-spacing:.2em;color:#dbe7ff}
-.mosta-scene-caption small{font:9px ui-monospace,monospace;letter-spacing:.12em;color:#8fb4ff}
-.mosta-scene-host>.mosta-scene-hit{position:absolute;z-index:4;top:14px;right:14px;width:42px;height:42px;padding:0;border:1px solid rgba(143,180,255,.38);border-radius:50%;background:rgba(8,12,30,.68);color:#b8d4ff;font:20px ui-monospace,monospace;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(8px)}
-.mosta-scene-host>.mosta-scene-hit:focus-visible{outline:2px solid #62d7ee;outline-offset:3px}
-.mosta-scene-host.premium-scene-ready>.mosta-scene-canvas{filter:drop-shadow(0 0 22px rgba(65,132,255,.24))}
+.mosta-scene-host>.mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:.96}
 .portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:min(100svh - 64px,860px);display:flex;align-items:center}
 .portal-hero.mosta-scene-host>.wrap,.directory-hero.mosta-scene-host>.wrap,.hero.mosta-scene-host>.wrap{position:relative;z-index:2;width:100%;pointer-events:none}
 .portal-hero.mosta-scene-host a,.portal-hero.mosta-scene-host button,.directory-hero.mosta-scene-host a,.directory-hero.mosta-scene-host button,.hero.mosta-scene-host a,.hero.mosta-scene-host button{pointer-events:auto}
 .portal-hero.mosta-scene-host:after,.directory-hero.mosta-scene-host:after,.hero.mosta-scene-host:after{display:none!important}
-.portal-hero.mosta-scene-host{background:radial-gradient(ellipse 45% 65% at 78% 48%,rgba(30,100,255,.14),transparent 72%),radial-gradient(ellipse 34% 48% at 90% 34%,rgba(255,40,150,.12),transparent 70%),#04050d}
+.portal-hero.mosta-scene-host{background:radial-gradient(ellipse 42% 66% at 76% 48%,rgba(30,100,255,.16),transparent 72%),radial-gradient(ellipse 30% 44% at 88% 36%,rgba(255,40,150,.12),transparent 70%),#04050d}
 .portal-hero.mosta-scene-host .wrap{max-width:1180px}
-.portal-hero.mosta-scene-host h1,.directory-hero.mosta-scene-host h1,.hero.mosta-scene-host h1{text-shadow:0 0 36px rgba(80,120,255,.28)}
-.portal-hero.mosta-scene-host .terminal-stats,.portal-hero.mosta-scene-host .terminal-controls,.portal-hero.mosta-scene-host .hero-stats{position:relative}
+.portal-hero.mosta-scene-host h1,.directory-hero.mosta-scene-host h1,.hero.mosta-scene-host h1{text-shadow:0 0 36px rgba(80,120,255,.24)}
+/* Keep the information column readable; particle light falls away before the copy. */
+.portal-hero.mosta-scene-host>.mosta-scene-canvas,.directory-hero.mosta-scene-host>.mosta-scene-canvas,.hero.mosta-scene-host>.mosta-scene-canvas{mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 25%,#000 48%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 25%,#000 48%,#000 100%)}
+.mosta-scene-tools{background:radial-gradient(ellipse at 78% 50%,rgba(25,104,255,.19),transparent 48%),#050813}
+.mosta-scene-systems{background:radial-gradient(ellipse at 78% 48%,rgba(37,185,220,.16),transparent 50%),#061018}
+.mosta-scene-terminal-tools{background:radial-gradient(ellipse at 78% 48%,rgba(70,145,255,.18),transparent 48%),linear-gradient(135deg,#050811,#0a1020)}
+.mosta-scene-kali{background:radial-gradient(ellipse at 78% 48%,rgba(255,65,105,.16),transparent 50%),#09070e}
+.mosta-scene-termux{background:radial-gradient(ellipse at 78% 48%,rgba(80,225,160,.14),transparent 48%),#06100e}
+.mosta-scene-projects{background:radial-gradient(ellipse at 78% 48%,rgba(155,105,255,.17),transparent 48%),#090713}
+.mosta-scene-about{background:radial-gradient(ellipse at 78% 48%,rgba(70,180,220,.15),transparent 48%),#061018}
+.mosta-scene-security{background:radial-gradient(ellipse at 78% 48%,rgba(55,205,185,.16),transparent 48%),#04100f}
+.mosta-scene-contact{background:radial-gradient(ellipse at 78% 48%,rgba(60,155,255,.16),transparent 48%),#06101a}
+.mosta-scene-404{background:radial-gradient(ellipse at 78% 48%,rgba(255,85,170,.16),transparent 48%),#0c0712}
+.mosta-scene-host .wrap>*{position:relative;z-index:2}
+.mosta-scene-host .wrap h1,.mosta-scene-host .wrap p,.mosta-scene-host .wrap .eyebrow,.mosta-scene-host .wrap .portal-kicker{max-width:58%;text-wrap:balance}
+.mosta-scene-host .wrap .hero-stats,.mosta-scene-host .wrap .terminal-stats,.mosta-scene-host .wrap .terminal-controls{position:relative;z-index:3}
+.mosta-scene-auth,.mosta-scene-dashboard{background:radial-gradient(ellipse at 78% 50%,rgba(35,110,255,.14),transparent 52%),#070a14}
 .auth-card.mosta-scene-host,.dash-head.mosta-scene-host{min-height:360px}
-#vesperStage.mosta-scene-host{min-height:520px}
-@media(max-width:760px){.portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:780px!important;padding-top:390px!important;align-items:flex-end}.mosta-scene-caption{right:12px;bottom:10px}.mosta-scene-host>.mosta-scene-hit{top:10px;right:10px}}
+.auth-card.mosta-scene-host>.mosta-scene-canvas,.dash-head.mosta-scene-host>.mosta-scene-canvas{opacity:.38}
+#vesperStage.mosta-scene-host{min-height:520px;background:radial-gradient(ellipse at center,rgba(65,230,190,.08),transparent 70%)}
+.mosta-scene-vesper>.mosta-scene-canvas{filter:hue-rotate(75deg) saturate(1.35) drop-shadow(0 0 26px rgba(70,235,190,.28))}
+.mosta-scene-host.premium-scene-ready>.mosta-scene-canvas{filter:drop-shadow(0 0 22px rgba(65,132,255,.24))}
+.mosta-scene-kali.premium-scene-ready>.mosta-scene-canvas{filter:drop-shadow(0 0 28px rgba(255,65,105,.28))}
+.mosta-scene-termux.premium-scene-ready>.mosta-scene-canvas{filter:drop-shadow(0 0 26px rgba(80,225,160,.25))}
+.mosta-scene-projects.premium-scene-ready>.mosta-scene-canvas{filter:drop-shadow(0 0 28px rgba(155,105,255,.27))}
+@media(max-width:760px){
+ .portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:780px!important;padding-top:390px!important;align-items:flex-end}
+ .portal-hero.mosta-scene-host>.mosta-scene-canvas,.directory-hero.mosta-scene-host>.mosta-scene-canvas,.hero.mosta-scene-host>.mosta-scene-canvas{height:410px;bottom:auto;mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.9) 65%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.9) 65%,transparent 100%)}
+ .mosta-scene-host .wrap h1,.mosta-scene-host .wrap p,.mosta-scene-host .wrap .eyebrow,.mosta-scene-host .wrap .portal-kicker{max-width:100%}
+ .mosta-scene-host .wrap{padding-bottom:28px}
+ #vesperStage.mosta-scene-host{min-height:390px}
+}
 @media(prefers-reduced-motion:reduce){.mosta-scene-host>.mosta-scene-canvas{animation:none!important;transition:none!important}}

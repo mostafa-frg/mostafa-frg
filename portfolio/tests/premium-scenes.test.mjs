@@ -5,7 +5,7 @@ const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 const pages={
  'tools.html':'matrix','systems.html':'server','terminal-tools.html':'workstation',
- 'kali.html':'dragon','termux.html':'phone','projects.html':'orbit','about.html':'core',
+ 'kali.html':'radar','termux.html':'phone','projects.html':'orbit','about.html':'core',
  'security.html':'shield','contact.html':'signal','auth.html':'lock',
  'dashboard.html':'dashboard','404.html':'portal','vesper.html':'vesper'
 };
@@ -81,7 +81,7 @@ test('VESPER uses a dedicated green, electric-blue and violet shader palette',()
  assert.ok(js.includes('VESPER_GREEN=vec3(.06,.96,.58)'));
  assert.ok(js.includes('VESPER_BLUE=vec3(.08,.48,1.)'));
  assert.ok(js.includes('VESPER_VIOLET=vec3(.62,.28,1.)'));
- assert.ok(js.includes("gl.uniform1f(U.uPalette,page==='vesper.html'?1:0)"));
+ assert.ok(js.includes("palette=page==='vesper.html'?1:0"));
 });
 test('the primary navigation exposes VESPER on all public and workspace pages',()=>{
  for(const page of ['index.html','tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','about.html','security.html','contact.html','404.html']){

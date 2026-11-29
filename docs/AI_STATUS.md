@@ -119,3 +119,11 @@ Never delete a known blocker simply because a new agent starts a session.
 
 ### Next action
 Run independent review, then real-browser desktop/mobile visual QA for all interior routes. If any scene is missing or clipped, fix it on the task branch and rerun the exact-head checks. Do not alter the homepage EVOLVE renderer.
+
+
+## 9. MOSTA-20261129-04 continuation — cache-reference correction
+- User requested continuation after work stopped; ChatGPT resumed from the shared branch and took over the limited source-fix lease.
+- Corrected duplicated cache-version parameters in `about.html`, `auth.html`, `projects.html`, and `vesper.html`.
+- Strengthened route regression coverage to require exactly one scene CSS and JS reference per interior page and reject duplicate `?v=` parameters.
+- Source-level fix committed on `feat/mosta-20261129-04-signature-tab-scenes`; exact-head CI and browser visual QA still need re-running.
+- PR #41 remains Draft; no Production deployment or merge.

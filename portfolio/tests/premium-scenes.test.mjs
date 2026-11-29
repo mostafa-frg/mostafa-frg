@@ -57,7 +57,7 @@ test('hero content keeps real controls clickable above the visual canvas',()=>{
 
 test('tube geometry helper builds finite vertices without spreading scalar components',()=>{
  const js=read('assets/premium-scenes.js');
- const match=js.match(/function tube\\(path,r,kind=0,steps=220,around=12\\)\\{[^\\n]*\\}/);
+ const match=js.match(/function tube\(path,r,kind=0,steps=220,around=12\)\{[^\n]*\}/);
  assert.ok(match,'tube helper must remain available for geometry generation');
  const vertices=[];
  const tube=new Function('add',match[0]+'; return tube;')((p,n,kind)=>vertices.push({p,n,kind}));

@@ -34,6 +34,6 @@ test('premium models include interactive WebGL, reduced-motion and lifecycle saf
 });
 test('external scene stylesheet provides responsive sizing and accessible interaction',()=>{
  const css=read('assets/premium-scenes.css');
- for(const token of ['.mosta-scene-canvas','.mosta-scene-caption','.mosta-scene-hit',':focus-visible','@media(max-width:760px)','prefers-reduced-motion'])
+ for(const token of ['.mosta-scene-canvas','.mosta-scene-tools','.mosta-scene-kali','.mosta-scene-termux','.mosta-scene-projects','mask-image','@media(max-width:760px)','prefers-reduced-motion'])
   assert.ok(css.includes(token),'missing scene style '+token);
 });

@@ -54,3 +54,18 @@ test('hero content keeps real controls clickable above the visual canvas',()=>{
  assert.ok(css.includes(':is(a,button,input,select,textarea,label,[tabindex],[role=button])'),'hero interactive controls must restore pointer events');
  assert.ok(css.includes('pointer-events:none'),'decorative hero content layer must not intercept the scene');
 });
+
+test('tube geometry helper builds finite vertices without spreading scalar components',()=>{
+ const js=read('assets/premium-scenes.js');
+ const match=js.match(/function tube\\(path,r,kind=0,steps=220,around=12\\)\\{[^\\n]*\\}/);
+ assert.ok(match,'tube helper must remain available for geometry generation');
+ const vertices=[];
+ const tube=new Function('add',match[0]+'; return tube;')((p,n,kind)=>vertices.push({p,n,kind}));
+ tube([[0,0,0],[1,0,0]],.1,2,1,4);
+ assert.equal(vertices.length,8,'two path samples should generate four vertices each');
+ for(const vertex of vertices){
+  assert.ok(vertex.p.every(Number.isFinite),'vertex positions must be finite');
+  assert.ok(vertex.n.every(Number.isFinite),'vertex normals must be finite');
+  assert.equal(vertex.kind,2);
+ }
+});

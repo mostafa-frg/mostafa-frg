@@ -48,3 +48,9 @@ test('the legacy 2D scene renderer is removed so each page has exactly one scene
  const js=read('assets/premium-scenes.js');
  assert.ok(js.includes('getContext(\'webgl\''),'single WebGL scene engine must remain active');
 });
+
+test('hero content keeps real controls clickable above the visual canvas',()=>{
+ const css=read('assets/premium-scenes.css');
+ assert.ok(css.includes(':is(a,button,input,select,textarea,label,[tabindex],[role=button])'),'hero interactive controls must restore pointer events');
+ assert.ok(css.includes('pointer-events:none'),'decorative hero content layer must not intercept the scene');
+});

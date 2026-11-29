@@ -25,3 +25,17 @@ test('homepage EVOLVE implementation remains independent', () => {
   const runtime = read('assets/premium-scenes.js');
   assert.match(runtime, /if\(page==='index\.html'\)return/);
 });
+
+test('same-origin navigation keeps the outgoing scene visible during route changes', () => {
+  const css = read('assets/premium-scenes.css');
+  assert.match(css, /@view-transition\s*\{\s*navigation:auto\s*\}/);
+  assert.match(css, /view-transition-name:mosta-scene/);
+  assert.match(css, /::view-transition-old\(mosta-scene\)/);
+  assert.match(css, /::view-transition-new\(mosta-scene\)/);
+  assert.match(css, /prefers-reduced-motion:reduce[\s\S]*::view-transition-group\(mosta-scene\)/);
+});
+
+test('fallback renderer shares the same transition identity as the WebGL canvas', () => {
+  const runtime = read('assets/premium-scenes.js');
+  assert.match(runtime, /fallback\.className='mosta-scene-canvas mosta-scene-fallback-canvas'/);
+});

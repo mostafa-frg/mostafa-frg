@@ -69,3 +69,26 @@ test('tube geometry helper builds finite vertices without spreading scalar compo
   assert.equal(vertex.kind,2);
  }
 });
+
+
+test('VESPER uses a dedicated green, electric-blue and violet shader palette',()=>{
+ const js=read('assets/premium-scenes.js');
+ assert.ok(js.includes('VESPER_GREEN=vec3(.06,.96,.58)'));
+ assert.ok(js.includes('VESPER_BLUE=vec3(.08,.48,1.)'));
+ assert.ok(js.includes('VESPER_VIOLET=vec3(.62,.28,1.)'));
+ assert.ok(js.includes("gl.uniform1f(U.uPalette,page==='vesper.html'?1:0)"));
+});
+test('the primary navigation exposes VESPER on all public and workspace pages',()=>{
+ for(const page of ['index.html','tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','auth.html','about.html','security.html','contact.html','dashboard.html','404.html']){
+  const html=read(page);
+  assert.ok(html.includes('<a href="vesper.html">VESPER</a>'),page+' missing VESPER navigation link');
+ }
+});
+test('page-specific art directions are assigned without replacing the shared homepage renderer',()=>{
+ const js=read('assets/premium-scenes.js');
+ for(const direction of ['cinematic','three-dimensional','interactive-webgl','particle-systems','motion-design','immersive-landing','scroll-driven'])
+  assert.ok(js.includes("'"+direction+"'"),'missing visual direction '+direction);
+ assert.ok(js.includes("if(page==='index.html')return"),'homepage EVOLVE renderer must remain untouched');
+ const css=read('assets/premium-scenes.css');
+ assert.ok(css.includes('@supports (animation-timeline:view())'),'scroll-driven direction should use progressive enhancement');
+});

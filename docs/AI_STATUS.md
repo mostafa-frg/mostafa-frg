@@ -123,7 +123,7 @@ Run independent review, then real-browser desktop/mobile visual QA for all inter
 
 ## 9. MOSTA-20261129-04 continuation — cache-reference correction
 - User requested continuation after work stopped; ChatGPT resumed from the shared branch and took over the limited source-fix lease.
-- Corrected duplicated cache-version parameters in `about.html`, `auth.html`, `projects.html`, and `vesper.html`.
+- Corrected duplicated cache-version parameters in `about.html`, `auth.html`, `dashboard.html`, `projects.html`, and `vesper.html`.
 - Strengthened route regression coverage to require exactly one scene CSS and JS reference per interior page and reject duplicate `?v=` parameters.
-- Source-level fix committed on `feat/mosta-20261129-04-signature-tab-scenes`; exact-head CI and browser visual QA still need re-running.
+- Static source audit passed: 13/13 interior routes have one versioned CSS and JS reference; 13/13 scene profiles have unique palettes; homepage `index.html` is unchanged. Exact-head CI and browser visual QA still need re-running.
 - PR #41 remains Draft; no Production deployment or merge.

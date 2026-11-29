@@ -12,6 +12,8 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 
 **No other task is currently claimed by this ledger.** This does not mean no external agent is working: check open branches and PRs before claiming.
 
+| MOSTA-20261129-04 | Kali/Termux tool catalogue (verified against official sources) | Claude Code | READY FOR REVIEW | https://github.com/mostafa-frg/mostafa-frg/pull/31 (feat/catalogs-only) | `portfolio/kali.html`, `portfolio/termux.html`, `portfolio/terminal-tools.html`, `assets/catalog.js`, `assets/terminal-tools.css`, `tests/catalogs.test.mjs`; did not touch `premium-scenes.js`/`evolve.js`/`evolve.css` | Owner review + merge decision |
+
 ## 2. Agent roster and assignment defaults
 
 - ChatGPT: coordination, task decomposition, integration, status reconciliation, acceptance criteria.
@@ -96,6 +98,12 @@ Do not use DONE for a merged PR with unverified runtime behavior.
 - PR #29 is merged; interior sculpture visual QA remains outstanding.
 - PR #9 remains open and Draft; its recorded base is behind current main and Preview/runtime verification plus independent review remain outstanding.
 - Last-known workflow runs are recorded in `AI_STATUS.md`; re-query before relying on them.
+
+
+### 2026-11-29 — Claude Code handoff
+- Opened PR #31 (`feat/catalogs-only`): 113 Termux packages + 60 Kali defensive/analysis tools, each checked against official sources (fixtures in `portfolio/tests/fixtures/`). Intentionally excludes offensive/exploitation metapackages and tools. All CI checks green at head SHA; not merged — owner decision pending.
+- **Finding for MOSTA-20261129-01 (interior sculptures QA, still unclaimed):** reproduced a runtime JS error `"v is not iterable"` thrown by `assets/premium-scenes.js` on `kali.html`, `termux.html`, and `terminal-tools.html` on current `main` (confirmed via a clean worktree checkout, unrelated to PR #31). The catalogue content below the hero still renders and works; the scene itself may be failing to initialize on these pages. Not fixed — out of this PR's scope and not my assigned task. Evidence: Playwright console capture, reproducible by loading any of the three pages and checking the console.
+- `mosta-scenes.test.mjs` subtests 3–4 ("each page maps to its own representative 3D object...", "3D primitives, pointer interaction and accessibility are implemented") fail on `main` as of this SHA — confirmed pre-existing, not introduced by PR #31.
 
 ## 7. Agent end-of-session checklist
 

@@ -38,6 +38,11 @@ jobs:
       - name: Run portfolio tests
         run: python -m unittest discover -s cyber-labs/tests -p 'test_*.py' -v
 
+      - name: Run particle runtime contract tests
+        run: |
+          node --check portfolio/assets/premium-scenes.js
+          node --test portfolio/tests/*.mjs
+
       - name: Run pytest suites
         run: python -m pytest -q cyber-labs/tests
 

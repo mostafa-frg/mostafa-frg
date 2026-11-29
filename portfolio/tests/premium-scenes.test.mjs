@@ -42,10 +42,9 @@ test('external scene stylesheet provides responsive sizing and accessible intera
 
 test('WebGL particle fragment alpha uses a defined ascending smoothstep range',()=>{
  const js=read('assets/premium-scenes.js');
- assert.ok(js.includes('1.0-smoothstep(0.0,.5,d)'),'particle alpha must not use reversed smoothstep edges');
- assert.ok(!js.includes('smoothstep(.5,.0,d)'),'reversed smoothstep edges are undefined in GLSL ES');
+ assert.ok(js.includes('1.0-smoothstep(.34,.50,d)'),'particle alpha must use ascending smoothstep edges');
+ assert.ok(!js.includes('smoothstep(.50,.34,d)'),'reversed smoothstep edges are undefined in GLSL ES');
 });
-
 test('the legacy 2D scene renderer is removed so each page has exactly one scene engine',()=>{
  const site=read('assets/site.js');
  assert.ok(!site.includes('function mountScene('),'legacy Canvas2D renderer must not coexist with WebGL');

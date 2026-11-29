@@ -65,3 +65,23 @@
 .mosta-scene-host>.mosta-scene-fallback-canvas{z-index:1!important;}
 .mosta-scene-host>.wrap,.mosta-scene-host>:not(.mosta-scene-canvas){position:relative;z-index:2;}
 @media(max-width:760px){.portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:780px!important;}}
+
+
+/* Cross-document continuity: retain the outgoing 3D scene while the next route boots.
+   The browser animates snapshots; the live WebGL context is intentionally recreated per document. */
+@view-transition{navigation:auto}
+.mosta-scene-host>.mosta-scene-canvas{view-transition-name:mosta-scene}
+::view-transition-group(root){animation-duration:520ms}
+::view-transition-old(root){animation:mosta-page-out 520ms cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(root){animation:mosta-page-in 520ms cubic-bezier(.22,1,.36,1) both}
+::view-transition-group(mosta-scene){animation-duration:760ms}
+::view-transition-old(mosta-scene){animation:mosta-scene-out 760ms cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(mosta-scene){animation:mosta-scene-in 760ms cubic-bezier(.22,1,.36,1) both}
+@keyframes mosta-page-out{to{opacity:.94}}
+@keyframes mosta-page-in{from{opacity:.94}to{opacity:1}}
+@keyframes mosta-scene-out{to{opacity:.28;transform:scale(.96)}}
+@keyframes mosta-scene-in{from{opacity:.28;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(root),::view-transition-group(mosta-scene){animation-duration:1ms!important}
+ ::view-transition-old(root),::view-transition-new(root),::view-transition-old(mosta-scene),::view-transition-new(mosta-scene){animation-duration:1ms!important}
+}

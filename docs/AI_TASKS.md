@@ -6,9 +6,10 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 
 | Task ID | Work package | Owner | Status | Branch / PR | Allowed scope | Next action |
 |---|---|---|---|---|---|---|
-| MOSTA-20261129-01 | Interior 3D sculptures: source audit + visual/runtime QA | ChatGPT (coordinator; bounded source fix) | READY FOR REVIEW — CI PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes.test.mjs`; homepage EVOLVE scene and all other files forbidden | Remove the confirmed tube-helper runtime exception; add regression coverage; run exact-head CI; visual QA remains separate |
+| MOSTA-20261129-01 | Interior 3D sculptures: tube-helper repair and VESPER | ChatGPT | MERGED — VERIFY PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | Completed; homepage EVOLVE remains protected | PR #33 merged; runtime visual QA is tracked by MOSTA-20261129-04 |
 | MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
+| MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | CLAIMED | `feat/mosta-20261129-04-signature-tab-scenes` / PR pending | `portfolio/assets/premium-scenes.js`, `portfolio/assets/premium-scenes.css`, `portfolio/tests/mosta-scenes.test.mjs`, `portfolio/tests/premium-scenes-visibility.test.mjs`, relevant page asset references; homepage EVOLVE renderer forbidden | Upgrade each tab's scene identity and motion; add delivery/cache safeguards and exact-route tests; run CI and verify Preview before any merge |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -23,7 +24,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 - Draft PR #33 opened against `main`; current PR head: `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
 - CI, independent review, and browser visual QA remain pending.
 
-**No other task is currently claimed by this ledger.** This does not mean no external agent is working: check open branches and PRs before claiming.
+Task 04 is the active interior-scene lease. The homepage EVOLVE renderer (`portfolio/assets/evolve.js` and `evolve.css`) is explicitly protected. Check this ledger before taking overlapping work.
 
 ## 2. Agent roster and assignment defaults
 
@@ -143,3 +144,14 @@ Before ending a work session, each agent must:
 - Preserved the homepage EVOLVE renderer; interior renderer returns immediately for `index.html`.
 - Tube helper regression test remains included.
 - Automated execution and real browser visual QA are still NOT RUN; do not mark task DONE.
+
+
+### 2026-11-29 — MOSTA-20261129-04 claimed
+- Owner: ChatGPT (implementation + coordination).
+- Base main SHA: `f0048e4378ee5dc05cc89917fce581c405d6afe4`.
+- Branch: `feat/mosta-20261129-04-signature-tab-scenes`.
+- Scope: page-specific interior 3D scene identity, animation, responsive visibility, asset delivery/cache busting, and regression coverage. Homepage EVOLVE source is forbidden.
+- Baseline evidence: PR #33, #35 and #36 are merged; latest main Lab Checks run `46308027902`, Portfolio deployment run `46308027835`, and platform deployment run `46308027878` all succeeded for `f0048e4378ee5dc05cc89917fce581c405d6afe4`. These checks do not prove real-browser visual appearance.
+- Current main already maps distinct procedural point sculptures to interior pages, but all share one renderer and a mostly shared blue/pink palette; no desktop/mobile browser screenshot evidence is recorded. The new task targets distinct scene character and visible, consistent EVOLVE-grade motion without replacing the homepage.
+- Required acceptance: each route has a distinct recognizable model; smooth formation/rotation/pointer response; responsive desktop/mobile stage; reduced-motion still frame; graceful WebGL fallback; all page references versioned consistently; route and runtime contract tests; exact-head CI; visual QA status reported honestly.
+- No Production settings, secrets, databases, DNS, or account-level resources may be changed. Keep the PR Draft until tests, independent review, and visual verification are complete.

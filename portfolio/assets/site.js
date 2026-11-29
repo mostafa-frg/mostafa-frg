@@ -108,7 +108,7 @@ function mountScene(host,kind,label,sub){
  }
  function torus(R,r,c=0,major=32,minor=8,axis='y'){
   const n=vertices.length;
-  for(let i=0;i<major;i++){const u=2*Math.PI*i/major;for(let j=0;j<minor;j++){const v=2*Math.PI*j/minor,rad=R+r*Math.cos(v),x=rad*Math.cos(u),z=rad*Math.sin(u),y=r*Math.sin(v);V(axis==='x'?y:x,axis==='y'?y:x,axis==='z'?y:z)}}
+  for(let i=0;i<major;i++){const u=2*Math.PI*i/major;for(let j=0;j<minor;j++){const v=2*Math.PI*j/minor,rad=R+r*Math.cos(v),x=rad*Math.cos(u),z=rad*Math.sin(u),y=r*Math.sin(v);if(axis==='x')V(y,x,z);else if(axis==='z')V(x,z,y);else V(x,y,z)}}
   for(let i=0;i<major;i++)for(let j=0;j<minor;j++){const a=n+i*minor+j,b=n+i*minor+(j+1)%minor,d=n+((i+1)%major)*minor+j;E(a,b,c);E(a,d,c)}
  }
  function screen(cx,cy,cz,wid,hei,c=0){

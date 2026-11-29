@@ -1,7 +1,8 @@
 /* MOSTA — EVOLVE-grade, page-specific particle sculptures.
    Shared rendering language with the homepage; independent deterministic geometry per route. */
 (()=>{'use strict';
-function resolvePagePath(pathname){const route=String(pathname||'').replace(/\\/+$/,'').split('/').pop();return !route?'index.html':route.endsWith('.html')?route:route+'.html'}\nconst page=resolvePagePath(location.pathname);if(page==='index.html')return;
+function resolvePagePath(pathname){const route=String(pathname||'').replace(/\/+$/,'').split('/').pop();return !route?'index.html':route.endsWith('.html')?route:route+'.html'}
+const page=resolvePagePath(location.pathname);if(page==='index.html')return;
 const defs={
 'kali.html':['radar','KALI LINUX / SECURITY LAB','AUTHORIZED TESTING · SIGNAL ANALYSIS'],
 'termux.html':['phone','TERMUX / MOBILE TERMINAL','ANDROID · SHELL · AUTOMATION'],

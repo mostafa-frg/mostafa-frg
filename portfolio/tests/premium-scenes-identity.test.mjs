@@ -7,7 +7,7 @@ const read = path => readFileSync(new URL(path, root), 'utf8');
 
 test('scene route resolver supports Worker extensionless URLs and trailing slashes', () => {
   const js = read('assets/premium-scenes.js');
-  const match = js.match(/function resolvePagePath\\(pathname\\)\\{[^}]*\\}/);
+  const match = js.match(/function resolvePagePath\(pathname\)\{[^}]*\}/);
   assert.ok(match, 'a dedicated route resolver must normalize Worker asset paths');
   const resolvePagePath = new Function(match[0] + '; return resolvePagePath;')();
   assert.equal(resolvePagePath('/'), 'index.html');
@@ -19,7 +19,6 @@ test('scene route resolver supports Worker extensionless URLs and trailing slash
   assert.equal(resolvePagePath('/security'), 'security.html');
   assert.equal(resolvePagePath('/auth'), 'auth.html');
 });
-
 
 const routes = {
   'tools.html': 'matrix',

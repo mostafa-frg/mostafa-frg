@@ -210,7 +210,8 @@ function viewPoint(i,key){
  if(key==='network'||key==='networking'){const r=.30+ring*.92;return [Math.cos(a)*r,Math.sin(a)*r,Math.sin(a*1.7)*.16]}
  if(key==='security'){const y=1.05-2.1*t,w=.72*Math.sqrt(Math.max(.04,1-Math.pow(y/1.2,2)));return [Math.sin(a)*w,y,Math.cos(a)*.07]}
  if(key==='soc'){const r=.18+(i%7)/7*1.08;return [Math.cos(a)*r,Math.sin(a)*r,.025*Math.sin(a*3)]}
- if(key==='linux'||key==='ubuntu'){const row=Math.floor(t*9),col=(i%17)/17;return [-.82+col*1.64,-.88+row*.22,.08+.025*Math.sin(a)]}
+ if(key==='linux'){const row=Math.floor(t*9),col=(i%17)/17;return [-.82+col*1.64,-.88+row*.22,.08+.025*Math.sin(a)]}
+ if(key==='ubuntu'){const r=.34+ring*.76;return [Math.cos(a)*r,Math.sin(a)*r,Math.sin(a*1.8)*.16] }
  if(key==='kali'){const r=.16+ring*1.08;return [Math.cos(a)*r,Math.sin(a)*r,.04*Math.sin(i*.1)]}
  if(key==='bash'){const row=Math.floor(t*18),col=(i%41)/41;return [-.88+col*1.76,.82-row*.095,.08]}
  if(key==='developer'){const r=.36+ring*.78;return [Math.cos(a)*r,Math.sin(a)*r,Math.sin(a*2)*.24]}

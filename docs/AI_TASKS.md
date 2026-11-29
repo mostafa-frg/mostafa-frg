@@ -205,4 +205,5 @@ Before ending a work session, each agent must:
 - Live Browser Run against the deployed Worker returned HTTP 200 for `/tools`, but the page pathname normalized to `/tools` while `premium-scenes.js` only recognized `tools.html`; the runtime exited before selecting a scene profile or creating a canvas (`.mosta-scene-host` was absent).
 - Scope: normalize extensionless Worker paths and trailing slashes to the existing `.html` route identifiers; preserve `/` as `index.html` and keep homepage EVOLVE untouched.
 - Add an executable route resolver regression test for root, extensionless, `.html`, and trailing-slash paths.
+- Bump the scene CSS/JS cache key on all 13 interior routes to `mosta-scenes-20261130-01` so clients cannot reuse the runtime that failed to recognize extensionless routes.
 - Required next: exact-head CI, merge/deploy, then Browser Run desktop/mobile verification that each route creates its expected scene host and canvas with no page errors.

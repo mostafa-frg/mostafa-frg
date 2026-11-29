@@ -39,6 +39,7 @@ const reveal=$$('.card,.panel,.notice,.hero .wrap,.project,.cap');
 if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -24px 0px'});reveal.forEach(el=>{el.classList.add('reveal-on-scroll');io.observe(el);});}
 else reveal.forEach(el=>el.classList.add('visible'));
 const page=location.pathname.split('/').pop()||'index.html';
+const sceneNav=$('#siteNav');if(sceneNav&&!sceneNav.querySelector('a[href="vesper.html"]')){const link=document.createElement('a');link.href='vesper.html';link.textContent='VESPER';sceneNav.append(link);}
 $$('#siteNav a').forEach(a=>{if(a.getAttribute('href')===page){a.classList.add('active');a.setAttribute('aria-current','page');}});
 const cards=$$('.project[data-category]'),filters=$$('[data-filter]'),search=$('#projectSearch'),count=$('#projectCount');let active='all';
 const applyFilters=()=>{const q=(search?.value||'').toLowerCase().trim();let shown=0;cards.forEach(card=>{const categories=(card.dataset.category||'').split(/\s+/);const ok=(active==='all'||categories.includes(active))&&(!q||((card.dataset.search||'')+' '+card.textContent).toLowerCase().includes(q));card.hidden=!ok;if(ok)shown++;});if(count)count.textContent=shown+' / '+cards.length+' PROJECTS';};

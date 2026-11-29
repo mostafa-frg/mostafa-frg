@@ -1,13 +1,21 @@
-/* CSP-compatible styling for interactive page-specific WebGL scenes. */
-.mosta-scene-host{position:relative!important;isolation:isolate;min-height:360px;overflow:visible}
-.mosta-scene-host>.mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:1;display:block}
-.mosta-scene-host>.mosta-scene-caption{position:absolute;z-index:3;right:18px;bottom:12px;display:flex;flex-direction:column;gap:4px;text-align:right;pointer-events:none;text-shadow:0 2px 12px #05060f}
+/* EVOLVE-grade scene staging. CSP-safe external stylesheet. */
+.mosta-scene-host{position:relative!important;isolation:isolate;overflow:hidden}
+.mosta-scene-host>.mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:1}
+.mosta-scene-host>.mosta-scene-caption{position:absolute;z-index:3;right:clamp(16px,3vw,42px);bottom:18px;display:flex;flex-direction:column;gap:5px;text-align:right;pointer-events:none;text-shadow:0 2px 14px #05060f}
 .mosta-scene-caption span{font:700 10px ui-monospace,monospace;letter-spacing:.2em;color:#dbe7ff}
 .mosta-scene-caption small{font:9px ui-monospace,monospace;letter-spacing:.12em;color:#8fb4ff}
-.mosta-scene-host>.mosta-scene-hit{position:absolute;z-index:4;top:12px;right:12px;width:42px;height:42px;padding:0;border:1px solid rgba(143,180,255,.38);border-radius:50%;background:rgba(8,12,30,.68);color:#b8d4ff;font:20px ui-monospace,monospace;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(8px)}
-.mosta-scene-host>.mosta-scene-hit:active{filter:brightness(1.3)}
+.mosta-scene-host>.mosta-scene-hit{position:absolute;z-index:4;top:14px;right:14px;width:42px;height:42px;padding:0;border:1px solid rgba(143,180,255,.38);border-radius:50%;background:rgba(8,12,30,.68);color:#b8d4ff;font:20px ui-monospace,monospace;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(8px)}
 .mosta-scene-host>.mosta-scene-hit:focus-visible{outline:2px solid #62d7ee;outline-offset:3px}
-.mosta-scene-host.premium-scene-ready>.mosta-scene-canvas{filter:drop-shadow(0 0 16px rgba(65,132,255,.18))}
-.mosta-scene-host.scene-fallback{min-height:0!important}
-@media(max-width:760px){.mosta-scene-host{min-height:390px!important}.mosta-scene-host>.mosta-scene-caption{right:10px;bottom:8px}}
+.mosta-scene-host.premium-scene-ready>.mosta-scene-canvas{filter:drop-shadow(0 0 22px rgba(65,132,255,.24))}
+.portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:min(100svh - 64px,860px);display:flex;align-items:center}
+.portal-hero.mosta-scene-host>.wrap,.directory-hero.mosta-scene-host>.wrap,.hero.mosta-scene-host>.wrap{position:relative;z-index:2;width:100%;pointer-events:none}
+.portal-hero.mosta-scene-host a,.portal-hero.mosta-scene-host button,.directory-hero.mosta-scene-host a,.directory-hero.mosta-scene-host button,.hero.mosta-scene-host a,.hero.mosta-scene-host button{pointer-events:auto}
+.portal-hero.mosta-scene-host:after,.directory-hero.mosta-scene-host:after,.hero.mosta-scene-host:after{display:none!important}
+.portal-hero.mosta-scene-host{background:radial-gradient(ellipse 45% 65% at 78% 48%,rgba(30,100,255,.14),transparent 72%),radial-gradient(ellipse 34% 48% at 90% 34%,rgba(255,40,150,.12),transparent 70%),#04050d}
+.portal-hero.mosta-scene-host .wrap{max-width:1180px}
+.portal-hero.mosta-scene-host h1,.directory-hero.mosta-scene-host h1,.hero.mosta-scene-host h1{text-shadow:0 0 36px rgba(80,120,255,.28)}
+.portal-hero.mosta-scene-host .terminal-stats,.portal-hero.mosta-scene-host .terminal-controls,.portal-hero.mosta-scene-host .hero-stats{position:relative}
+.auth-card.mosta-scene-host,.dash-head.mosta-scene-host{min-height:360px}
+#vesperStage.mosta-scene-host{min-height:520px}
+@media(max-width:760px){.portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:780px!important;padding-top:390px!important;align-items:flex-end}.mosta-scene-caption{right:12px;bottom:10px}.mosta-scene-host>.mosta-scene-hit{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){.mosta-scene-host>.mosta-scene-canvas{animation:none!important;transition:none!important}}

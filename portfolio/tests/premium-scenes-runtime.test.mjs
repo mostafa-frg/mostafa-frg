@@ -63,3 +63,27 @@ test('fallback honors reduced motion and releases its own observers and listener
   assert.ok(source.includes('observer.disconnect()'));
   assert.ok(source.includes("document.removeEventListener('visibilitychange',onVisibility)"));
 });
+
+test('tool categories and project filters morph the same WebGL particle field', () => {
+  const source = read('assets/premium-scenes.js');
+  for (const token of [
+    "document.addEventListener('mosta:view'",
+    "control.dataset.sceneView||control.dataset.category||control.dataset.filter||control.dataset.tab",
+    "document.addEventListener('click'",
+    'function setView(key)',
+    'function viewPoint(i,key)',
+    'gl.bufferSubData(gl.ARRAY_BUFFER,0,data)',
+    "host.dataset.sceneState='transitioning'",
+    'attribute vec3 aTarget',
+    'uMorph'
+  ]) assert.ok(source.includes(token), 'missing interactive scene contract: '+token);
+  for (const view of ['networking','security','soc','linux','ubuntu','kali','bash','developer','cloud','database','network']) {
+    assert.ok(source.includes(view+':'), 'missing particle view: '+view);
+  }
+});
+
+test('Kali scene uses an original security radar rather than a mascot', () => {
+  const source = read('assets/premium-scenes.js');
+  assert.ok(source.includes("'kali.html':['radar','KALI LINUX / SECURITY LAB'"));
+  assert.ok(source.includes("if(type==='radar')"));
+});

@@ -43,6 +43,8 @@ jobs:
           node --check backend/tests/api-security.mjs
           node --check portfolio/assets/site.js
           node --check portfolio/assets/platform.js
+          node --check portfolio/assets/premium-scenes.js
+          node --test portfolio/tests/premium-scenes-visibility.test.mjs
           node --check portfolio/tests/platform-tools.test.mjs
           node --test portfolio/tests/platform-tools.test.mjs
           node --test portfolio/tests/tool-closure.test.mjs
@@ -270,7 +272,7 @@ jobs:
           set -euo pipefail
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
-          for path in / /tools.html /assets/site.js /assets/platform.js /assets/platform.css /assets/tools.js /assets/regex-worker.js; do
+          for path in / /tools.html /assets/site.js /assets/platform.js /assets/platform.css /assets/tools.js /assets/regex-worker.js /assets/premium-scenes.js /assets/premium-scenes.css; do
             code="$(curl -sS -L --max-redirs 5 -o "$tmp/body" -w '%{http_code}' "$SITE_ORIGIN$path")"
             if [ "$code" != "200" ] || [ ! -s "$tmp/body" ]; then
               echo "::error::Live asset check failed for $path (HTTP $code)."
@@ -278,6 +280,11 @@ jobs:
             fi
             echo "OK $path (HTTP $code)"
           done
+          curl -fsSL --max-redirs 5 "$SITE_ORIGIN/assets/premium-scenes.js" -o "$tmp/premium-scenes.js"
+          node --check "$tmp/premium-scenes.js"
+          curl -fsSL --max-redirs 5 "$SITE_ORIGIN/tools.html" -o "$tmp/tools.html"
+          grep -q 'assets/premium-scenes.css' "$tmp/tools.html"
+          grep -q 'assets/premium-scenes.js' "$tmp/tools.html"
           curl -fsSL --max-redirs 5 "$SITE_ORIGIN/assets/platform.js" -o "$tmp/platform.js"
           node --check "$tmp/platform.js"
           tool_count="$(grep -oE "\\{id:'[a-z0-9-]+'" "$tmp/platform.js" | sort -u | wc -l)"

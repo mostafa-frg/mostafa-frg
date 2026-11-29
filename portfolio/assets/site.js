@@ -64,7 +64,7 @@ const sceneMap={
 'termux.html':['device','MOBILE TERMINAL','ANDROID · TERMUX'],'projects.html':['orbit','PROJECT ORBIT','BUILD · TEST · VERIFY'],
 'about.html':['core','PLATFORM MODEL','LOCAL-FIRST ENGINEERING'],'security.html':['shield','TRUST BOUNDARY','PRIVACY · SECURITY'],
 'contact.html':['signal','SIGNAL LINK','SUPPORT CHANNEL'],'auth.html':['lock','IDENTITY GATE','SECURE ACCESS'],
-'dashboard.html':['dashboard','OPS MONITOR','LIVE WORKSPACE'],'404.html':['portal','ROUTE FINDER','NAVIGATION SYSTEM'],'lab.html':['lab','LAB FIELD','CONTROLLED EXPERIMENTS']};
+'dashboard.html':['dashboard','OPS MONITOR','LIVE WORKSPACE'],'404.html':['portal','ROUTE FINDER','NAVIGATION SYSTEM']};
 function mountScene(host,kind,label,sub){
  if(!host||host.dataset.sceneReady)return;host.dataset.sceneReady='1';
  const canvas=document.createElement('canvas');canvas.className='mosta-scene-canvas';canvas.setAttribute('aria-hidden','true');

@@ -10,7 +10,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 | MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
 | MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | READY FOR REVIEW — VISUAL QA PENDING | `feat/mosta-20261129-04-signature-tab-scenes` / [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `portfolio/tests/premium-scenes.test.mjs`, the 13 interior HTML asset references, `docs/AI_TASKS.md`; homepage EVOLVE renderer forbidden | Obtain independent review and real desktop/mobile browser visual QA; keep Draft until evidence exists |
-| MOSTA-20261130-01 | Fix interior scene boot on extensionless Worker routes | ChatGPT | IN PROGRESS | `fix/mosta-extensionless-scene-routes-20261130` | `portfolio/assets/premium-scenes.js`, route regression test, task ledger; homepage EVOLVE protected | Normalize `/tools` to `tools.html`, verify on live Browser Run after deploy |
+| MOSTA-20261130-01 | Fix interior scene boot on extensionless Worker routes | ChatGPT | DONE — VERIFIED | `fix/mosta-extensionless-scene-routes-20261130` / [PR #43](https://github.com/mostafa-frg/mostafa-frg/pull/43) | `portfolio/assets/premium-scenes.js`, route regression test, 13 interior cache references; homepage EVOLVE protected | Merged, deployed and verified on desktop/mobile Browser Run |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -207,3 +207,13 @@ Before ending a work session, each agent must:
 - Add an executable route resolver regression test for root, extensionless, `.html`, and trailing-slash paths.
 - Bump the scene CSS/JS cache key on all 13 interior routes to `mosta-scenes-20261130-01` so clients cannot reuse the runtime that failed to recognize extensionless routes.
 - Required next: exact-head CI, merge/deploy, then Browser Run desktop/mobile verification that each route creates its expected scene host and canvas with no page errors.
+
+
+### 2026-11-30 — MOSTA-20261130-01 completed and runtime-verified
+- Root cause: the production Worker canonicalizes static HTML URLs to extensionless paths (for example `/tools`), while the scene engine originally matched only `tools.html`; it returned before selecting a profile or mounting a canvas.
+- Fix merged in PR #43 as `47f3ef5de52097d706b1472bbdc9e69ec1405f51`: normalize root, extensionless paths and trailing slashes to the existing `.html` route keys. Homepage EVOLVE remains isolated and unchanged.
+- Bumped the CSS/JS scene asset cache key on all 13 interior pages to `mosta-scenes-20261130-01`.
+- Exact-head CI passed: Lab Checks `46324318616` (Python + backend-security), Portfolio validation `46324318610`, Platform validation/security `46324318606`. The PR-event deployment jobs were correctly skipped.
+- Cloudflare production deployment: `a40d2dad-eba4-40ef-99bb-422e60edba9f`, version `ab78ee50-330a-47c7-8775-c228840c344e`, created `2026-11-29T23:39:08Z`.
+- Browser Run verified all 11 public interior routes (`tools`, `systems`, `terminal-tools`, `kali`, `termux`, `projects`, `about`, `security`, `contact`, `auth`, `vesper`) at desktop 1440×900 and mobile 390×844. Every tested route returned HTTP 200, resolved its expected scene key, reported `renderer=webgl`, `sceneState=ready`, and mounted exactly one correctly sized canvas.
+- Dashboard remains protected by the existing authentication redirect; homepage EVOLVE was not modified.

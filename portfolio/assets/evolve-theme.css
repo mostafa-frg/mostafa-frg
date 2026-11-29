@@ -87,3 +87,20 @@ body.portal .nav-actions{flex-shrink:0}
 /* MOSTA signature mark: original vector monogram, no text overlay. */
 .brand-mark,.brand-mark:after{background-image:url("mosta-mark.svg") !important;background-color:transparent !important;box-shadow:none !important;content:none !important;filter:drop-shadow(0 3px 10px rgba(57,184,232,.18))}
 body.portal:not([data-theme=light]) .brand-mark{background-image:url("mosta-mark.svg") !important}
+
+
+/* MOSTA signature mark — restrained, flat, and legible at small sizes. */
+.brand-mark{
+  width:36px!important;height:36px!important;flex:0 0 36px;
+  border-radius:10px!important;
+  background:url("mosta-mark.svg") center/contain no-repeat!important;
+  background-color:transparent!important;
+  border:0!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;
+  filter:none!important;position:relative
+}
+.brand-mark:after{content:none!important;display:none!important}
+.portal .brand{display:inline-flex;align-items:center;gap:11px;letter-spacing:.12em;font-weight:800}
+.portal .brand-sub{font-size:9px;letter-spacing:.16em;font-weight:600;color:#8798ad;border-left:1px solid rgba(135,152,173,.28);padding-left:12px}
+body.portal:not([data-theme=light]) .brand{color:#f3f6fa}
+body:not(.portal) .brand{color:#f3f6fa}
+@media(max-width:520px){.brand-mark{width:32px!important;height:32px!important;flex-basis:32px}.portal .brand{gap:9px}.portal .brand-sub{font-size:8px;letter-spacing:.1em;padding-left:8px}}

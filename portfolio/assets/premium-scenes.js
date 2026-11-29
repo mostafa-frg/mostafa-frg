@@ -73,10 +73,89 @@ if(type==='dragon'){
  box(0,0,0,1.9,1.25,.15,0,52);box(0,0,.085,1.72,1.08,.025,1,50);for(let i=0;i<6;i++){const x=-.68+i*.27;tube([[x,-.40,.13],[x,-.08+Math.sin(i*1.4)*.30,.13],[x+.1,.25,.13]],.018,i%3,90,8)}torus(.25,.025,2,'z',1800);
  }else{torus(1,.15,0,'y',5200);torus(1,.09,1,'x',4200);torus(1,.05,2,'z',3200);ell(0,0,0,.22,.22,.22,3,1800)}
 }
+
 build();
+/* EVOLVE-grade finishing pass: surface etching, structural filaments and volumetric atmosphere.
+   These are real WebGL points, not CSS overlays; each family keeps its own visual grammar. */
+{
+ const type=cfg[0];
+ const line=(a,b,r=.009,kind=2,steps=80)=>tube([a,b],r,kind,steps,7);
+ const halo=(cx,cy,cz,rx,ry,rz,count=1200,kind=3)=>{
+  for(let i=0;i<count;i++){const y=1-2*(i+.5)/count,a=i*2.39996323,q=Math.sqrt(1-y*y),x=q*Math.cos(a),z=q*Math.sin(a);
+   add([cx+x*rx,cy+y*ry,cz+z*rz],[x,y,z],kind)}
+ };
+ if(type==='dragon'){
+  /* articulated scale rows, wing spars, dorsal light-spines and whisker filaments */
+  for(let row=0;row<19;row++){const t=row/18,y=.48-t*1.65,x=Math.sin(t*5.4)*.34+t*.30,z=Math.cos(t*4.4)*.13;
+   for(let col=-2;col<=2;col++){const xx=x+col*.047;ell(xx,y,z+.095,.027,.034,.018,(row+col)%3===0?3:1,34)}}
+  for(const s of [-1,1]){for(let vein=0;vein<8;vein++){const u=.12+vein*.105;line([s*(.16+1.48*u),.12+.03*u,-.02],[s*(.16+1.48*u),.12+.12+.58*Math.sin(u*Math.PI),.02],.009,2,34)}
+   line([s*.16,.75,.16],[s*.58,1.04,.10],.012,3,90)}
+  halo(0,.15,-.12,1.45,1.35,.55,1800,3);
+ }else if(type==='phone'){
+  /* precision bezel, sensor island, screen scan lines and side keys */
+  for(const s of [-1,1]){line([s*.47,-.82,.02],[s*.47,.82,.02],.014,2,120);line([s*.47,-.76,.11],[s*.47,.76,.11],.008,3,120)}
+  for(let i=0;i<18;i++){const y=.66-i*.075;line([-.31,y,.155],[.31,y,.155],.004,i%4===0?3:2,24)}
+  box(0,.84,.135,.34,.075,.018,3,18);halo(0,0,-.18,.72,1.15,.30,1300,3);
+ }else if(type==='workstation'){
+  /* monitor bezel, terminal glyph rails, chassis ventilation and keyboard grid */
+  for(let i=0;i<13;i++){const x=-.72+i*.12;line([x,-.32,.12],[x,.68,.12],.004, i%3===0?3:2,40)}
+  for(let i=0;i<24;i++){const x=-.54+(i%12)*.098,y=-.92+Math.floor(i/12)*.085;box(x,y,.31,.065,.035,.018,i%4===0?3:1,7)}
+  for(let i=0;i<9;i++)line([-.78,-.48+i*.035,.11],[.78,-.48+i*.035,.11],.004,2,90);
+ }else if(type==='matrix'){
+  /* radial circuit spokes and a fine spherical coordinate lattice */
+  for(let ring=0;ring<5;ring++){const r=.34+ring*.18;torus(r,.006,ring%2?2:3,'y',850);torus(r,.006,ring%2?1:3,'x',850)}
+  for(let i=0;i<32;i++){const a=i*Math.PI/16,x=Math.cos(a),y=Math.sin(a);line([x*.28,y*.28,.06],[x*1.08,y*1.08,.02],.006,i%3,60)}
+  halo(0,0,0,1.42,1.42,1.05,1800,3);
+ }else if(type==='server'){
+  /* rack rails, patch-panel ports, cable looms and status lights */
+  for(let rack=0;rack<3;rack++){const x=(rack-1)*.58;line([x-.22,.88,.31],[x-.22,-.88,.31],.012,2,100);line([x+.22,.88,.31],[x+.22,-.88,.31],.012,2,100);
+   for(let j=0;j<8;j++){const y=-.72+j*.205;for(let k=0;k<5;k++)ell(x-.14+k*.07,y,.335,.012,.012,.009,k===0?3:1,26)}}
+  for(let i=0;i<7;i++){const x=-.72+i*.24;tube([[x,.84,-.28],[x+.08,.55,-.38],[x+.08,-.55,-.38],[x,-.84,-.28]],.012,i%3,110,7)}
+ }else if(type==='orbit'){
+  /* orbital rails, satellite panels and a dense central stellar corona */
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a),y=Math.sin(a);line([x*.42,y*.42,.02],[x*1.38,y*1.38,.02],.006,i%3,90);ell(x*(.9+(i%3)*.12),y*(.9+(i%3)*.12),.04,.045,.045,.045,i%3,140)}
+  halo(0,0,0,.53,.53,.53,2200,3);
+ }else if(type==='core'){
+  /* nested geodesic meridians, connector bridges and bright node clusters */
+  for(let i=0;i<18;i++){const a=i*Math.PI/9,x=Math.cos(a),y=Math.sin(a);line([x*.48,y*.48,-.25],[x*.48,y*.48,.25],.007,2,45);ell(x*.88,y*.88,.02,.035,.035,.035,3,80)}
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;torus(.56,.008,i%2?'1':'2','y',700)}
+  halo(0,0,0,.64,.64,.64,2000,3);
+ }else if(type==='shield'){
+  /* layered shield contour, tessellated protection mesh and energy spine */
+  const outline=[[-.72,.92,.03],[-.67,.18,.03],[-.43,-.55,.03],[0,-1.12,.03],[.43,-.55,.03],[.67,.18,.03],[.72,.92,.03]];
+  tube(outline,.018,2,720,8);
+  for(let i=0;i<11;i++){const y=.72-i*.15,w=.68*Math.sqrt(Math.max(.05,1-Math.pow((y+.08)/1.1,2)));line([-w,y,.08],[w,y,.08],.006, i%2?1:3,70)}
+  for(let i=0;i<8;i++){const x=-.48+i*.137;line([x,.68,.04],[x*.35,-.75,.04],.004,2,60)}
+ }else if(type==='signal'){
+  /* radio-wave shells, waveform trace and beacon pulse rings */
+  for(let i=0;i<5;i++){torus(.18+i*.19,.009, i%2?1:3,'z',1250)}
+  const wave=[];for(let i=0;i<=120;i++){const x=-.82+i/120*1.64;wave.push([x,-.42+Math.sin(i*.22)*(.10+.08*Math.sin(i*.035)),.16])}tube(wave,.018,2,560,8);
+  halo(0,.55,0,.42,.42,.25,800,3);
+ }else if(type==='lock'){
+  /* precision shackle ribs, keyway, perimeter trace and tumblers */
+  for(let i=0;i<7;i++){const x=-.30+i*.10;line([x,-.02,.12],[x,.48,.12],.006,2,55)}
+  box(0,-.36,.27,.78,.44,.018,3,34);
+  for(let i=0;i<5;i++)ell(-.24+i*.12,-.36,.30,.018,.018,.008,1,38);
+  halo(0,-.22,0,.78,.78,.35,950,3);
+ }else if(type==='dashboard'){
+  /* data panels, chart grids, telemetry traces and radial gauge ticks */
+  for(let i=0;i<8;i++)line([-.78,-.50+i*.13,.13],[.78,-.50+i*.13,.13],.004,2,80);
+  for(let i=0;i<12;i++){const x=-.72+i*.13;line([x,-.48,.14],[x,.50,.14],.003,1,40)}
+  const trace=[];for(let i=0;i<=90;i++){const x=-.72+i/90*1.44;trace.push([x,.18+Math.sin(i*.17)*.13+Math.sin(i*.047)*.16,.17])}tube(trace,.012,3,360,7);
+  halo(0,0,-.18,1.2,.9,.30,1200,3);
+ }else{
+  /* VESPER: multi-axis particle gyroscope with fine orbital meridians */
+  for(let i=0;i<7;i++){torus(.55+i*.105,.009,i%3,'y',1600);torus(.55+i*.105,.007,(i+1)%3,'x',1400)}
+  for(let i=0;i<24;i++){const a=i*Math.PI/12;ell(Math.cos(a)*1.12,Math.sin(a)*1.12,0,.035,.035,.035,i%3,80)}
+  halo(0,0,0,1.32,1.32,.72,2400,3);
+ }
+ /* shared micro-particle field gives every sculpture depth and a readable silhouette in space */
+ for(let i=0;i<1250;i++){const a=rnd()*Math.PI*2,y=(rnd()*2-1)*1.65,r=1.05+rnd()*.72;
+  const p=[Math.cos(a)*r,y,Math.sin(a)*r*.62-.18];add(p,[Math.cos(a),0,Math.sin(a)],i%7===0?3:1)}
+}
 const N=points.length,STR=13,data=new Float32Array(N*STR);
 for(let i=0;i<N;i++){const o=i*STR,p=points[i],a=p.p,n=p.n;data.set([a[0],a[1],a[2],n[0],n[1],n[2],(rnd()*2-1)*3,(rnd()*2-1)*3,(rnd()*2-1)*2,p.s,p.kind,.65+rnd()*.8,0],o)}
-const VS=`attribute vec3 aPos;attribute vec3 aNorm;attribute vec3 aScatter;attribute vec3 aMeta;uniform float uTime,uForm,uAspect,uDpr,uScale,uPulseT;uniform vec2 uRot,uMouse,uPulseP,uSceneOffset;varying vec3 vCol;varying float vA;const vec3 BLUE=vec3(.12,.46,1.),PINK=vec3(1.,.16,.62),ICE=vec3(.62,.82,1.);mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}void main(){float seed=aMeta.x,kind=aMeta.y;vec3 p=aPos,n=aNorm;float f=smoothstep(0.,1.,uForm-seed*.22);p=mix(aScatter,aPos,f);p+=n*(sin(uTime*1.2+seed*45.)*.006);p+=(1.-f)*.22*vec3(sin(uTime*.8+seed*30.),cos(uTime*.9+seed*17.),0.);mat3 R=rotY(uRot.x)*rotX(uRot.y);vec3 q=R*p,nn=R*n;float cam=3.6,w=cam-q.z,persp=cam/w;vec2 s=q.xy*persp*uScale;s.x/=uAspect;s+=uMouse*.035;s+=uSceneOffset;gl_Position=vec4(s,0.,1.);float d1=max(dot(nn,normalize(vec3(-.9,.2,.45))),0.),d2=max(dot(nn,normalize(vec3(.95,-.35,.45))),0.),rim=pow(1.-max(nn.z,0.),2.5),d4=max(dot(nn,normalize(vec3(0.,.9,.5))),0.);vec3 col=BLUE*pow(d1,1.6)*1.7+PINK*pow(d2,1.6)*1.6+ICE*pow(d4,2.)*.55+ICE*rim*.55+vec3(.03,.04,.08);float band=exp(-pow((q.y-sin(uTime*.55)*1.1)*9.,2.));col+=ICE*band*.65;col=mix(col,kind<.5?BLUE:PINK,.13);vCol=col*1.9;vA=(kind>1.5?.65:.9)*(.75+.25*sin(uTime*2.+seed*90.));float size=(aMeta.z*1.4+1.)*(1.+q.z*.25)*uDpr*(uScale/.62);gl_PointSize=size*(1.+band*.8);}`;
+const VS=`attribute vec3 aPos;attribute vec3 aNorm;attribute vec3 aScatter;attribute vec3 aMeta;uniform float uTime,uForm,uAspect,uDpr,uScale,uPulseT;uniform vec2 uRot,uMouse,uPulseP,uSceneOffset;varying vec3 vCol;varying float vA;const vec3 BLUE=vec3(.12,.46,1.),PINK=vec3(1.,.16,.62),ICE=vec3(.62,.82,1.);mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}void main(){float seed=aMeta.x,kind=aMeta.y;vec3 p=aPos,n=aNorm;float f=smoothstep(0.,1.,uForm-seed*.22);p=mix(aScatter,aPos,f);p+=n*(sin(uTime*1.2+seed*45.)*.006);p+=(1.-f)*.22*vec3(sin(uTime*.8+seed*30.),cos(uTime*.9+seed*17.),0.);mat3 R=rotY(uRot.x)*rotX(uRot.y);vec3 q=R*p,nn=R*n;float cam=3.6,w=cam-q.z,persp=cam/w;vec2 s=q.xy*persp*uScale;s.x/=uAspect;s+=uMouse*.035;s+=uSceneOffset;float age=uTime-uPulseT;float pulse=age>0.&&age<2.0?exp(-pow((length((s-uPulseP)*vec2(uAspect,1.))-age*.72)*8.,2.))*(1.-age/2.):0.;s+=normalize((s-uPulseP)+vec2(.0001))*.045*pulse*vec2(1./uAspect,1.);gl_Position=vec4(s,clamp(-q.z*.08,-.12,.12),1.);float d1=max(dot(nn,normalize(vec3(-.9,.2,.45))),0.),d2=max(dot(nn,normalize(vec3(.95,-.35,.45))),0.),rim=pow(1.-max(nn.z,0.),2.5),d4=max(dot(nn,normalize(vec3(0.,.9,.5))),0.);vec3 col=BLUE*pow(d1,1.6)*1.7+PINK*pow(d2,1.6)*1.6+ICE*pow(d4,2.)*.55+ICE*rim*.55+vec3(.03,.04,.08);float band=exp(-pow((q.y-sin(uTime*.55)*1.1)*9.,2.));col+=ICE*band*.65;col=mix(col,kind<.5?BLUE:PINK,.13);vCol=col*1.9;vA=(kind>1.5?.65:.9)*(.75+.25*sin(uTime*2.+seed*90.));float size=(aMeta.z*1.4+1.)*(1.+q.z*.25)*uDpr*(uScale/.62);gl_PointSize=size*(1.+band*.8+pulse*1.8);}`;
 const FS=`precision mediump float;varying vec3 vCol;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,.0,d);a=a*a*1.4;gl_FragColor=vec4(vCol*a*vA,a*vA);}`;
 function shader(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o}
 try{const pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,VS));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('program link failed');gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const attr=(name,size,off)=>{const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,STR*4,off*4)};attr('aPos',3,0);attr('aNorm',3,3);attr('aScatter',3,6);attr('aMeta',3,9);const U={};['uTime','uForm','uAspect','uDpr','uScale','uPulseT','uRot','uMouse','uPulseP','uSceneOffset'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(0,0,0,0);

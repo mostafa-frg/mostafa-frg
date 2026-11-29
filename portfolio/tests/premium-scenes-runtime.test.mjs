@@ -39,7 +39,8 @@ test('renderer observes context loss, resizes and reduced-motion changes', () =>
     "canvas.addEventListener('webglcontextrestored'",
     'event.preventDefault()',
     "host.dataset.sceneState='context-lost'",
-    "host.dataset.sceneState='context-restored-fallback'",
+    "function onContextRestored(){try{initializeGL();",
+    "host.dataset.sceneState='restore-failed'",
     "new ResizeObserver(",
     "reducedQuery.addEventListener('change',onMotionChange)",
     "document.addEventListener('visibilitychange',onVisibility)"
@@ -52,6 +53,7 @@ test('scene diagnostics identify route, renderer and current state', () => {
   assert.ok(source.includes("host.dataset.renderer='webgl'"));
   assert.ok(source.includes("host.dataset.sceneState='ready'"));
   assert.ok(source.includes("host.dataset.sceneState='initialization-failed'"));
+  assert.ok(source.includes('function initializeGL()'), 'GPU resources must be rebuilt after context restoration');
 });
 
 test('fallback honors reduced motion and releases its own observers and listeners', () => {

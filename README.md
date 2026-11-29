@@ -4,6 +4,8 @@ A desktop-first collection of practical engineering utilities, command-line refe
 
 ## Start here
 
+- [AI agent coordination protocol](docs/AI_START_HERE.md) — mandatory shared workflow, task ownership, and handoff rules for ChatGPT, Claude Code, Grok, and other contributors.
+
 - [Desktop toolkit](desktop/README.md) — local command-line utilities with no third-party Python dependencies.
 - [Desktop download and installation guide](desktop/INSTALL.md) — GitHub ZIP download or Git clone, with Windows, Linux, and macOS instructions.
 - [Desktop CLI & Security Tool Catalog](desktop/CLI-CATALOG.md) — a categorized upstream directory of networking, web security, defensive monitoring, forensics, cryptography, and developer tools.

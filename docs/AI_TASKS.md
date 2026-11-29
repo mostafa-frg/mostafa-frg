@@ -6,7 +6,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 
 | Task ID | Work package | Owner | Status | Branch / PR | Allowed scope | Next action |
 |---|---|---|---|---|---|---|
-| MOSTA-20261129-01 | Interior 3D sculptures: source audit + visual/runtime QA | ChatGPT (coordinator; bounded source fix) | IN PROGRESS | `fix/mosta-20261129-01-tube-vector-iterable` | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes.test.mjs`; homepage EVOLVE scene and all other files forbidden | Remove the confirmed tube-helper runtime exception; add regression coverage; run exact-head CI; visual QA remains separate |
+| MOSTA-20261129-01 | Interior 3D sculptures: source audit + visual/runtime QA | ChatGPT (coordinator; bounded source fix) | READY FOR REVIEW — CI PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes.test.mjs`; homepage EVOLVE scene and all other files forbidden | Remove the confirmed tube-helper runtime exception; add regression coverage; run exact-head CI; visual QA remains separate |
 | MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
 
@@ -19,7 +19,9 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 - Forbidden: homepage EVOLVE renderer, production resources, deployment settings, unrelated pages/catalogs
 - Finding: `tube()` line 32 constructs an unused array with `u.map((v,k)=>v*Math.cos(a2)+[...v][k]*0)`; inside the callback `v` is a number, so spreading it throws `TypeError: v is not iterable` on the first tube primitive. Remove the unused expression and retain the existing `nn` vector calculation.
 - Acceptance: regression test guards against this malformed numeric spread; premium-scene test suite and repository CI pass on exact PR head; no claim of browser visual verification until real desktop/mobile QA is performed.
-- Current status: source fix not yet committed; CI and visual QA pending.
+- Fix committed as `337e0ad797040d7042b9ba424c78ee9c330e381c`; regression test committed as `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
+- Draft PR #33 opened against `main`; current PR head: `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
+- CI, independent review, and browser visual QA remain pending.
 
 **No other task is currently claimed by this ledger.** This does not mean no external agent is working: check open branches and PRs before claiming.
 
@@ -117,7 +119,9 @@ Do not use DONE for a merged PR with unverified runtime behavior.
 ### 2026-11-29 — MOSTA-20261129-01 claimed
 - Confirmed `premium-scenes.js` runtime exception in `tube()`: spreading a numeric callback value throws `TypeError: v is not iterable`.
 - Created branch `fix/mosta-20261129-01-tube-vector-iterable` from main SHA `67f3e1df2d63bc533e04ddcd212c153327fcbf5c`.
-- Source/test changes and CI are pending; homepage EVOLVE is protected and out of scope.
+- Removed the malformed scalar spread in `tube()` and added an executable regression test in `premium-scenes.test.mjs`.
+- Opened Draft PR #33 at `https://github.com/mostafa-frg/mostafa-frg/pull/33`; head SHA `98bbc95d57a53a9cc19c3dc13a3eda69767ad9d3`.
+- CI, independent review, and browser visual QA remain pending; homepage EVOLVE is protected and out of scope.
 
 ## 7. Agent end-of-session checklist
 

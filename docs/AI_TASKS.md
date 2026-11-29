@@ -175,3 +175,9 @@ Before ending a work session, each agent must:
 - Lab Checks `46312360475` and `46312355154`: SUCCESS on the exact head. Portfolio + particle runtime contract suite: 182 tests passed, 0 failed. Python pytest, offline network/PCAP/HTTP/Flask smoke tests, shell installer and Docker Compose checks passed. Backend security checks passed.
 - Portfolio workflow `46312360477`: validation passed; deployment skipped because this is a pull request. Platform workflow `46312360469`: validation and security tests passed; deploy skipped because this is a pull request.
 - Browser visual QA remains NOT RUN; no Production deployment or merge was performed.
+
+### 2026-11-29 — MOSTA-20261129-04 claimed by Claude Code for visual/runtime QA
+- Owner for this step: Claude Code (independent reviewer role for this task only; did not author the implementation commits).
+- Verified `origin/feat/mosta-20261129-04-signature-tab-scenes` HEAD is `7417a555a4664c74b1ab5dfdc0d8ce749bc81369` (2 docs-only commits past the `070ec83` head CI ran against; application source unchanged since then).
+- Scope: real-browser desktop + mobile visual QA of all 13 interior routes on PR #41; fix only evidence-backed root causes on this same branch; homepage `index.html`/`evolve.js`/`evolve.css` are out of scope and will not be touched.
+- Lease: `portfolio/assets/premium-scenes.js` and the 13 interior HTML files, for defect fixes only. Will record release in the handoff below.

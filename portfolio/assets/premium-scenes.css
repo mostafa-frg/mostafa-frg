@@ -3,7 +3,7 @@
 .mosta-scene-host>.mosta-scene-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:.96}
 .portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:min(100svh - 64px,860px);display:flex;align-items:center}
 .portal-hero.mosta-scene-host>.wrap,.directory-hero.mosta-scene-host>.wrap,.hero.mosta-scene-host>.wrap{position:relative;z-index:2;width:100%;pointer-events:none}
-.portal-hero.mosta-scene-host a,.portal-hero.mosta-scene-host button,.directory-hero.mosta-scene-host a,.directory-hero.mosta-scene-host button,.hero.mosta-scene-host a,.hero.mosta-scene-host button{pointer-events:auto}
+.portal-hero.mosta-scene-host .wrap :is(a,button,input,select,textarea,label,[tabindex],[role=button]),.directory-hero.mosta-scene-host .wrap :is(a,button,input,select,textarea,label,[tabindex],[role=button]),.hero.mosta-scene-host .wrap :is(a,button,input,select,textarea,label,[tabindex],[role=button]){pointer-events:auto}
 .portal-hero.mosta-scene-host:after,.directory-hero.mosta-scene-host:after,.hero.mosta-scene-host:after{display:none!important}
 .portal-hero.mosta-scene-host{background:radial-gradient(ellipse 42% 66% at 76% 48%,rgba(30,100,255,.16),transparent 72%),radial-gradient(ellipse 30% 44% at 88% 36%,rgba(255,40,150,.12),transparent 70%),#04050d}
 .portal-hero.mosta-scene-host .wrap{max-width:1180px}

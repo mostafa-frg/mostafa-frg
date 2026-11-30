@@ -64,7 +64,15 @@
 .mosta-scene-host>.mosta-scene-canvas{inset:0!important;width:100%!important;height:100%!important;min-width:100%;min-height:100%;max-width:none;max-height:none;z-index:1!important;opacity:1;visibility:visible;}
 .mosta-scene-host>.mosta-scene-fallback-canvas{z-index:1!important;}
 .mosta-scene-host>.wrap,.mosta-scene-host>:not(.mosta-scene-canvas){position:relative;z-index:2;}
-@media(max-width:760px){.portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:780px!important;}}
+@media(max-width:760px){
+ .portal-hero.mosta-scene-host,.directory-hero.mosta-scene-host,.hero.mosta-scene-host{min-height:780px!important;}
+ /* The visibility guard above sets height:100%!important on the canvas so it never collapses to
+    0 when a host has no intrinsic height; on phones that same !important was also overriding the
+    410px scene band set earlier in this file, stretching the scene across the full 780px hero and
+    covering the heading text underneath it. Restate the phone-sized band here with matching
+    specificity/!important so it wins instead, keeping the scene a clean strip above the copy. */
+ .portal-hero.mosta-scene-host>.mosta-scene-canvas,.directory-hero.mosta-scene-host>.mosta-scene-canvas,.hero.mosta-scene-host>.mosta-scene-canvas{height:410px!important;min-height:0!important;bottom:auto!important}
+}
 
 
 /* Cross-document continuity: retain the outgoing 3D scene while the next route boots.

@@ -63,6 +63,17 @@ test('each page has a dedicated palette, framing scale and motion profile', () =
   assert.ok(js.includes('profile.spin'), 'page spin profile must affect rotation');
 });
 
+test('interior scenes include animated depth ribbons and pointer-driven dynamic lighting', () => {
+  const js = read('assets/premium-scenes.js');
+  assert.ok(js.includes('for(let layer=0;layer<3;layer++)'), 'three depth planes must be generated');
+  assert.ok(js.includes('for(let i=0;i<150;i++)'), 'each depth ribbon must contain a stable particle trail');
+  assert.ok(js.includes('kind>3.5'), 'trail particles must use a dedicated shader path');
+  assert.ok(js.includes('uTime*(.14+aMeta.z*.08)'), 'trail particles must move over time');
+  assert.ok(js.includes('uMouse.x*.22'), 'pointer position must influence dynamic lighting');
+  assert.ok(js.includes('uMouse.y*.12'), 'vertical pointer movement must influence dynamic lighting');
+  assert.ok(js.includes('rx*.72') && js.includes('ry*.30'), 'pointer movement must drive camera parallax');
+});
+
 test('category morphing restores the page palette and animates the target geometry', () => {
   const js = read('assets/premium-scenes.js');
   assert.ok(js.includes('all:profile.palette'), 'All view must restore the route-specific palette');

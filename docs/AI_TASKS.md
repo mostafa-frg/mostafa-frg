@@ -11,6 +11,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
 | MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | READY FOR REVIEW — VISUAL QA PENDING | `feat/mosta-20261129-04-signature-tab-scenes` / [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `portfolio/tests/premium-scenes.test.mjs`, the 13 interior HTML asset references, `docs/AI_TASKS.md`; homepage EVOLVE renderer forbidden | Obtain independent review and real desktop/mobile browser visual QA; keep Draft until evidence exists |
 | MOSTA-20261130-01 | Fix interior scene boot on extensionless Worker routes | ChatGPT | DONE — VERIFIED | `fix/mosta-extensionless-scene-routes-20261130` / [PR #43](https://github.com/mostafa-frg/mostafa-frg/pull/43) | `portfolio/assets/premium-scenes.js`, route regression test, 13 interior cache references; homepage EVOLVE protected | Merged, deployed and verified on desktop/mobile Browser Run |
+| MOSTA-20261130-02 | Shared interior motion and interaction layer | ChatGPT | CI PASS — VISUAL QA PENDING | `feat/mosta-interior-motion-system-20261130` / [PR #45](https://github.com/mostafa-frg/mostafa-frg/pull/45) | New interior motion assets, tests, and 13 interior HTML references; homepage EVOLVE and `index.html` forbidden | Obtain desktop/mobile runtime and visual QA, fix evidence-backed issues, then review; do not deploy before QA |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -217,3 +218,15 @@ Before ending a work session, each agent must:
 - Cloudflare production deployment: `a40d2dad-eba4-40ef-99bb-422e60edba9f`, version `ab78ee50-330a-47c7-8775-c228840c344e`, created `2026-11-29T23:39:08Z`.
 - Browser Run verified all 11 public interior routes (`tools`, `systems`, `terminal-tools`, `kali`, `termux`, `projects`, `about`, `security`, `contact`, `auth`, `vesper`) at desktop 1440×900 and mobile 390×844. Every tested route returned HTTP 200, resolved its expected scene key, reported `renderer=webgl`, `sceneState=ready`, and mounted exactly one correctly sized canvas.
 - Dashboard remains protected by the existing authentication redirect; homepage EVOLVE was not modified.
+
+
+### 2026-11-30 — MOSTA-20261130-02 claimed: shared interior motion system
+- Owner: ChatGPT (bounded implementation + coordination).
+- Base main SHA: `4b5453a4b28706dd1d68a0eeb0b3e9891d0734be`.
+- Branch: `feat/mosta-interior-motion-system-20261130`; Draft PR #45.
+- Added `portfolio/assets/interior-motion.js` and `portfolio/assets/interior-motion.css`: lightweight page-entry transition, scroll progress, scroll-triggered reveals, current-page navigation state, and pointer-reactive card lighting.
+- Added reduced-motion handling and restricts pointer effects to fine-pointer devices; no third-party libraries or inline-script dependencies.
+- Added `portfolio/tests/interior-motion.test.mjs` and cache-versioned references on all 13 interior pages.
+- Static audit: all 13 interior pages reference the new CSS/JS exactly once and retain exactly one premium-scenes CSS/JS and site.js reference. `portfolio/index.html` has no interior-motion references and still loads `assets/evolve.js`.
+- Exact-head CI passed on `487f1b93cef2c20e5d3eb7bb4c2236a15b7c06e4`: Lab Checks `46409618750` (Python + backend-security), Portfolio validation `46409618805`, Platform validation/security `46409618826`. All jobs succeeded; deployment jobs were skipped for the PR event.
+- The motion layer was refined with a route-specific cursor aura, hero-copy/nav choreography, button micro-interactions, and reveal timing for section headings. Asset cache keys were bumped to `mosta-motion-20261130-02` across all 13 interior pages. Regression tests now assert these features. Browser runtime/visual QA: NOT RUN on this branch. Production deployment: NOT RUN. Keep PR #45 Draft until desktop/mobile QA and independent review; homepage EVOLVE is out of scope.

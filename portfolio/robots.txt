@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /auth.html
+Disallow: /dashboard.html
+Sitemap: https://mostafa-frg.frh7977.workers.dev/sitemap.xml

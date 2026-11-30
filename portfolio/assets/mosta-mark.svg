@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">MOSTA</title>
+  <desc id="desc">A minimal architectural M monogram in a restrained navy square with a precise blue accent.</desc>
+  <rect x="2" y="2" width="92" height="92" rx="18" fill="#0B1422"/>
+  <rect x="2.75" y="2.75" width="90.5" height="90.5" rx="17.25" fill="none" stroke="#26384D" stroke-width="1.5"/>
+  <path d="M19 70V26h10l19 23 19-23h10v44H66V43L48 64 30 43v27H19Z" fill="#F3F6FA"/>
+  <path d="M66 70V43L48 64" fill="none" stroke="#55B8E8" stroke-width="3" stroke-linecap="square" opacity=".98"/>
+  <path d="M19 78h58" stroke="#55B8E8" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+</svg>

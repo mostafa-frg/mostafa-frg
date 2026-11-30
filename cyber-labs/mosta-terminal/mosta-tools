@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+BASE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+source "$BASE/banner.sh"
+mosta_banner "LINUX DESKTOP TOOL INDEX"
+cat <<'EOF'
+Core network commands:
+  mnmap        Nmap
+  mnc          Netcat
+  mdig         dig
+  mnslookup    nslookup
+  mtcpdump     tcpdump (capture permissions may be restricted)
+  msocat       socat
+  mtracepath   tracepath
+  mtraceroute  traceroute
+  mwhois       whois
+  mcurl        curl
+  mwget        wget
+  mssh         OpenSSH
+
+Linux system and network commands:
+  mip          iproute2 interfaces, routes and neighbours
+  mping        ping
+  mss          ss socket statistics
+  mps          ps process listing
+  mtop         top process monitor
+  mjq          jq JSON filtering
+  mopenssl     OpenSSL / TLS diagnostics
+  miperf3      iperf3 throughput tests
+  mipcalc      IP subnet calculator
+  mhtop        htop process monitor
+  mtmux        tmux terminal sessions
+  mrsync       rsync file synchronization
+  mlsof        lsof open files and sockets
+  msha256sum   SHA-256 file hashing
+  mfile        file type detection
+
+Optional packages:
+  mmtr, mnetstat, mifconfig, mstrace, mripgrep, mfd, mfzf,
+  mtree, mncdu, mmicro, mfiglet, mtoilet
+
+Additional security and analysis tools:
+  mtshark, mwireshark, mscapy, maircrack, mkismet, mnikto,
+  mffuf, mjohn, mhashcat, mhydra, mzeek, msuricata,
+  mmetsploit, msqlmap, msearchsploit, mburp, mzap,
+  mmasscan, mwhatweb, mwifite, mdnsrecon, mdnsenum
+
+All wrappers call the real upstream executable and pass its arguments through.
+Run mosta-doctor to check actual availability.
+Use security tools only on systems you own or are authorized to assess.
+EOF

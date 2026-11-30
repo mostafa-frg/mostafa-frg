@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Desktop engineering toolkit terminal preview">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111a2b"/></linearGradient></defs>
+<rect width="900" height="300" rx="14" fill="url(#bg)" stroke="#30363d"/>
+<rect width="900" height="38" rx="14" fill="#161b22"/><rect y="24" width="900" height="14" fill="#161b22"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f56"/><circle cx="44" cy="19" r="6" fill="#ffbd2e"/><circle cx="64" cy="19" r="6" fill="#27c93f"/>
+<text x="88" y="24" fill="#8b949e" font-family="monospace" font-size="13">engineering@desktop: ~/workspace</text>
+<g font-family="monospace" font-size="17">
+<text x="28" y="72" fill="#3fb950">$ <tspan fill="#c9d1d9">python -m deskops --help</tspan></text>
+<text x="40" y="112" fill="#58a6ff">DESKTOP ENGINEERING &amp; SECURITY TOOLKIT</text>
+<text x="40" y="146" fill="#c9d1d9">[+] File hashing and integrity verification</text>
+<text x="40" y="176" fill="#c9d1d9">[+] DNS and single-endpoint diagnostics</text>
+<text x="40" y="206" fill="#c9d1d9">[+] HTTP security-header review</text>
+<text x="40" y="236" fill="#c9d1d9">[+] Local access-log analysis</text>
+<text x="40" y="272" fill="#3fb950">LOCAL-FIRST · NO TELEMETRY · WINDOWS + LINUX</text>
+</g>
+</svg>

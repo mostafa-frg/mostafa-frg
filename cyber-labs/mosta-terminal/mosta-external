@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+NAME="$(basename "$0")"
+case "$NAME" in
+  mnmap) tool="nmap"; label="NMAP" ;;
+  mnc) tool="nc"; label="NETCAT" ;;
+  mdig) tool="dig"; label="DIG" ;;
+  mtcpdump) tool="tcpdump"; label="TCPDUMP" ;;
+  mtshark) tool="tshark"; label="TSHARK" ;;
+  mwireshark) tool="wireshark"; label="WIRESHARK" ;;
+  mscapy) tool="scapy"; label="SCAPY" ;;
+  msocat) tool="socat"; label="SOCAT" ;;
+  mtracepath) tool="tracepath"; label="TRACEPATH" ;;
+  mtraceroute) tool="traceroute"; label="TRACEROUTE" ;;
+  mmtr) tool="mtr"; label="MTR" ;;
+  mwhois) tool="whois"; label="WHOIS" ;;
+  mcurl) tool="curl"; label="CURL" ;;
+  mwget) tool="wget"; label="WGET" ;;
+  mssh) tool="ssh"; label="OPENSSH" ;;
+  maircrack) tool="aircrack-ng"; label="AIRCRACK-NG" ;;
+  mkismet) tool="kismet"; label="KISMET" ;;
+  mnikto) tool="nikto"; label="NIKTO" ;;
+  mffuf) tool="ffuf"; label="FFUF" ;;
+  mjohn) tool="john"; label="JOHN THE RIPPER" ;;
+  mhashcat) tool="hashcat"; label="HASHCAT" ;;
+  mhydra) tool="hydra"; label="HYDRA" ;;
+  mzeek) tool="zeek"; label="ZEEK" ;;
+  msuricata) tool="suricata"; label="SURICATA" ;;
+  mmetsploit) tool="msfconsole"; label="METASPLOIT" ;;
+  msqlmap) tool="sqlmap"; label="SQLMAP" ;;
+  msearchsploit) tool="searchsploit"; label="SEARCHSPLOIT" ;;
+  mburp) tool="burpsuite"; label="BURP SUITE" ;;
+  mzap) tool="zaproxy"; label="OWASP ZAP" ;;
+  mmasscan) tool="masscan"; label="MASSCAN" ;;
+  mwhatweb) tool="whatweb"; label="WHATWEB" ;;
+  mwifite) tool="wifite"; label="WIFITE" ;;
+  mdnsrecon) tool="dnsrecon"; label="DNSRECON" ;;
+  mdnsenum) tool="dnsenum"; label="DNSENUM" ;;
+  mnslookup) tool="nslookup"; label="NSLOOKUP" ;;
+  mss) tool="ss"; label="SS" ;;
+  mip) tool="ip"; label="IPROUTE2" ;;
+  mping) tool="ping"; label="PING" ;;
+  mps) tool="ps"; label="PROCESS LIST" ;;
+  mtop) tool="top"; label="PROCESS MONITOR" ;;
+  mjq) tool="jq"; label="JSON QUERY" ;;
+  mopenssl) tool="openssl"; label="OPENSSL" ;;
+  miperf3) tool="iperf3"; label="IPERF3" ;;
+  mipcalc) tool="ipcalc"; label="IPCALC" ;;
+  mnetstat) tool="netstat"; label="NETSTAT" ;;
+  mifconfig) tool="ifconfig"; label="IFCONFIG" ;;
+  mhtop) tool="htop"; label="HTOP" ;;
+  mtmux) tool="tmux"; label="TMUX" ;;
+  mrsync) tool="rsync"; label="RSYNC" ;;
+  mlsof) tool="lsof"; label="LSOF" ;;
+  msha256sum) tool="sha256sum"; label="SHA256SUM" ;;
+  mfile) tool="file"; label="FILE" ;;
+  mstrace) tool="strace"; label="STRACE" ;;
+  mripgrep) tool="rg"; label="RIPGREP" ;;
+  mfd) tool="fd"; label="FD" ;;
+  mfzf) tool="fzf"; label="FZF" ;;
+  mtree) tool="tree"; label="TREE" ;;
+  mncdu) tool="ncdu"; label="NCDU" ;;
+  mmicro) tool="micro"; label="MICRO" ;;
+  mfiglet) tool="figlet"; label="FIGLET" ;;
+  mtoilet) tool="toilet"; label="TOILET" ;;
+  *) echo "Unknown Linux desktop command: $NAME" >&2; exit 2 ;;
+esac
+command -v "$tool" >/dev/null 2>&1 || {
+  printf '%s\n' "ERROR: $tool is not installed on this system."
+  exit 127
+}
+source "$(cd "$(dirname "$(readlink -f "$0")")" && pwd)/banner.sh"
+mosta_banner "$label"
+exec "$tool" "$@"

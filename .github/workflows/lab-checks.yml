@@ -1,0 +1,256 @@
+name: Lab Checks
+
+on:
+  push:
+    paths:
+      - "cyber-labs/**"
+      - "backend/**"
+      - "portfolio/**"
+      - ".github/workflows/lab-checks.yml"
+  pull_request:
+    paths:
+      - "cyber-labs/**"
+      - "backend/**"
+      - "portfolio/**"
+      - ".github/workflows/lab-checks.yml"
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lab dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r cyber-labs/pcap-analysis/requirements.txt
+          python -m pip install -r cyber-labs/api-security-lab/requirements.txt
+          python -m pip install -r cyber-labs/web-security-lab/requirements.txt
+          python -m pip install -r cyber-labs/ctf-web-lab/requirements.txt
+          python -m pip install pytest
+
+      - name: Compile all Python projects
+        run: python -m compileall -q cyber-labs
+
+      - name: Run portfolio tests
+        run: python -m unittest discover -s cyber-labs/tests -p 'test_*.py' -v
+
+      - name: Run particle runtime contract tests
+        run: |
+          node --check portfolio/assets/premium-scenes.js
+          node --test portfolio/tests/*.mjs
+
+      - name: Run pytest suites
+        run: python -m pytest -q cyber-labs/tests
+
+      - name: Smoke test offline network tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd cyber-labs
+          python network-toolkit/nettool.py subnet 192.168.10.10/24
+          python subnet-planner/planner.py 10.20.0.0/24 26 27 28
+          python netflow-parser/flow.py netflow-parser/sample_flows.csv
+          python ospf-lab/ospf.py ospf-lab/sample_ospf.csv
+          python stp-lab/stp.py stp-lab/sample_stp.csv
+          python nat-lab/nat.py nat-lab/sample_nat.csv
+          python snmp-audit/audit.py snmp-audit/sample_snmp.conf
+          python syslog-analyzer/analyze.py syslog-analyzer/sample_syslog.log
+          python network-engineering-suite/suite.py validate-ip 10.10.20.15/24
+          python network-engineering-suite/suite.py route-lookup 10.10.20.15 network-engineering-suite/sample_routes.csv
+          python network-engineering-suite/suite.py summarize-inventory network-engineering-suite/inventory.csv
+          python config-compliance/check.py config-compliance/configs
+          python incident-network-triage/triage.py incident-network-triage/sample_events.csv
+          python vlan-lab/validate.py vlan-lab/sample_switch.csv
+          python firewall-rule-validator/validator.py firewall-rule-validator/sample_rules.csv
+          python topology-builder/topology.py topology-builder/sample_links.csv
+          python network-automation-lab/build.py network-automation-lab/inventory.json --out /tmp/mosta-config
+          python acl-policy-lab/acl.py acl-policy-lab/sample_acl.csv
+          python routing-lab/routing.py routing-lab/sample_routes.csv
+          python ipam/ipam.py init 10.40.0.0/24
+          python ipam/ipam.py add 10.40.0.0/24 ci-test
+          python ipam/ipam.py list
+          python active-directory-security-lab/audit.py active-directory-security-lab/sample_users.csv
+          python privilege-escalation-lab/check.py --path /etc/passwd
+          python security-report-template/report.py --title "CI Smoke Test" --output /tmp/mosta-report.md
+          python linux-network-toolbox/toolbox.py --help
+          python file-integrity-monitor/fim.py --help
+          python log-ingest/lognorm.py normalize log-ingest/sample_access.log >/dev/null
+          python detection-rules-engine/engine.py --validate-only detection-rules-engine/sample_rules.json detection-rules-engine/sample_events.jsonl
+
+      - name: Test log normalizer and detection pipeline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd cyber-labs/log-normalizer
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          printf '%s\n' '{"event":"authentication","action":"failed","user":"demo","src_ip":"192.0.2.10"}' > /tmp/mosta-normalizer.jsonl
+          python log_normalizer.py /tmp/mosta-normalizer.jsonl >/tmp/mosta-normalized.jsonl
+          test -s /tmp/mosta-normalized.jsonl
+          for i in 1 2 3 4 5 6; do echo "Oct  8 01:12:0$i web1 sshd[1]: Failed password for root from 203.0.113.9 port 400$i ssh2"; done > /tmp/mosta-bf.log
+          set +e; python pipeline.py /tmp/mosta-bf.log sample_rules.json --year 2026 | tee /tmp/mosta-pipeline.txt; set -e
+          grep -q "Alerts: 1" /tmp/mosta-pipeline.txt
+
+      - name: Smoke test PCAP analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd cyber-labs/pcap-analysis
+          python - <<'PY'
+          from scapy.all import IP, TCP, UDP, DNS, DNSQR, wrpcap
+          packets = [
+              IP(src="10.0.0.1", dst="10.0.0.2")/TCP(sport=1234,dport=80),
+              IP(src="10.0.0.2", dst="10.0.0.53")/UDP(sport=4000,dport=53)/DNS(rd=1,qd=DNSQR(qname="example.test")),
+          ]
+          wrpcap("/tmp/mosta-smoke.pcap", packets)
+          PY
+          python analyze.py /tmp/mosta-smoke.pcap
+
+      - name: Smoke test HTTP auditor
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd cyber-labs/http-security-auditor
+          python -m http.server 8765 >/tmp/mosta-http.log 2>&1 &
+          pid=$!
+          trap 'kill $pid 2>/dev/null || true' EXIT
+          sleep 1
+          python auditor.py http://127.0.0.1:8765 --json /tmp/http-audit.json
+          python - <<'PY'
+          import json
+          with open("/tmp/http-audit.json", encoding="utf-8") as fh:
+              d = json.load(fh)
+          assert d["status"] == 200
+          assert "security_checks" in d
+          PY
+
+      - name: Smoke test local Flask labs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import importlib.util
+
+          def load(path, name):
+              spec = importlib.util.spec_from_file_location(name, path)
+              mod = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(mod)
+              return mod
+
+          api = load("cyber-labs/api-security-lab/app.py", "api_lab")
+          c = api.app.test_client()
+          assert c.get("/api/user/1").status_code == 401
+          assert c.get("/api/user/1", headers={"Authorization": "Bearer lab-user-token"}).status_code == 200
+          assert c.get("/api/secure-user/2", headers={"Authorization": "Bearer lab-user-token"}).status_code == 403
+
+          web = load("cyber-labs/web-security-lab/app.py", "web_lab")
+          c = web.app.test_client()
+          assert c.get("/").status_code == 200
+          assert b"hello" in c.get("/search?q=hello").data
+
+          ctf = load("cyber-labs/ctf-web-lab/app.py", "ctf_lab")
+          c = ctf.app.test_client()
+          assert c.get("/profile/1").status_code == 200
+          assert c.get("/profile/2").status_code == 200
+          print("Flask lab smoke tests passed")
+          PY
+
+      - name: Validate shell launchers and installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in cyber-labs/mosta-terminal/*.sh; do
+            bash -n "$f"
+          done
+          bash cyber-labs/mosta-terminal/mosta.sh >/tmp/mosta-help.txt
+          grep -q "Mosta shell helpers loaded." /tmp/mosta-help.txt
+          test -x cyber-labs/mosta-terminal/install.sh || chmod +x cyber-labs/mosta-terminal/install.sh
+          tmp_home="$(mktemp -d)"
+          HOME="$tmp_home" bash cyber-labs/mosta-terminal/install.sh
+          export HOME="$tmp_home"
+          export PATH="$HOME/.local/bin:$PATH"
+          test -L "$HOME/.local/bin/mnet"
+          test -L "$HOME/.local/bin/run-network-toolkit"
+          mnet subnet 192.168.50.10/24 | grep -q "Network: 192.168.50.0"
+          mosta | grep -q "mosta-doctor"
+          mosta-index list | grep "Nmap" >/dev/null
+          mosta-index search tcpdump | grep -q "mtcpdump"
+          if mosta-index search __mosta_missing_catalog_entry__; then
+            echo "::error::mosta-index should return non-zero for an empty search."
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+          mosta-doctor
+          fake_bin="$(mktemp -d)"
+          printf '%s\n' '#!/usr/bin/env bash' 'printf "fake nmap\\n"' >"$fake_bin/nmap"
+          chmod +x "$fake_bin/nmap"
+          ln -s "$PWD/cyber-labs/mosta-terminal/mosta-external" "$fake_bin/mnmap"
+          MOSTA_BANNER=always PATH="$fake_bin:$PATH" "$fake_bin/mnmap" --version > /tmp/mosta-external-test.txt 2>&1
+          grep -q "Network & Security Toolkit" /tmp/mosta-external-test.txt
+          rm -rf "$fake_bin" "$tmp_home"
+
+      - name: Validate Docker Compose definitions
+        run: |
+          docker compose -f cyber-labs/network-lab-compose/docker-compose.yml config -q
+          docker compose -f cyber-labs/network-operations-lab/docker-compose.yml config -q
+          docker compose -f cyber-labs/dhcp-dns-lab/docker-compose.yml config -q
+
+  backend-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: backend
+      - name: Prepare isolated local Worker configuration
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8'));
+          config.d1_databases[0].database_id = '00000000-0000-0000-0000-000000000000';
+          fs.writeFileSync('wrangler.local.json', JSON.stringify(config, null, 2) + '\n');
+          NODE
+          cat > .dev.vars <<'VARS'
+          ADMIN_BOOTSTRAP_TOKEN=test-bootstrap-token-0123456789abcdef
+          IP_HASH_SECRET=local-ci-only-secret-not-for-production
+          VARS
+      - name: Apply migrations to isolated local D1
+        run: npx wrangler d1 migrations apply DB --local --persist-to .state --config wrangler.local.json
+        working-directory: backend
+      - name: Run black-box API security tests against local Worker
+        working-directory: backend
+        env:
+          BASE_URL: http://127.0.0.1:8787
+          TEST_BOOTSTRAP_TOKEN: test-bootstrap-token-0123456789abcdef
+        run: |
+          set -euo pipefail
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to .state --config wrangler.local.json > /tmp/mosta-worker.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS "$BASE_URL/api/health" >/tmp/mosta-health.json; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/mosta-worker.log
+            echo "::error::Local Worker did not become healthy."
+            exit 1
+          fi
+          grep -q '"ok":true' /tmp/mosta-health.json
+          npm run test:security

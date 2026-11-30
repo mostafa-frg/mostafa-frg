@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05060f">
+<meta name="description" content="Technical utilities for network engineering, cybersecurity, security operations, Linux administration, shell scripting and software development.">
+<meta name="robots" content="index,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://speed.cloudflare.com https://cloudflare-dns.com https://api.ipify.org https://api.macvendors.com https://crt.sh; form-action 'self'; upgrade-insecure-requests">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/refinement.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/evolve-theme.css">
+<link rel="stylesheet" href="assets/premium-scenes.css?v=mosta-scenes-20261130-01"><link rel="stylesheet" href="assets/interior-motion.css?v=mosta-motion-20261130-02"><script src="assets/premium-scenes.js?v=mosta-scenes-20261130-01" defer></script><script src="assets/interior-motion.js?v=mosta-motion-20261130-02" defer></script><script src="assets/site.js" defer></script><script src="assets/platform.js" defer></script><title>MOSTA Tools | Engineering Systems</title>
+</head>
+<body class="portal tool-directory">
+<a class="skip-link" href="#main-content">Skip to tools</a>
+<header class="top"><div class="nav">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MOSTA <span class="brand-sub">ENGINEERING SYSTEMS</span></a>
+<button class="menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">MENU</button>
+<nav class="navlinks" id="siteNav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="tools.html">Tool Library</a><a href="systems.html">Systems</a><a href="terminal-tools.html">Desktop CLI</a><a href="kali.html">Kali Linux</a><a href="termux.html">Termux</a><a href="projects.html">Labs &amp; Projects</a><a href="vesper.html">VESPER</a><a href="auth.html">Workspace</a><a href="about.html">About</a><a href="security.html">Security</a><a href="contact.html">Support</a></nav><div class="nav-actions"><button class="theme-switch" id="themeSwitch" type="button" aria-label="Toggle color theme">◐ DARK</button></div>
+</div></header>
+<main id="main-content">
+<section class="portal-hero"><div class="wrap">
+<div class="portal-kicker">MOSTA / ENGINEERING TOOL LIBRARY</div>
+<div class="hero-row"><div><h1>Technical utilities.<br><em>Organized by discipline.</em></h1><p class="portal-lead">Search or browse utilities for networking, security, SOC, Linux, Bash and development.</p></div>
+<div class="hero-stats"><div class="hero-stat"><strong id="heroToolTotal">—</strong><span>TOOLS</span></div><div class="hero-stat"><strong>10</strong><span>TOOL DOMAINS</span></div></div></div>
+<div class="portal-search"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="toolSearch">Search all tools</label><input id="toolSearch" type="search" placeholder="Search a tool, command, protocol or task…" autocomplete="off" aria-controls="toolGrid"><kbd>CTRL / ⌘ K</kbd></div>
+</div></section>
+<section class="portal-main"><div class="wrap directory-layout">
+<aside class="directory-sidebar" aria-label="Tool workspaces"><div class="sidebar-title">Browse workspaces</div><nav class="category-tabs" id="categoryTabs" aria-label="Filter tools"></nav><div class="sidebar-help"><strong>Processing is transparent</strong>Local tools run in your browser. External lookups are labeled. Command builders output text only.</div></aside>
+<div class="directory-content">
+<div class="directory-toolbar"><div><div class="eyebrow" id="categoryEyebrow">COMPLETE LIBRARY</div><h2 id="categoryTitle">All tools</h2><p id="directorySubhead">Select a tool to open it.</p></div><div class="directory-tools-meta"><span class="result-count" id="resultCount">Loading tools…</span><label class="sort-control">SORT <select id="toolSort" aria-label="Sort tools"><option value="featured">Recommended</option><option value="az">Name A–Z</option></select></label></div></div>
+<div class="guest-access-note"><span class="guest-status-dot" aria-hidden="true"></span><div><strong>PUBLIC TOOL LIBRARY</strong><span>No account required. Local tools run in your browser; external services are named.</span></div><a href="auth.html">Sign in for workspace access →</a></div>
+<div class="tool-directory-grid" id="toolGrid" aria-live="polite" aria-busy="false"></div>
+<div class="directory-empty" id="noTools" hidden><strong>No matching tools</strong><p>Try a broader search or select another workspace.</p><button type="button" id="clearToolSearch">Clear search</button></div>
+<div class="portal-note"><strong>Operational boundary.</strong> Command builders generate text and never execute it. Lookups send only the required query to the named provider. Test only systems you own or are authorized to assess.</div>
+</div></div></section>
+<div class="tool-modal" id="toolModal" hidden><div class="tool-modal-backdrop" data-close-tool></div><section class="tool-modal-panel" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle">
+<div class="tool-modal-head"><div><div class="eyebrow" id="toolModalCategory">TOOL WORKSPACE</div><h2 id="toolModalTitle">Tool</h2></div><button class="modal-close" type="button" data-close-tool aria-label="Close tool">×</button></div>
+<p class="tool-modal-description" id="toolModalDescription"></p>
+<div class="tool-workspace-grid"><div class="tool-input-panel"><div class="workspace-panel-heading"><span>INPUT / CONFIGURATION</span><span>01</span></div><form id="toolRunForm" class="tool-run-form"></form></div><div class="tool-output-panel"><div class="workspace-panel-heading"><span>RESULT / GENERATED OUTPUT</span><button type="button" class="copy-result" id="copyToolResult">COPY</button></div><pre class="tool-modal-result" id="toolResult" aria-live="polite" aria-atomic="true">Ready when you are.</pre></div></div><p class="tool-disclaimer" id="toolDisclaimer"></p>
+</section></div>
+</main>
+<footer class="portal-footer"><div class="wrap"><span>© <span data-year>2026</span> MOSTA</span><span>NETWORK · SECURITY · SOC · LINUX · Linux terminal · BASH</span><a href="security.html">SECURITY & PRIVACY</a><a href="index.html">OVERVIEW</a></div></footer>
+</body></html>

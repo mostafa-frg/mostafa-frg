@@ -89,6 +89,7 @@ jobs:
           node --test portfolio/tests/tool-closure-e.test.mjs
           node --test portfolio/tests/tool-review-1.test.mjs
           node --test portfolio/tests/evolve-hero.test.mjs
+          node --test portfolio/tests/catalogs.test.mjs
           node --test portfolio/tests/tool-robustness.test.mjs
       - name: Test terminal catalog data, commands and roadmap
         run: node --test portfolio/tests/terminal-tools.test.mjs
@@ -180,7 +181,7 @@ jobs:
               "portfolio/assets/site.css": 36_000,
               "portfolio/assets/tools.js": 24_000,
               "portfolio/assets/tools.css": 8_000,
-                  "portfolio/assets/terminal-tools.css": 10_000,
+                  "portfolio/assets/terminal-tools.css": 12_000,  # grew with the Kali/Termux catalog filter UI (113+60 verified entries)
               }
           failures = []
           for name, limit in budgets.items():

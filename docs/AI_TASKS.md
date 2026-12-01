@@ -12,6 +12,7 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 | MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | READY FOR REVIEW — VISUAL QA PENDING | `feat/mosta-20261129-04-signature-tab-scenes` / [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `portfolio/tests/premium-scenes.test.mjs`, the 13 interior HTML asset references, `docs/AI_TASKS.md`; homepage EVOLVE renderer forbidden | Obtain independent review and real desktop/mobile browser visual QA; keep Draft until evidence exists |
 | MOSTA-20261130-01 | Fix interior scene boot on extensionless Worker routes | ChatGPT | DONE — VERIFIED | `fix/mosta-extensionless-scene-routes-20261130` / [PR #43](https://github.com/mostafa-frg/mostafa-frg/pull/43) | `portfolio/assets/premium-scenes.js`, route regression test, 13 interior cache references; homepage EVOLVE protected | Merged, deployed and verified on desktop/mobile Browser Run |
 | MOSTA-20261130-02 | Shared interior motion and interaction layer | ChatGPT | DONE — CI PASS / DEPLOYED; VISUAL QA PARTIAL | `feat/mosta-interior-motion-system-20261130` / [PR #45](https://github.com/mostafa-frg/mostafa-frg/pull/45) | New interior motion assets, tests, and 13 interior HTML references; homepage EVOLVE and `index.html` forbidden | Production deployment completed; verify public desktop/mobile browser runtime when Cloudflare Browser Rendering rate limit clears |
+| MOSTA-20261130-03 | Signature-scene depth ribbons, pointer lighting and camera parallax | ChatGPT | IN PROGRESS | `feat/mosta-signature-motion-depth-trails-20261130` | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `docs/AI_TASKS.md`; homepage EVOLVE forbidden | Validate shader/runtime tests and desktop/mobile rendering before merge |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -238,3 +239,12 @@ Before ending a work session, each agent must:
 - Cloudflare Worker `mostafa-frg` production deployment: `d175d284-4a9e-4635-b905-af9df52dedba`; 100% traffic on version `28453aef-787e-486f-9a90-8f647e9da263` (version number 153), created `2026-11-30T11:35:39Z`.
 - Live browser verification is not yet complete. Browser Rendering script call hit a Cloudflare rate limit; do not claim visual approval or runtime success until retried after the rate-limit window.
 - Homepage `portfolio/index.html` remains unchanged by the motion assets and still loads `assets/evolve.js`.
+
+
+### 2026-11-30 — MOSTA-20261130-03 claimed
+- Base: current main at `4d3fba9c9417e74dae41a5c731f90ad312540799`.
+- Branch: `feat/mosta-signature-motion-depth-trails-20261130`.
+- Scope: complete the requested interior-scene motion details that were still missing after the shared motion layer: animated particle trails across three depth planes, pointer-driven dynamic lighting, and stronger camera parallax. Existing route-specific models and palettes are retained.
+- Protected: `portfolio/index.html`, `portfolio/assets/evolve.js`, and `portfolio/assets/evolve.css` are out of scope.
+- Initial implementation adds 450 animated trail particles per scene, a dedicated trail shader path, moving light vectors driven by pointer/time, and stronger pointer camera response.
+- Required next: run exact-head Node/portfolio tests, inspect shader compilation and desktop/mobile WebGL behavior, check reduced-motion and fallback, then request independent review. No production deployment or merge until evidence is complete.

@@ -1,10 +1,10 @@
 # MOSTA — Shared Project Status
 
-**Last reconciled:** 2026-11-29 21:30 UTC  
+**Last reconciled:** 2026-12-02 19:30 UTC  
 **Repository:** `mostafa-frg/mostafa-frg`  
 **Default branch:** `main`  
-**Verified main SHA:** `f0048e4378ee5dc05cc89917fce581c405d6afe4`  
-**Commit:** `Fix MOSTA particle scene visibility and tab morphing`
+**Verified main SHA:** `68e296fef33f43969effadbe695bdac3dc7fe3c3`  
+**Commit:** `fix(security): add site favicon and align security policy`
 
 > This file is a snapshot, not a live feed. Every agent must re-check GitHub before acting and update this file through a PR when state changes.
 
@@ -142,3 +142,38 @@ Run independent review, then real-browser desktop/mobile visual QA for all inter
 - Real browser desktop/mobile screenshots, actual GPU rendering/frame-rate validation, and live visual QA remain NOT RUN. No production deployment or merge.
 
 **Next owner/action:** perform real browser visual QA on a deployed Preview or local browser. Do not mark visual completion or merge until the rendered result is inspected.
+
+
+## 11. 2026-12-02 — authoritative state reconciliation
+
+**Verified current main:** `68e296fef33f43969effadbe695bdac3dc7fe3c3` (PR #51 merge commit). The historical status above is retained for audit context; this section supersedes any older open/merged/deployment statements.
+
+### Current GitHub state
+- PR #51 (favicon + SECURITY.md accuracy): MERGED into main. Merge commit: `68e296fef33f43969effadbe695bdac3dc7fe3c3`.
+- PR #46 (interior-scene depth trails, dynamic lighting and parallax): MERGED. This completes implementation task MOSTA-20261130-03; it does **not** prove visual quality.
+- PR #45 (shared interior motion system): MERGED.
+- PR #43 (extensionless scene route boot): MERGED; prior browser evidence is recorded in the task ledger.
+- PR #41 (per-tab 3D signatures): MERGED. Desktop/mobile visual QA for every route remains a separate evidence gate.
+- PR #9 (Admin Console / audit pagination): CLOSED WITHOUT MERGE as of 2026-12-02. Its former OPEN/DRAFT status and proposed next action in earlier sections are obsolete. Do not reopen or rebase it without a fresh scope review.
+- No open pull requests were returned by the current repository query. The only listed branches are `main` and the merged favicon audit branch.
+
+### Latest main-commit workflow evidence
+All three workflows completed successfully for `68e296fef33f43969effadbe695bdac3dc7fe3c3` on 2026-12-02:
+- [Deploy MOSTA portfolio](https://github.com/mostafa-frg/mostafa-frg/actions/runs/46883727185): SUCCESS.
+- [Deploy MOSTA platform](https://github.com/mostafa-frg/mostafa-frg/actions/runs/46883727275): SUCCESS.
+- [Lab Checks](https://github.com/mostafa-frg/mostafa-frg/actions/runs/46883727418): SUCCESS.
+
+This verifies the recorded Actions runs and deployment jobs, not a visual browser inspection or proof that every interactive control works.
+
+### Remaining acceptance gates
+1. Real browser visual QA of homepage EVOLVE and all interior 3D scenes on desktop and mobile; capture screenshots and inspect clipping, visibility, interaction, reduced motion, and performance.
+2. Verify key user journeys: public guest tools, auth/login, dashboard/admin role boundaries, tool execution, navigation, and mobile layout.
+3. Reconcile the Admin Console scope from scratch because PR #9 was closed unmerged; do not assume its old implementation is production-ready.
+
+### Current verification boundary
+- GitHub state / latest main workflow status: VERIFIED.
+- Static source review of current scene renderer and regression tests: INSPECTED; no new source edits made in this reconciliation.
+- Live visual QA: NOT VERIFIED. Cloudflare Browser Rendering snapshot requests returned HTTP 429 (rate limit; retry only after the indicated cooldown). No screenshots were captured in this session.
+- Production database, secrets, DNS, account settings, and user records: NOT TOUCHED.
+
+**Next owner/action:** ChatGPT — resume desktop/mobile browser QA after Browser Rendering rate limits clear, then open a narrowly scoped defect-fix PR only for defects reproduced with evidence. Keep homepage EVOLVE protected unless a separate explicit scope is approved.

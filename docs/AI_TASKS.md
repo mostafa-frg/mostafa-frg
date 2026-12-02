@@ -7,12 +7,12 @@ This is the shared ownership ledger. Update it whenever a task is claimed, trans
 | Task ID | Work package | Owner | Status | Branch / PR | Allowed scope | Next action |
 |---|---|---|---|---|---|---|
 | MOSTA-20261129-01 | Interior 3D sculptures: tube-helper repair and VESPER | ChatGPT | MERGED — VERIFY PENDING | `fix/mosta-20261129-01-tube-vector-iterable` / [PR #33](https://github.com/mostafa-frg/mostafa-frg/pull/33) | Completed; homepage EVOLVE remains protected | PR #33 merged; runtime visual QA is tracked by MOSTA-20261129-04 |
-| MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | UNASSIGNED — reviewer required | BLOCKED ON RECONCILIATION | https://github.com/mostafa-frg/mostafa-frg/pull/9 | PR #9 branch and only files in its diff | Rebase/update from current main, inspect checks, independent review, Preview verification |
+| MOSTA-20261129-02 | Admin Console PR #9 reconciliation and independent review | ChatGPT coordinator | CLOSED — PR #9 CLOSED WITHOUT MERGE (2026-12-02) | https://github.com/mostafa-frg/mostafa-frg/pull/9 | Historical PR #9 only; any replacement requires fresh scope | Do not revive automatically; define a new Admin Console task from current main if still required |
 | MOSTA-20261129-03 | Reconcile latest deployment / Lab Checks runs | ChatGPT coordinator | DONE — VERIFIED | Runs 46278828560, 46278828511, 46278828517 | GitHub Actions evidence only | All jobs completed successfully; evidence recorded in handoff |
-| MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT (implementation + coordination) | READY FOR REVIEW — VISUAL QA PENDING | `feat/mosta-20261129-04-signature-tab-scenes` / [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `portfolio/tests/premium-scenes.test.mjs`, the 13 interior HTML asset references, `docs/AI_TASKS.md`; homepage EVOLVE renderer forbidden | Obtain independent review and real desktop/mobile browser visual QA; keep Draft until evidence exists |
+| MOSTA-20261129-04 | Signature 3D scene per tab + delivery/runtime QA | ChatGPT coordinator | MERGED — VISUAL QA STILL REQUIRED | [PR #41](https://github.com/mostafa-frg/mostafa-frg/pull/41) | Visual verification only; source changes only for reproduced defects | Complete desktop/mobile visual QA and record screenshots; homepage EVOLVE renderer remains protected |
 | MOSTA-20261130-01 | Fix interior scene boot on extensionless Worker routes | ChatGPT | DONE — VERIFIED | `fix/mosta-extensionless-scene-routes-20261130` / [PR #43](https://github.com/mostafa-frg/mostafa-frg/pull/43) | `portfolio/assets/premium-scenes.js`, route regression test, 13 interior cache references; homepage EVOLVE protected | Merged, deployed and verified on desktop/mobile Browser Run |
 | MOSTA-20261130-02 | Shared interior motion and interaction layer | ChatGPT | DONE — CI PASS / DEPLOYED; VISUAL QA PARTIAL | `feat/mosta-interior-motion-system-20261130` / [PR #45](https://github.com/mostafa-frg/mostafa-frg/pull/45) | New interior motion assets, tests, and 13 interior HTML references; homepage EVOLVE and `index.html` forbidden | Production deployment completed; verify public desktop/mobile browser runtime when Cloudflare Browser Rendering rate limit clears |
-| MOSTA-20261130-03 | Signature-scene depth ribbons, pointer lighting and camera parallax | ChatGPT | IN PROGRESS | `feat/mosta-signature-motion-depth-trails-20261130` | `portfolio/assets/premium-scenes.js`, `portfolio/tests/premium-scenes-identity.test.mjs`, `docs/AI_TASKS.md`; homepage EVOLVE forbidden | Validate shader/runtime tests and desktop/mobile rendering before merge |
+| MOSTA-20261130-03 | Signature-scene depth ribbons, pointer lighting and camera parallax | ChatGPT | MERGED — VISUAL QA STILL REQUIRED | [PR #46](https://github.com/mostafa-frg/mostafa-frg/pull/46) | Visual verification only; source changes only for reproduced defects | Validate rendered desktop/mobile behavior and reduced-motion/fallback; homepage EVOLVE remains protected |
 
 **Task 01 claim details**
 - Agent: ChatGPT
@@ -248,3 +248,32 @@ Before ending a work session, each agent must:
 - Protected: `portfolio/index.html`, `portfolio/assets/evolve.js`, and `portfolio/assets/evolve.css` are out of scope.
 - Initial implementation adds 450 animated trail particles per scene, a dedicated trail shader path, moving light vectors driven by pointer/time, and stronger pointer camera response.
 - Required next: run exact-head Node/portfolio tests, inspect shader compilation and desktop/mobile WebGL behavior, check reduced-motion and fallback, then request independent review. No production deployment or merge until evidence is complete.
+
+
+### 2026-12-02 — MOSTA repository state reconciliation
+- Reconciled against current GitHub main SHA `68e296fef33f43969effadbe695bdac3dc7fe3c3`.
+- PR #51 merged; all three latest main workflows succeeded: Portfolio run `46883727185`, Platform run `46883727275`, Lab Checks run `46883727418`.
+- PR #41 and PR #46 are merged. Their implementation work is complete, but this does not close the outstanding real-browser visual QA gate for the 3D scenes.
+- PR #9 is CLOSED WITHOUT MERGE. Its former OPEN/DRAFT state in the old task entries is superseded. Do not automatically revive its branch or treat its tests as current-main evidence.
+- No open PRs were found; branch inventory returned only `main` and the merged favicon audit branch.
+
+### Handoff — MOSTA-20261202-01
+- From: ChatGPT
+- To: ChatGPT (browser/runtime verification)
+- Date/time UTC: 2026-12-02 17:30 UTC
+- Status: BLOCKED — Cloudflare Browser Rendering rate limit
+- Base main SHA: `68e296fef33f43969effadbe695bdac3dc7fe3c3`
+- Branch: `chore/mosta-state-reconcile-20261202`
+- PR: pending
+- Final commit SHA: pending
+- Changed files: `docs/AI_STATUS.md`, `docs/AI_TASKS.md`
+- Work completed: Reconciled stale project state with current GitHub PRs, branches and latest main workflow runs.
+- Commands executed: GitHub read-only repository/PR/branch/workflow queries; Cloudflare Browser Rendering snapshot attempts.
+- Test results: NOT RUN for application source; documentation-only update.
+- CI run links: pending PR checks.
+- Runtime verification: NOT RUN in this session.
+- Visual verification: NOT RUN; Browser Rendering returned HTTP 429 rate limit before screenshot capture.
+- Deployment verification: latest main workflow runs SUCCESS; no new deployment initiated.
+- Known blockers: browser visual QA; Admin Console requirements must be re-scoped after PR #9 closure.
+- Remaining file leases: none.
+- Exact next action: retry visual QA after Browser Rendering cooldown; inspect desktop and mobile scenes and key user journeys before authoring any UI fix.

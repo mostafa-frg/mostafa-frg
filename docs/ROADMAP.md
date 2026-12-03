@@ -1,7 +1,7 @@
-# MOSTA Roadmap and Handoff Protocol
+# MOSTA Roadmap and Development Log
 
-Read this file first, in every session, whichever agent (Claude, ChatGPT or a human) you are.
-It is the single plan until the goals below are finished. Update the "Status" section at the end of every working session.
+Read this file first, in every session. It is the single plan until the goals below are finished.
+Update the "Status" section at the end of every working session.
 Never put secrets, tokens or passwords in this file or anywhere in the repository.
 
 ## Owner goals (Mostafa, Cairo; communicate in Arabic)
@@ -10,7 +10,7 @@ Never put secrets, tokens or passwords in this file or anywhere in the repositor
 2. The site must look organized, load fast, and the backend must be clean and safe.
 3. Quality over count: an alias, a renamed copy or a placeholder does NOT count as a tool.
 
-## Hard rules (both agents)
+## Hard rules
 - Do not change repository visibility; do not delete or overwrite existing repos/files without explicit approval.
 - Do not touch Cloudflare settings, delete the Worker, disable builds or disconnect GitHub.
 - Work on branches. Only the owner decides to merge to `main` or deploy. Say so before any push that triggers a deploy.
@@ -22,8 +22,8 @@ Never put secrets, tokens or passwords in this file or anywhere in the repositor
 - Previews use a separate empty D1 database (`mosta-preview`). An admin created on production does not exist on a preview.
 
 ## One-writer rule (stops the "everything is mixed up" problem)
-- Only ONE agent edits `platform.js`, the backend catalog and the test counts at a time. Before starting, `git fetch` and read the
-  newest commit message and `docs/ROADMAP.md` status. Record who is working at the top of Status.
+- Only ONE contributor edits `platform.js`, the backend catalog and the test counts at a time. Before starting, `git fetch` and read
+  the newest commit message and `docs/ROADMAP.md` status. Record who is working at the top of Status.
 - Never push a change to `platform.js` without running the full gate below. A previous push left `platform.js` with a syntax error
   and a blank tools page while the notes claimed CI had passed. Notes must be written AFTER the gate, from its real output.
 - Prefer small commits and one integration branch. Do not create new long-lived branches that rewrite the same files.
@@ -37,7 +37,7 @@ Run from the repo root:
    (all pass; catalog count test matches the frontend count)
 4. Frontend and backend IDs identical (no tool in one and missing from the other); CI floor in `deploy-backend.yml` matches the count
 5. Headless-browser sweep: open every tool with its default input; no JS errors, no blank output, no horizontal overflow, desktop
-   and 390px mobile. (`/api/tools` is stubbed because tools are login-gated on the ChatGPT-lineage backend.)
+   and 390px mobile. (`/api/tools` is stubbed because tools are login-gated on the current backend.)
 6. Every new tool needs: known-answer test, an error-path test, no network unless labeled `external:true` and tested with mocked fetch.
 
 ## Phases
@@ -66,7 +66,7 @@ Run from the repo root:
 - "Zero errors" cannot be guaranteed; the guarantee is that no tool ships without passing known-answer tests and the gate.
 
 ## Status (update every session)
-- Last updated: 2026-11-25 by Claude. Working branch: `platform/clean-v3` (181 tools; 129 frontend tests, 103 backend checks green locally; not deployed). Batch 5: ipv6-classifier, ptr-name (verified vs Python ipaddress, 424 addresses; the test caught a real prefix-parsing bug, fixed). Also fixed: nav overlap, stray text in the home grid, '1 tools' grammar, uneven card rows. Not visually checked: dark mode and logged-in/admin screens.
+- Last updated: 2026-11-25. Working branch: `platform/clean-v3` (181 tools; 129 frontend tests, 103 backend checks green locally; not deployed). Batch 5: ipv6-classifier, ptr-name (verified vs Python ipaddress, 424 addresses; the test caught a real prefix-parsing bug, fixed). Also fixed: nav overlap, stray text in the home grid, '1 tools' grammar, uneven card rows. Not visually checked: dark mode and logged-in/admin screens.
   browser run of every new tool clean).
 - Batch 1 (10): x509-inspector, ssh-fingerprint, nmap-grepable-parser, suricata-eve-summary, zeek-conn-summary, sudoers-audit,
   passwd-shadow-audit, checksum-calc, luhn-check, yara-rule-lint.
@@ -86,7 +86,7 @@ Run from the repo root:
 - Review 2026-11-22: (a) `tool-robustness.test.mjs` now runs every tool (current and future) against hostile inputs; it found one real bug
   (non-finite numbers produced "NaN"), fixed generically in `withValidatedInputs`. (b) Header fit: the centred nav row overflowed into the
   brand/buttons at every desktop width and ran off-screen between 851 and 1180px; fixed in `portal.css` (checked 390-1920px on index, tools, about).
-  (c) ChatGPT branches: `feat/mosta-1000-cyber-terminal-tools` is still broken (syntax error in platform.js line 239, ITER=600000 which
+  (c) Other open branches: `feat/mosta-1000-cyber-terminal-tools` is still broken (syntax error in platform.js line 239, ITER=600000 which
   Cloudflare rejects, 66 commits behind main): do not merge. `feat/mosta-admin-console-audit-pagination` is healthy (62 frontend tests,
   106 backend checks, based on current main). Test data that looks like a real secret must be generated at run time: GitHub push protection
   blocks committed token-shaped strings and private keys.

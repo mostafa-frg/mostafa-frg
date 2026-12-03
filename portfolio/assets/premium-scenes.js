@@ -86,7 +86,6 @@ function ell(cx,cy,cz,rx,ry,rz,kind=0,count=900){count=Math.max(24,Math.round(co
 function tube(path,r,kind=0,steps=220,around=12){if(typeof DENSITY!=='undefined'&&DENSITY<1){steps=Math.max(14,Math.round(steps*DENSITY));around=Math.max(8,Math.round(around*Math.max(.72,Math.sqrt(DENSITY))))}const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};for(let j=0;j<=steps;j++){const t=j/steps*(path.length-1),i=Math.min(path.length-2,Math.floor(t)),f=t-i,a=path[i],b=path[i+1],p=a.map((v,k)=>v+(b[k]-v)*f),lo=path[Math.max(0,i-1)],hi=path[Math.min(path.length-1,i+2)],d=norm(hi.map((v,k)=>v-lo[k]));const ref=Math.abs(d[2])<.88?[0,0,1]:[0,1,0],u=norm([d[1]*ref[2]-d[2]*ref[1],d[2]*ref[0]-d[0]*ref[2],d[0]*ref[1]-d[1]*ref[0]]),v=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]];for(let q=0;q<around;q++){const a2=q/around*Math.PI*2,c=Math.cos(a2),sn=Math.sin(a2),nn=[u[0]*c+v[0]*sn,u[1]*c+v[1]*sn,u[2]*c+v[2]*sn];add([p[0]+r*nn[0],p[1]+r*nn[1],p[2]+r*nn[2]],nn,kind)}}}
 function box(cx,cy,cz,sx,sy,sz,kind=0,detail=38){detail=Math.max(8,Math.round(detail*Math.sqrt(DENSITY)));for(let face=0;face<6;face++)for(let j=0;j<detail;j++)for(let i=0;i<detail;i++){const u=((i+.5)/detail-.5),v=((j+.5)/detail-.5),p=[cx,cy,cz],n=[0,0,0];if(face<2){p[0]+=(face?1:-1)*sx/2;p[1]+=u*sy;p[2]+=v*sz;n[0]=face?1:-1}else if(face<4){p[1]+=(face===2?1:-1)*sy/2;p[0]+=u*sx;p[2]+=v*sz;n[1]=face===2?1:-1}else{p[2]+=(face===4?1:-1)*sz/2;p[0]+=u*sx;p[1]+=v*sy;n[2]=face===4?1:-1}add(p,n,kind)}}
 function torus(R,r,kind=0,axis='y',count=2200){count=Math.max(300,Math.round(count*DENSITY));const golden=Math.PI*(3-Math.sqrt(5));for(let i=0;i<count;i++){const a=i*golden,b=(i+.5)*golden*1.61803398875,rr=R+r*Math.cos(b),x=rr*Math.cos(a),z=rr*Math.sin(a),y=r*Math.sin(b);let p=[x,y,z],n=[Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a)];if(axis==='x'){p=[y,x,z];n=[n[1],n[0],n[2]]}if(axis==='z'){p=[x,z,y];n=[n[0],n[2],n[1]]}add(p,n,kind)}}
-function wing(side){const count=Math.max(600,Math.round(7600*DENSITY));for(let i=0;i<count;i++){const u=(i+.5)/count,v=((i*0.61803398875)%1),span=1.55*u,chord=(.12+.8*Math.sin(u*Math.PI))*(1-v),x=side*(.16+span),y=.12+v*chord-.25*u,z=-.10+.16*Math.sin(u*Math.PI)+v*.035;if(v<.86&&Math.abs(y)<chord+.04)add([x,y,z],[side*.15,.12,1],1)}}
 function build(){
 const type=cfg[0];
 if(type==='radar'){
@@ -95,16 +94,6 @@ if(type==='radar'){
  for(let spoke=0;spoke<24;spoke++){const a=spoke*Math.PI/12,x=Math.cos(a),y=Math.sin(a);tube([[0,0,0],[x*1.22,y*1.22,0]],.007,spoke%4===0?3:1,54,6)}
  for(let node=0;node<14;node++){const a=node*2.39996323,r=.30+(node%5)*.18;ell(Math.cos(a)*r,Math.sin(a)*r,.08,.035,.035,.025,node%3,150)}
  ell(0,0,.08,.12,.12,.08,3,500);
- }else if(type==='dragon'){
- const body=[];for(let i=0;i<=48;i++){const t=i/48;body.push([-.10+Math.sin(t*5.4)*.34+t*.30,.62-t*2.0,Math.cos(t*4.4)*.13])}
- tube(body,.115,0,760,18);ell(.02,.66,.04,.28,.23,.24,0,2600);ell(.02,.77,.17,.20,.12,.12,1,1000);
- ell(-.16,.67,.245,.075,.055,.035,2,420);ell(.19,.67,.245,.075,.055,.035,2,420);
- ell(0,.47,.25,.17,.07,.10,0,800);
- for(const s of [-1,1]){tube([[s*.12,.78,.08],[s*.22,.99,.04],[s*.34,1.18,.02],[s*.28,1.28,.0]],.038,2,150,10);tube([[s*.18,.53,.18],[s*.38,.49,.27],[s*.58,.42,.28]],.018,3,120,8);tube([[s*.12,.48,.2],[s*.18,.30,.32],[s*.24,.22,.33]],.022,2,100,9);
- const leg=[[s*.20,.05,0],[s*.43,-.08,.04],[s*.55,-.36,.08]];tube(leg,.065,0,140,12);for(let c=-1;c<=1;c++)tube([[s*.55,-.36,.08],[s*(.58+c*.09),-.48,.16],[s*(.62+c*.10),-.53,.18]],.022,3,55,8)}
- wing(-1);wing(1);
- for(let i=0;i<28;i++){const t=i/28,y=.45-t*1.48,x=Math.sin(t*5.4)*.34+t*.30; tube([[x,y,.1],[x-.07,y-.10,.20],[x-.13,y-.18,.16]],.018,2,30,7);ell(x,y,.1,.105,.045,.09,1,110)}
- tube([[.10,-1.20,.1],[.42,-1.42,.12],[.70,-1.38,.1],[.94,-1.15,.08],[1.08,-1.04,.06]],.052,0,240,12);
  }else if(type==='phone'){
  box(0,0,0,.96,1.92,.17,0,55);box(0,0,.095,.84,1.75,.025,1,50);box(0,.81,.12,.18,.025,.018,3,16);ell(0,-.82,.12,.04,.04,.02,2,220);
  for(let i=0;i<15;i++){const y=.62-i*.085;const len=.18+(.12+(i%4)*.08);box(-.34+len/2,y,.145,len,.026,.01,i%3,10)}
@@ -122,15 +111,31 @@ if(type==='radar'){
  }else if(type==='core'){
  ell(0,0,0,.50,.50,.50,0,4200);torus(.88,.035,1,'x',4200);torus(.88,.035,2,'y',4200);torus(.88,.035,3,'z',4200);for(let i=0;i<10;i++){const a=i*Math.PI/5;const x=Math.cos(a),y=Math.sin(a);tube([[x*.45,y*.45,0],[x*.88,y*.88,.05]],.018,1,100,8);ell(x*.98,y*.98,0,.06,.06,.06,2,250)}
  }else if(type==='shield'){
- for(let i=0;i<9;i++){const y=.88-i*.20,w=.65*Math.sqrt(Math.max(.05,1-Math.pow((y+.05)/1.0,2)));tube([[-w,y,.04],[w,y,.04]],.018,i%2,120,8)}
+ for(let i=0;i<10;i++){const y=.90-i*.205,w=Math.max(.05,.64*Math.sqrt(Math.max(.02,1-Math.pow((y+.05)/1.02,2))));box(0,y,0,w*2,.23,.085,i%2,22)}
  tube([[-.65,.88,0],[-.60,.20,0],[-.40,-.48,0],[0,-1.02,0],[.40,-.48,0],[.60,.20,0],[.65,.88,0]],.05,0,600,13);
  tube([[-.28,-.02,.13],[-.04,-.30,.16],[.36,.30,.15]],.045,2,240,11);
  }else if(type==='signal'){
- ell(0,.55,0,.11,.11,.11,2,800);for(let i=1;i<=4;i++)torus(.22*i,.018,i%3,'z',2200);tube([[0,-.92,0],[0,.35,0]],.055,0,220,12);ell(0,-.92,0,.12,.12,.12,3,700);
+ ell(0,-.95,0,.22,.09,.22,3,900);box(0,-.32,0,.09,1.18,.09,0,24);ell(0,.42,0,.17,.10,.17,2,700);
+ for(let i=1;i<=4;i++)torus(.16+.17*i,.016,i%3,'z',2200);
+ for(let i=0;i<3;i++){const a=i*2.0944;ell(Math.cos(a)*.75,.08+Math.sin(a)*.12,Math.sin(a)*.3,.05,.05,.05,i%2,220)}
  }else if(type==='lock'){
  box(0,-.36,0,1.12,.78,.34,0,50);box(0,-.36,.19,.96,.62,.035,1,42);torus(.37,.065,2,'z',2600);tube([[-.37,-.02,0],[-.37,.35,0],[-.25,.61,0],[0,.72,0],[.25,.61,0],[.37,.35,0],[.37,-.02,0]],.055,0,340,13);ell(0,-.36,.25,.075,.10,.035,3,450);
  }else if(type==='dashboard'){
- box(0,0,0,1.9,1.25,.15,0,52);box(0,0,.085,1.72,1.08,.025,1,50);for(let i=0;i<6;i++){const x=-.68+i*.27;tube([[x,-.40,.13],[x,-.08+Math.sin(i*1.4)*.30,.13],[x+.1,.25,.13]],.018,i%3,90,8)}torus(.25,.025,2,'z',1800);
+ box(0,0,0,1.9,1.25,.15,0,52);box(0,0,.085,1.72,1.08,.025,1,50);
+ for(let i=0;i<7;i++){const x=-.70+i*.235,h=.16+((i*37)%5)*.115;box(x,-.5+h/2,.13,.17,h,.03,i%3,14)}
+ torus(.24,.024,2,'z',1800);
+ }else if(type==='portal'){
+ const arch=[];for(let i=0;i<=48;i++){const t=i/48,ang=Math.PI*t;arch.push([Math.cos(ang)*.74,-.28+Math.sin(ang)*.95,0])}
+ tube(arch,.065,0,620,16);
+ box(-.74,-.62,0,.16,.5,.16,1,20);box(.74,-.62,0,.16,.5,.16,1,20);
+ const swirlN=Math.max(180,Math.round(900*DENSITY));
+ for(let i=0;i<swirlN;i++){const t=(i+.5)/swirlN,a=i*2.399963,r=.60*Math.pow(t,.6),x=Math.cos(a)*r,y=-.08+Math.sin(a)*r*.85,z=.12*(1-t);add([x,y,z],[0,0,1],i%3)}
+ }else if(type==='vesper'){
+ const turns=3.4,steps=380,helixN=Math.max(120,Math.round(steps*DENSITY));
+ const pathA=[],pathB=[];for(let i=0;i<=helixN;i++){const t=i/helixN,ang=turns*2*Math.PI*t,r=.34+.05*Math.sin(t*Math.PI);pathA.push([Math.cos(ang)*r,-.95+1.9*t,Math.sin(ang)*r]);pathB.push([Math.cos(ang+Math.PI)*r,-.95+1.9*t,Math.sin(ang+Math.PI)*r])}
+ tube(pathA,.04,0,helixN,10);tube(pathB,.04,1,helixN,10);
+ for(let i=0;i<=helixN;i+=Math.max(6,Math.round(helixN/22)))tube([pathA[i],pathB[i]],.016,2,24,6);
+ ell(0,0,0,.95,1.05,.95,3,900);
  }else{torus(1,.15,0,'y',5200);torus(1,.09,1,'x',4200);torus(1,.05,2,'z',3200);ell(0,0,0,.22,.22,.22,3,1800)}
 }
 
@@ -150,13 +155,6 @@ build();
   for(let i=0;i<48;i++){const a=i*Math.PI/24,x=Math.cos(a),y=Math.sin(a);line([x*1.10,y*1.10,.02],[x*1.22,y*1.22,.02],.008,i%4===0?3:2,22)}
   for(let i=0;i<6;i++){const a=i*1.047,x=Math.cos(a),y=Math.sin(a);tube([[x*.50,y*.50,.10],[x*.62,y*.50,.10],[x*.62,y*.62,.10]],.012,3,30,6)}
   halo(0,0,-.08,1.38,1.38,.18,1800,1);
- }else if(type==='dragon'){
-  /* articulated scale rows, wing spars, dorsal light-spines and whisker filaments */
-  for(let row=0;row<19;row++){const t=row/18,y=.48-t*1.65,x=Math.sin(t*5.4)*.34+t*.30,z=Math.cos(t*4.4)*.13;
-   for(let col=-2;col<=2;col++){const xx=x+col*.047;ell(xx,y,z+.095,.027,.034,.018,(row+col)%3===0?3:1,34)}}
-  for(const s of [-1,1]){for(let vein=0;vein<8;vein++){const u=.12+vein*.105;line([s*(.16+1.48*u),.12+.03*u,-.02],[s*(.16+1.48*u),.12+.12+.58*Math.sin(u*Math.PI),.02],.009,2,34)}
-   line([s*.16,.75,.16],[s*.58,1.04,.10],.012,3,90)}
-  halo(0,.15,-.12,1.45,1.35,.55,1800,3);
  }else if(type==='phone'){
   /* precision bezel, sensor island, screen scan lines and side keys */
   for(const s of [-1,1]){line([s*.47,-.82,.02],[s*.47,.82,.02],.014,2,120);line([s*.47,-.76,.11],[s*.47,.76,.11],.008,3,120)}
@@ -209,11 +207,16 @@ build();
   for(let i=0;i<12;i++){const x=-.72+i*.13;line([x,-.48,.14],[x,.50,.14],.003,1,40)}
   const trace=[];for(let i=0;i<=90;i++){const x=-.72+i/90*1.44;trace.push([x,.18+Math.sin(i*.17)*.13+Math.sin(i*.047)*.16,.17])}tube(trace,.012,3,360,7);
   halo(0,0,-.18,1.2,.9,.30,1200,3);
+ }else if(type==='portal'){
+  /* Event-horizon rim glow and inward-converging lines along the archway. */
+  for(let i=0;i<14;i++){const a=Math.PI*(i+.5)/14,x=Math.cos(a)*.74,y=-.28+Math.sin(a)*.95;line([x,y,0],[x*.18,y*.18-.05,.05],.006,i%3,48)}
+  halo(0,-.06,.05,.82,.92,.30,1400,3);
+ }else if(type==='vesper'){
+  /* two slow wide orbital rings framing the helix, plus a soft ambient field — no competing rings close to it */
+  torus(1.05,.012,1,'y',1400);torus(1.22,.008,2,'x',1200);
+  halo(0,0,0,1.15,1.15,.55,1600,3);
  }else{
-  /* VESPER: multi-axis particle gyroscope with fine orbital meridians */
-  for(let i=0;i<7;i++){torus(.55+i*.105,.009,i%3,'y',1600);torus(.55+i*.105,.007,(i+1)%3,'x',1400)}
-  for(let i=0;i<24;i++){const a=i*Math.PI/12;ell(Math.cos(a)*1.12,Math.sin(a)*1.12,0,.035,.035,.035,i%3,80)}
-  halo(0,0,0,1.32,1.32,.72,2400,3);
+  halo(0,0,0,1.2,1.2,.6,2000,3);
  }
  /* Animated depth ribbons: three independently moving orbital trails sit at front, middle,
     and rear depth planes. These particles remain part of the WebGL scene, not CSS decoration. */

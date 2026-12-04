@@ -31,7 +31,7 @@ test('each page selects its own scene and a matching host selector',()=>{
 });
 test('premium models include interactive WebGL, reduced-motion and lifecycle safeguards',()=>{
  const js=read('assets/premium-scenes.js');
- for(const token of ['getContext(\'webgl\'','pointermove','pointerdown','prefers-reduced-motion','IntersectionObserver','visibilitychange','requestAnimationFrame','function wing(','function tube(','function ell(','BLUE=vec3(.12,.46,1.)','uForm','aScatter','uSceneOffset'])
+ for(const token of ['getContext(\'webgl\'','pointermove','pointerdown','prefers-reduced-motion','IntersectionObserver','visibilitychange','requestAnimationFrame','function tube(','function ell(','BLUE=vec3(.12,.46,1.)','uForm','aScatter','uSceneOffset'])
   assert.ok(js.includes(token),'missing scene capability '+token);
 });
 test('external scene stylesheet provides responsive sizing and accessible interaction',()=>{

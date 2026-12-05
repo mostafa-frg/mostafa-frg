@@ -451,3 +451,48 @@ test('ipv6-classifier prefix boundaries (one bit off the prefix is not that type
   assert.doesNotMatch(ty('64:ff9b::1:0:0'), /NAT64 well-known/); assert.doesNotMatch(ty('0:0:0:0:1:ffff:1:2'), /IPv4-mapped/);
   assert.doesNotMatch(ty('::fffe:1:2'), /IPv4-mapped/); assert.match(ty('::ffff:1:2'), /IPv4-mapped/);
 });
+
+test('robots-txt-audit follows RFC 9309 group selection and matching', () => {
+  const T = (text, paths, agent = 'foobot') => run('robots-txt-audit', { text, paths, agent });
+  const longest = 'User-Agent: foobot\nAllow: /example/page/\nDisallow: /example/page/disallowed.gif';
+  assert.match(T(longest, '/example/page/disallowed.gif'), /=> DISALLOWED \(line 3/);
+  assert.match(T(longest, '/example/page/ok.gif'), /=> ALLOWED \(line 2/);
+  assert.match(T('User-agent: *\nDisallow: /a\nAllow: /a', '/a'), /=> ALLOWED \(line 3/);
+  const groups = 'User-agent: *\nDisallow: /\nUser-agent: FooBot\nDisallow: /x\nSitemap: https://example.com/s.xml\nUser-agent: foobot\nDisallow: /y';
+  assert.match(T(groups, '/z'), /foobot \(2 groups merged\)[\s\S]*\/z => ALLOWED \(no matching/);
+  assert.match(T(groups, '/y'), /DISALLOWED/);
+  assert.match(T(groups, '/z', 'otherbot'), /DISALLOWED \(line 2/);
+  const wild = 'User-agent: *\nDisallow: *.gif$\nDisallow: /p*q';
+  assert.match(T(wild, '/i/a.gif'), /DISALLOWED/);
+  assert.match(T(wild, '/i/a.gif?x=1'), /ALLOWED/);
+  assert.match(T(wild, '/p/zz/q/tail'), /DISALLOWED/);
+  assert.match(T('User-agent: *\nDisallow: /café', '/caf%c3%a9'), /DISALLOWED/);
+  assert.match(T('User-agent: *\nDisallow: /%7Ejoe', '/~joe'), /DISALLOWED/);
+  assert.match(T('User-agent: *\nDisallow: /a%2Ab', '/a*b'), /DISALLOWED/);
+  assert.match(T('User-agent: *\nDisallow: /A', '/a'), /ALLOWED/);
+  assert.match(T('User-agent: *\nDisallow:', '/a'), /ALLOWED/);
+  assert.match(T('User-agent: *\nDisallow: /', '/robots.txt'), /implicitly allowed/);
+  assert.match(T('Disallow: /a\njunk', '/a'), /before any user-agent[\s\S]*not a "field: value"/);
+  assert.throws(() => T(longest, 'nope'), /must start with/);
+  assert.throws(() => T(longest, ''), /at least one path/);
+  assert.throws(() => T(longest, '/', 'bad bot/1'), /product token/);
+});
+
+test('password-policy-audit applies NIST SP 800-63B-4 section 3.1.1.2 thresholds', () => {
+  const T = (settings) => run('password-policy-audit', { settings });
+  assert.match(T('factor=single\nmin_length=14'), /\[SHALL\] min_length: .*15/);
+  assert.match(T('factor=single\nmin_length=15'), /gaps: 0/);
+  assert.match(T('factor=mfa\nmin_length=8'), /gaps: 0/);
+  assert.match(T('factor=mfa\nmin_length=7'), /at least 8/);
+  assert.match(T('max_length=63'), /\[SHOULD\] max_length/);
+  assert.match(T('max_length=64\nsalt_bits=32'), /Settings passed: 2/);
+  assert.match(T('salt_bits=31'), /\[SHALL\] salt_bits/);
+  assert.match(T('composition_rules=yes\nperiodic_change=yes'), /Requirement \(SHALL\) gaps: 2/);
+  assert.match(T('blocklist=yes'), /Not assessed: factor, min_length/);
+  assert.doesNotMatch(T('unicode=no'), /nfc_normalization/);
+  assert.throws(() => T(''), /at least one/);
+  assert.throws(() => T('blocklist=maybe'), /yes or no/);
+  assert.throws(() => T('nope=1'), /Unknown setting/);
+  assert.throws(() => T('hints=no\nhints=yes'), /Duplicate/);
+  assert.throws(() => T('min_length=-1'), /whole number/);
+});

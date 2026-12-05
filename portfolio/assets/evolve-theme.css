@@ -39,6 +39,7 @@ body.portal:not([data-theme=light]) .btn,
 body.portal:not([data-theme=light]) .filter,
 body.portal:not([data-theme=light]) .search{border-color:var(--p-line)}
 body.portal:not([data-theme=light]) .btn.primary{background:linear-gradient(100deg,#326dff,#b34fff 55%,#39b8e8);color:#fff;border-color:transparent}
+body.portal[data-theme=light] .btn.primary{background:linear-gradient(100deg,#326dff,#b34fff 55%,#39b8e8);color:#fff;border-color:transparent}
 body:not(.portal) .brand{color:#eef2ff}
 body:not(.portal) .brand-mark:after{color:#fff}
 body:not(.portal) .hero,

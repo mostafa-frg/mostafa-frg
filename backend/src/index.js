@@ -1215,6 +1215,20 @@ const TOOLS=[
     "description": "Validate a security.txt file against RFC 9116: required Contact and Expires, URI and https rules, single-use fields, date validity and expiry."
   },
   {
+    "id": "robots-txt-audit",
+    "name": "robots.txt Rule Tester (RFC 9309)",
+    "group": "Cybersecurity",
+    "mode": "browser",
+    "description": "Test paths against pasted robots.txt rules per RFC 9309: group selection, longest match, allow on ties, wildcards, and common file mistakes."
+  },
+  {
+    "id": "password-policy-audit",
+    "name": "Password Policy Auditor (NIST SP 800-63B-4)",
+    "group": "Cybersecurity",
+    "mode": "browser",
+    "description": "Compare a password verifier policy you describe against NIST SP 800-63B-4 section 3.1.1.2: length, composition, rotation, blocklist, storage and more."
+  },
+  {
     "id": "cors-config-audit",
     "name": "CORS Configuration Audit",
     "group": "Cybersecurity",

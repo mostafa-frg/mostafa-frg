@@ -792,6 +792,35 @@ const [h,t]=a.includes('::')?a.split('::'):[a,null];const hp=h?h.split(':'):[],t
 const all=[...hp,...(t===null?[]:Array(8-hp.length-tp.length).fill('0')),...tp];if(all.some(x=>!/^[0-9a-f]{1,4}$/.test(x)))throw Error('Not a valid IPv6 address.');
 const full=all.map(x=>x.padStart(4,'0')).join('');return rows([['Address (expanded)',full.match(/.{4}/g).join(':')],['PTR name',full.split('').reverse().join('.')+'.ip6.arpa.']]);}
 throw Error('Not a valid IPv4/IPv6 address or PTR name.');}}
+,
+{id:'robots-txt-audit',name:'robots.txt Rule Tester (RFC 9309)',cat:'security',symbol:'RB',desc:'Test paths against pasted robots.txt rules per RFC 9309: group selection, longest match, allow on ties, wildcards, and common file mistakes.',tags:'robots.txt rfc9309 crawler user-agent allow disallow sitemap seo recon audit',fields:[['text','robots.txt contents','User-agent: *\nDisallow: /private/\nAllow: /private/press/\nDisallow: /*.bak$','textarea'],['agent','Crawler product token','examplebot','text'],['paths','Paths to test (one per line)','/private/data\n/private/press/kit\n/site.bak\n/','textarea']],run:v=>{
+const agent=String(v.agent||'').trim().toLowerCase();
+if(!/^([a-z_-]+|\*)$/.test(agent))throw Error('Crawler product token may contain only letters, "_" and "-" (or be "*").');
+const paths=String(v.paths||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+if(!paths.length)throw Error('Enter at least one path to test.');
+if(paths.length>200)throw Error('Test at most 200 paths at a time.');
+const enc=s=>s.replace(/[^\x21-\x7e]+/gu,m=>Array.from(new TextEncoder().encode(m),b=>'%'+b.toString(16).toUpperCase().padStart(2,'0')).join('')).replace(/%([0-9a-f]{2})/gi,(m,h)=>{const c=String.fromCharCode(parseInt(h,16));return /[A-Za-z0-9._~-]/.test(c)?c:'%'+h.toUpperCase();});
+const glob=(p,s)=>{let i=0,j=0,star=-1,mark=0;while(j<s.length){if(p[i]==='*'){star=i++;mark=j;}else if(i<p.length&&p[i]===s[j]){i++;j++;}else if(star>=0){i=star+1;j=++mark;}else return false;}while(p[i]==='*')i++;return i===p.length;};
+const groups=[],notes=[];let cur=null,open=false;
+String(v.text||'').replace(/^﻿/,'').split(/\r\n|\r|\n/).forEach((line,k)=>{const s=line.replace(/#.*/,'').trim(),n=k+1;if(!s)return;
+const m=/^([^:]+):(.*)$/.exec(s);if(!m){notes.push('line '+n+': not a "field: value" record; ignored.');return;}
+const key=m[1].trim().toLowerCase(),val=m[2].trim();
+if(key==='user-agent'){if(!open){cur={agents:[],rules:[]};groups.push(cur);open=true;}if(!/^([A-Za-z_-]+|\*)$/.test(val))notes.push('line '+n+': user-agent value is not a plain product token.');cur.agents.push(val.toLowerCase());return;}
+if(key!=='allow'&&key!=='disallow'){notes.push('line '+n+': "'+key.slice(0,30)+'" is not an RFC 9309 rule; ignored for matching.');return;}
+if(!cur){notes.push('line '+n+': rule appears before any user-agent line; ignored.');return;}
+open=false;if(!val)return;
+if(val[0]!=='/'&&val[0]!=='*'){notes.push('line '+n+': pattern does not start with "/" or "*"; ignored.');return;}
+cur.rules.push({allow:key==='allow',raw:val,n});});
+let used=groups.filter(g=>g.agents.includes(agent)),label=agent;
+if(!used.length){used=groups.filter(g=>g.agents.includes('*'));label='*';}
+const rules=used.flatMap(g=>g.rules).map(r=>{const end=r.raw.endsWith('$'),body=enc(end?r.raw.slice(0,-1):r.raw).replace(/\$/g,'%24');return {...r,len:body.length+(end?1:0),glob:end?body:body+'*'};});
+if(rules.length*paths.length>200000)throw Error('Too many rule and path combinations; test fewer paths.');
+const out=paths.map(p=>{if(p[0]!=='/')throw Error('Each path must start with "/": '+p.slice(0,50));if(p.length>2048)throw Error('A path is longer than 2048 characters.');
+const t=enc(p).replace(/\*/g,'%2A').replace(/\$/g,'%24');if(t==='/robots.txt')return p+' => ALLOWED (/robots.txt is implicitly allowed)';
+let best=null;for(const r of rules)if(glob(r.glob,t)&&(!best||r.len>best.len||(r.len===best.len&&r.allow&&!best.allow)))best=r;
+return p+' => '+(best?(best.allow?'ALLOWED':'DISALLOWED')+' (line '+best.n+': '+(best.allow?'Allow: ':'Disallow: ')+best.raw+')':'ALLOWED (no matching rule)');});
+if(String(v.text||'').length>512000)notes.push('file exceeds 500 KiB; crawlers may stop parsing after their limit.');
+return rows([['Group used',used.length?label+' ('+used.length+' group'+(used.length>1?'s merged':'')+')':'none (no rules apply)'],['Rules considered',rules.length]])+'\n\n'+out.join('\n')+'\n\nNotes:\n'+(notes.slice(0,50).join('\n')||'none')+'\n\nrobots.txt is advisory and is not access control.';}}
 
 ];
 function rows(items){return items.map(x=>x[0]+': '+x[1]).join('\n');}

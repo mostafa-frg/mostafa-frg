@@ -67,7 +67,11 @@ Run from the repo root:
 - "Zero errors" cannot be guaranteed; the guarantee is that no tool ships without passing known-answer tests and the gate.
 
 ## Status (update every session)
-### Release (2026-12-05, supersedes the counts below)
+### Release (2026-12-05, latest)
+- `main` at `cd4faa0` (#63): 184 browser tools; added `sshd-auth-log-triage`. Frontend tests 198/198 on the feature branch.
+- Deployed: both deploy workflows succeeded for `cd4faa0`, including the live health check and smoke test (Actions logs).
+
+### Previous release (2026-12-05)
 - `main` at `556b637` (#60, includes #61): 183 browser tools; added `robots-txt-audit` and `password-policy-audit`.
 - Deployed and verified from the GitHub Actions logs for `556b637`: both deploy workflows succeeded; the live health check and
   smoke test passed with 183 public catalog tools; no D1 migrations to apply.

@@ -8,6 +8,10 @@
 .portal-hero.mosta-scene-host{background:radial-gradient(ellipse 42% 66% at 76% 48%,rgba(30,100,255,.16),transparent 72%),radial-gradient(ellipse 30% 44% at 88% 36%,rgba(255,40,150,.12),transparent 70%),#04050d}
 .portal-hero.mosta-scene-host .wrap,.directory-hero.mosta-scene-host .wrap,.hero.mosta-scene-host .wrap{max-width:1180px}
 .portal-hero.mosta-scene-host h1,.directory-hero.mosta-scene-host h1,.hero.mosta-scene-host h1{text-shadow:0 0 36px rgba(80,120,255,.24)}
+/* These hero backgrounds stay dark for the particle scene in both themes, so the
+   heading must keep its dark-mode ink color even when the rest of the page is
+   light — otherwise light mode renders near-black text on a near-black hero. */
+body[data-theme=light] .portal-hero.mosta-scene-host h1,body[data-theme=light] .directory-hero.mosta-scene-host h1,body[data-theme=light] .hero.mosta-scene-host h1{color:#eef2ff}
 /* Keep the information column readable; particle light falls away before the copy. */
 .portal-hero.mosta-scene-host>.mosta-scene-canvas,.directory-hero.mosta-scene-host>.mosta-scene-canvas,.hero.mosta-scene-host>.mosta-scene-canvas{mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 25%,#000 48%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 25%,#000 48%,#000 100%)}
 .mosta-scene-tools{background:radial-gradient(ellipse at 78% 50%,rgba(25,104,255,.19),transparent 48%),#050813}

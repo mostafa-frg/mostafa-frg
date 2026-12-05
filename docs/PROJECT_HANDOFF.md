@@ -3,6 +3,12 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## REVIEW (2026-12-05, Account 1, self-review of PRs #60 and #61)
+- robots matching vs an independent regex reference: 20000 random ASCII cases, 0 mismatches (group selection and encoding not fuzzed).
+- password auditor keywords and thresholds compared with a summary of NIST 800-63B-4 3.1.1.2: no discrepancy found for checked rules.
+- Minor: `User-agent: foobot/2.1` does not match token `foobot` (the tool prints a note).
+- No code changed. Awaiting explicit merge and deploy approval.
+
 ## CURRENT STATE (2026-12-05T15:57:20Z, Account 1; supersedes everything below)
 - `main`: `34e4a73`, unchanged. Nothing merged or deployed by this work.
 - PR #60 `feat/robots-txt-audit` (`3a94992`) -> main: open, checks passed.

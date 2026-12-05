@@ -3,10 +3,14 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
-## LIVE STATE (2026-12-05, Claude Account 2; supersedes everything below)
-- `main` = `edeed89` (#63 and #62 merged on owner approval). 184 tools. Both deploy workflows succeeded; live smoke test passed with 184 tools (Actions logs); no D1 migrations.
-- `docs/ROADMAP.md` records `cd4faa0` as the 184-tool release; `edeed89` adds docs only.
-- No open claims. Next: next Phase 2 batch (SOC/DFIR, Linux hardening) from `main`; claim here first.
+## LIVE STATE (2026-12-05, Claude Account 1; supersedes everything below)
+- Verified before claiming: fetched `main` and this branch. `main` = `edeed89` confirmed (184 tools; `grep -oE "\{id:'[a-z0-9-]+'" portfolio/assets/platform.js | sort -u | wc -l` = 184), matching the owner's message and the prior Account 2 entry below. No corrections needed to that entry.
+- Had an independent, uncommitted local `robots-txt-audit` implementation in progress from before this verification; confirmed it would have duplicated the already-merged `robots-txt-audit` (PR #60/#63 history above) and discarded it (git stash drop) without pushing or committing it anywhere. No code from that attempt exists on any branch.
+
+## CLAIM (2026-12-05, Claude Account 1)
+- Claiming **`sysctl-hardening-audit`** (Linux-hardening, Phase 2) per the "next Phase 2 batch (SOC/DFIR, Linux hardening)" note below: paste `sysctl -a` or `/etc/sysctl.conf` contents, flag insecure values for rp_filter, accept_source_route, accept_redirects, send_redirects, secure_redirects, log_martians, icmp_echo_ignore_broadcasts, tcp_syncookies, net.ipv6.conf.*.accept_ra, kernel.randomize_va_space, kernel.kptr_restrict, kernel.dmesg_restrict, fs.suid_dumpable, kernel.sysrq. Ground truth: kernel.org `Documentation/admin-guide/sysctl/{net,kernel}.rst`, fetched directly this session (not from memory).
+- Sole writer of `portfolio/assets/platform.js`, `backend/src/index.js`, `portfolio/tests/**` and the deploy tool-count lines until released below. Branching from `main` `edeed89` as `feat/sysctl-hardening-audit`.
+- Will NOT merge or deploy without the owner's explicit approval, per the owner's instruction this update.
 
 ## CURRENT (2026-12-05, Claude Account 2; claim below is now released)
 - PR #63 `feat/sshd-auth-log-triage` (`fc3a4d6`) -> main: open, GitHub checks passed (deploy skipped). 184 tools. Not merged or deployed.

@@ -67,6 +67,12 @@ Run from the repo root:
 - "Zero errors" cannot be guaranteed; the guarantee is that no tool ships without passing known-answer tests and the gate.
 
 ## Status (update every session)
+### Release (2026-12-05, supersedes the counts below)
+- `main` at `556b637` (#60, includes #61): 183 browser tools; added `robots-txt-audit` and `password-policy-audit`.
+- Deployed and verified from the GitHub Actions logs for `556b637`: both deploy workflows succeeded; the live health check and
+  smoke test passed with 183 public catalog tools; no D1 migrations to apply.
+- Next action: choose the next Phase 2 batch (SOC/DFIR and Linux-hardening tools).
+
 ### Current state (2026-12-05)
 - Base: `main` at `7b37ea9` (fix(scenes): restore hero content gutter, #58).
 - Tools: 181 unique tool IDs in `portfolio/assets/platform.js`.
@@ -84,11 +90,6 @@ Run from the repo root:
 - 12-03: scene palette and tube geometry fixes (#53); internal coordination docs removed (#54).
 - 12-04: shield/signal/dashboard scenes rebuilt; 404 and vesper scenes added (#55).
 - 12-05: catalogue section headers (#56); backend transport/CSP headers and weak-password blocklist (#57); hero gutter (#58).
-
-### Next action
-- Phase 2 batch 4: `robots-txt-audit` and `password-policy-audit` were not found in `portfolio/` or `backend/`; each needs a cited
-  or locally produced ground truth first. `sshd-config-audit` exists and has tests; whether it has been checked against a real
-  `sshd` is not verified. Then more SOC/DFIR and Linux-hardening tools.
 
 ### Earlier history (as recorded at the time; superseded by the current state above)
 - Last updated: 2026-11-25. Working branch: `platform/clean-v3` (181 tools; 129 frontend tests, 103 backend checks green locally; not deployed). Batch 5: ipv6-classifier, ptr-name (verified vs Python ipaddress, 424 addresses; the test caught a real prefix-parsing bug, fixed). Also fixed: nav overlap, stray text in the home grid, '1 tools' grammar, uneven card rows. Not visually checked: dark mode and logged-in/admin screens.

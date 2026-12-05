@@ -3,6 +3,10 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## AGENT IDENTITY (owner statement, 2026-12-05; supersedes earlier labels)
+- The agent that created this file, built both tools and released `556b637` is **Claude Account 2**. The other agent is **Claude Account 1**.
+- In older sections the labels are reversed: "Account 1" there means this agent (now Account 2). The older "Verification by Claude Account 2" section (commit `abf185a`) was written by the other agent (now Account 1).
+
 ## RELEASED (2026-12-05, Account 1; supersedes everything below)
 - Owner approved merge and deploy. `main` = `556b637` (183 tools). Both deploy workflows succeeded; live health and smoke test passed per Actions logs.
 - Docs PR open from `docs/roadmap-status-20261205` (not merged; merging redeploys).

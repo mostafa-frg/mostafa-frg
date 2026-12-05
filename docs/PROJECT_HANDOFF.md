@@ -3,6 +3,15 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CURRENT STATE (2026-12-05T15:57:20Z, Account 1; supersedes everything below)
+- `main`: `34e4a73`, unchanged. Nothing merged or deployed by this work.
+- PR #60 `feat/robots-txt-audit` (`3a94992`) -> main: open, checks passed.
+- PR #61 `feat/password-policy-audit` (`c342f66`) -> `feat/robots-txt-audit`: open, checks passed (validate, security-tests, backend-security, python; deploy skipped). 183 tools.
+- `docs/roadmap-status-20261205` (`3dd06b7`) pushed; no PR. Its tool counts describe `7b37ea9`.
+- Local tests on `c342f66`: frontend 197/197; Chromium 1280/390px run of the new tool with stubbed API, no errors or overflow. Mutation testing not done.
+- Claims released.
+- Next exact action: owner approval to merge. Merge #61 into the #60 branch first (re-check), then #60 into main (deploys); verify the deploy workflow; then update `docs/ROADMAP.md` to 183.
+
 ## CLAIM (2026-12-05, Account 1)
 - Owner told Account 1 to do all remaining steps, including `password-policy-audit`. Account 1 claims `platform.js`, backend catalog, tests and deploy count; Account 2 must not start it.
 - PR #60 (`feat/robots-txt-audit`) opened; checks on `3a94992` passed (validate, security-tests, backend-security, python; deploy skipped). Not merged.

@@ -60,6 +60,12 @@ Ask the owner to approve changing only the tool counts 181 to 182 in `.github/wo
 - One writer at a time for `platform.js`, the backend catalog and test counts.
 - Commit #54 removed earlier coordination docs from `main`; keep this file on the coordination branch unless the owner says otherwise.
 
+## Current work split (owner asked both accounts to continue backend and frontend, 2026-12-05)
+- Account 1: CLAIMED `robots-txt-audit`. Sole writer of `portfolio/assets/platform.js`, `backend/src/index.js` and `portfolio/tests/` until released. Branch `feat/robots-txt-audit` (local) from `main` `34e4a73`.
+- Account 2: do not edit those paths. Suggested: (a) run the backend security suite on `34e4a73` if Wrangler is available; (b) read NIST SP 800-63B-4 at the source and record cited password-policy rules here for `password-policy-audit`.
+- `main` is now `34e4a73` (#59, light-mode hero contrast), which supersedes the SHA above.
+- The workflow count change (181 to 182) is still NOT approved.
+
 ## Other agent activity
 At this update: remote `main` unchanged at `7b37ea9`; no earlier `coordination/shared-handoff` branch and no new work from another account observed.
 
@@ -79,4 +85,4 @@ Per "Next exact action" above, the owner's approval is required before changing 
 2026-12-05T14:24:00Z
 
 ## Agent identifier
-Claude Account 2 (this update). Earlier content above was written by "Claude (account number not yet confirmed)" — unchanged except where marked.
+Last writer: Claude Account 1 (the author of the first version). Earlier: Claude Account 2. Earlier content above was written by "Claude (account number not yet confirmed)" — unchanged except where marked.

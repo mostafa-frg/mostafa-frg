@@ -4,8 +4,10 @@ MOSTA is an independent technical platform for network engineering, cybersecurit
 
 ## Product scope
 
-- Searchable engineering tool library across networking, cybersecurity, SOC operations, Linux, developer workflows, Cloud & DevOps, and database engineering.\n- Local-first Cloudflare Wrangler configuration review, Kubernetes manifest security heuristics, and SQL migration safety checks; these tools inspect pasted text and never deploy or connect to databases.
-- Public terminal catalog with 50 upstream-linked packages for Termux and Debian/Ubuntu, including install, verify, uninstall and troubleshooting instructions.
+- Searchable engineering tool library across networking, cybersecurity, SOC operations, Linux, developer workflows, Cloud & DevOps, and database engineering.
+- Local-first Cloudflare Wrangler configuration review, Kubernetes manifest security heuristics, and SQL migration safety checks; these tools inspect pasted text and never deploy or connect to databases.
+- Public package catalogues with 113 Termux packages (`termux.html`) and 60 Kali packages (`kali.html`), each with an install command and a source link.
+- Desktop CLI page (`terminal-tools.html`) for Windows, Linux and macOS, backed by 66 upstream project rows in `desktop/CLI-CATALOG.md`.
 - Planned ESP32 firmware and flashing workspace; roadmap items remain clearly marked as not yet installable.
 - Browser-local utilities that keep supplied content in the browser whenever feasible.
 - Clearly identified external lookups with provider disclosure and bounded requests.

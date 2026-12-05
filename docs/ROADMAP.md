@@ -44,6 +44,7 @@ Run from the repo root:
 - **Phase 0 - Consolidate (done on `platform/clean-v3`).** main (107 tools, redesign merged 2026-11-21) + 46 verified tools = 150,
   gate green. Owner decides the merge. Termux tools are excluded because main's catalog/test forbid them; if wanted, change that rule
   deliberately in one commit (catalog test, terminal-tools test, homepage) rather than slipping them in.
+  (Historical note: `main` now includes a separate Termux package catalogue, `portfolio/termux.html`.)
 - **Phase 1 - Architecture for scale.** Split the single `platform.js` into per-workspace catalog files loaded on demand
   (a 2,000-tool single file would be several MB). Keep `tools.html?tool=ID` deep links, search across all workspaces (small index
   file with id/name/tags only), the backend catalog generated from the same source (script + parity test) so IDs cannot drift,
@@ -66,6 +67,30 @@ Run from the repo root:
 - "Zero errors" cannot be guaranteed; the guarantee is that no tool ships without passing known-answer tests and the gate.
 
 ## Status (update every session)
+### Current state (2026-12-05)
+- Base: `main` at `7b37ea9` (fix(scenes): restore hero content gutter, #58).
+- Tools: 181 unique tool IDs in `portfolio/assets/platform.js`.
+- Static catalogues: 113 Termux packages (`portfolio/termux.html`: 106 main, 6 root, 1 x11); 60 Kali packages
+  (`portfolio/kali.html`); 66 upstream project rows in `desktop/CLI-CATALOG.md`. These are separate from the 181 browser tools
+  and are not added to that count.
+- Tests run on `7b37ea9`: 195/195 frontend, 35/35 desktop; `node --check` passed for `platform.js` and `backend/src/index.js`.
+- Not run in this update: backend API security suite, Python lab tests, headless-browser sweep.
+- Deployment: **not verified**. Neither GitHub Actions results nor the live site were checked.
+
+### Merged work on `main` (from commit subjects, `31e490e` to `7b37ea9`; older history not reviewed here)
+- 11-30: interior scene point budgets and mobile canvas overlap (#47); dead pre-EVOLVE homepage assets removed (#48).
+- 12-01: animated depth trails and scene lighting (#46); searchable Termux and Kali catalogues (#49).
+- 12-02: shadowed CSS declarations removed (#50); site favicon and security policy alignment (`42d40d2`).
+- 12-03: scene palette and tube geometry fixes (#53); internal coordination docs removed (#54).
+- 12-04: shield/signal/dashboard scenes rebuilt; 404 and vesper scenes added (#55).
+- 12-05: catalogue section headers (#56); backend transport/CSP headers and weak-password blocklist (#57); hero gutter (#58).
+
+### Next action
+- Phase 2 batch 4: `robots-txt-audit` and `password-policy-audit` were not found in `portfolio/` or `backend/`; each needs a cited
+  or locally produced ground truth first. `sshd-config-audit` exists and has tests; whether it has been checked against a real
+  `sshd` is not verified. Then more SOC/DFIR and Linux-hardening tools.
+
+### Earlier history (as recorded at the time; superseded by the current state above)
 - Last updated: 2026-11-25. Working branch: `platform/clean-v3` (181 tools; 129 frontend tests, 103 backend checks green locally; not deployed). Batch 5: ipv6-classifier, ptr-name (verified vs Python ipaddress, 424 addresses; the test caught a real prefix-parsing bug, fixed). Also fixed: nav overlap, stray text in the home grid, '1 tools' grammar, uneven card rows. Not visually checked: dark mode and logged-in/admin screens.
   browser run of every new tool clean).
 - Batch 1 (10): x509-inspector, ssh-fingerprint, nmap-grepable-parser, suricata-eve-summary, zeek-conn-summary, sudoers-audit,
@@ -94,9 +119,6 @@ Run from the repo root:
 - Decision: the catalog stays in one `platform.js` until about 400 tools; the split (Phase 1) is deferred because CI, tests and the
   deploy smoke check all read that file.
 - `main` last seen at 0b90b7c. Older `feat/*` and `fix/terminal-tools-*` branches are superseded; do not merge them.
-- Next action: Phase 2 batch 4: finish the not-done items above (each needs a cited or locally produced ground truth first), then
-  more SOC/DFIR and Linux-hardening tools.
-
 
 ## Review pass 1 (2026-11-25, branch platform/review-1)
 Older tools re-verified against independent references (Python hashlib/hmac/zlib/base64/ipaddress/colorsys/stat/datetime, CVSS 3.1 spec, RFC 4226/6238 maths): hash-text, multi-hash, crc32, base32, text-hex, base-convert, inet-checksum, hmac, url, subnet, wildcard, ipv4, range-cidr, subnet-split, ipv6, ipv6-subnet, cidr-overlap, route-summary, eui64, mac-format, chmod, umask, color, timestamp, filesize, tcp-throughput, bdp, entropy, cvss, json, csv-json, jwt, otp. Command builders were checked for shell injection (0 hits) and, where a real binary exists locally (journalctl, find, df), for valid syntax.

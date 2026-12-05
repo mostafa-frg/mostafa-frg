@@ -496,3 +496,22 @@ test('password-policy-audit applies NIST SP 800-63B-4 section 3.1.1.2 thresholds
   assert.throws(() => T('hints=no\nhints=yes'), /Duplicate/);
   assert.throws(() => T('min_length=-1'), /whole number/);
 });
+
+test('sshd-auth-log-triage parses the OpenSSH auth_log message format', () => {
+  const L = (msg) => 'Dec  5 10:00:00 h sshd[1]: ' + msg;
+  const T = (lines, threshold = '2') => run('sshd-auth-log-triage', { text: lines.join('\n'), threshold });
+  const fail = L('Failed password for invalid user admin from 203.0.113.5 port 1 ssh2');
+  const ok = L('Accepted publickey for bob from 203.0.113.5 port 2 ssh2: ED25519 SHA256:abc');
+  const out = T([fail, fail, ok, L('Invalid user admin from 203.0.113.5 port 1')]);
+  assert.match(out, /Failed attempts: 2[\s\S]*Accepted logins: 1[\s\S]*ignored: 1/);
+  assert.match(out, /admin \(invalid\): 2/);
+  assert.match(out, /Accepted publickey for bob .* after 2 earlier failures/);
+  assert.match(T([ok, fail, fail]), /pasted order\):\nnone/);
+  assert.match(T([fail, ok]), /pasted order\):\nnone/);
+  const spoof = T([L('Failed password for invalid user x from 198.51.100.9 port 22 ssh2 from 203.0.113.7 port 3 ssh2')]);
+  assert.match(spoof, /203\.0\.113\.7: 1 failed/);
+  assert.doesNotMatch(spoof, /^198\.51\.100\.9:/m);
+  assert.match(T(['sshd-session[9]: Failed keyboard-interactive/pam for root from 2001:db8::1 port 5 ssh2']), /2001:db8::1: 1 failed/);
+  assert.throws(() => T(['nothing here']), /No "Failed/);
+  assert.throws(() => T([fail], '0'));
+});

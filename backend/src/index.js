@@ -1229,6 +1229,13 @@ const TOOLS=[
     "description": "Compare a password verifier policy you describe against NIST SP 800-63B-4 section 3.1.1.2: length, composition, rotation, blocklist, storage and more."
   },
   {
+    "id": "sshd-auth-log-triage",
+    "name": "SSH Auth Log Triage",
+    "group": "Cybersecurity",
+    "mode": "browser",
+    "description": "Summarize pasted OpenSSH server log lines: failed and accepted logins by source address, targeted users, and successes that follow repeated failures."
+  },
+  {
     "id": "cors-config-audit",
     "name": "CORS Configuration Audit",
     "group": "Cybersecurity",

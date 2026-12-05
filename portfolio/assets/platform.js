@@ -854,6 +854,24 @@ if(c.get('unicode')!=='no')check('nfc_normalization',is('yes'),'SHOULD','apply N
 if(c.has('max_length')&&c.has('min_length')&&Number(c.get('max_length'))<Number(c.get('min_length')))f.push('[CONFIG] max_length is below min_length.');
 const bad=f.filter(x=>/^\[SHALL/.test(x)).length;
 return rows([['Requirement (SHALL) gaps',bad],['Recommendation (SHOULD) gaps',f.filter(x=>x.startsWith('[SHOULD]')).length],['Settings passed',passed],['Not assessed',missing.join(', ')||'none']])+'\n\n'+(f.join('\n')||'No gaps in the settings provided.')+'\n\nChecks a self-described policy against selected rules of NIST SP 800-63B-4 section 3.1.1.2; it is not a compliance certification.';}}
+,
+{id:'sshd-auth-log-triage',name:'SSH Auth Log Triage',cat:'security',symbol:'SA',desc:'Summarize pasted OpenSSH server log lines: failed and accepted logins by source address, targeted users, and successes that follow repeated failures.',tags:'ssh sshd auth log brute force failed password accepted publickey invalid user soc dfir triage',fields:[['text','sshd log lines','Dec  5 10:00:01 host sshd[100]: Failed password for invalid user admin from 203.0.113.5 port 40000 ssh2\nDec  5 10:00:03 host sshd[100]: Failed password for root from 203.0.113.5 port 40001 ssh2\nDec  5 10:00:09 host sshd[101]: Accepted password for root from 203.0.113.5 port 40002 ssh2','textarea'],['threshold','Failures that flag a source','5','number']],run:v=>{
+const limit=integer(v.threshold,1,100000),lines=String(v.text||'').split(/\r?\n/);
+if(lines.length>20000)throw Error('Paste at most 20000 lines.');
+const ips=new Map(),users=new Map(),flags=[];let failed=0,accepted=0,skipped=0;
+for(const line of lines){if(!line.trim())continue;
+const body=line.replace(/^.{0,200}?\bsshd(?:-session|-auth)?(?:\[\d+\])?: /,'');
+const m=/^(Failed|Accepted) ([\w-]+(?:\/[\w.@-]+)?) for (invalid user )?(.*) from ([0-9A-Fa-f.:]+(?:%[\w.-]+)?) port \d{1,5} ssh2(?:: .*)?$/.exec(body);
+if(!m){skipped++;continue;}
+const [,result,method,invalid,user,ip]=m;
+let s=ips.get(ip);if(!s){s={failed:0,accepted:0,users:new Set()};ips.set(ip,s);}
+s.users.add(user);
+if(result==='Failed'){failed++;s.failed++;const k=(user||'(empty)')+(invalid?' (invalid)':'');users.set(k,(users.get(k)||0)+1);}
+else{accepted++;s.accepted++;if(s.failed>=limit&&flags.length<50)flags.push('Accepted '+method+' for '+user.slice(0,64)+' from '+ip+' after '+s.failed+' earlier failures');}}
+if(!failed&&!accepted)throw Error('No "Failed ... ssh2" or "Accepted ... ssh2" sshd lines found.');
+const sources=[...ips].sort((a,b)=>b[1].failed-a[1].failed).slice(0,20).map(([ip,s])=>ip+': '+s.failed+' failed, '+s.accepted+' accepted, '+s.users.size+' user name(s)'+(s.failed>=limit?'  [at or above threshold]':''));
+const top=[...users].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([u,n])=>u.slice(0,64)+': '+n);
+return rows([['Failed attempts',failed],['Accepted logins',accepted],['Source addresses',ips.size],['Other lines ignored',skipped]])+'\n\nSources (top 20 by failures):\n'+sources.join('\n')+'\n\nTargeted users (failures):\n'+(top.join('\n')||'none')+'\n\nSuccess after repeated failures (in pasted order):\n'+(flags.join('\n')||'none')+'\n\nCounts cover only the pasted lines; a flag is a lead to investigate, not proof of compromise.';}}
 
 ];
 function rows(items){return items.map(x=>x[0]+': '+x[1]).join('\n');}

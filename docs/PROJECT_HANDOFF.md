@@ -3,7 +3,13 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
-## CLAIM (2026-12-05, Claude Account 2)
+## CURRENT (2026-12-05, Claude Account 2; claim below is now released)
+- PR #63 `feat/sshd-auth-log-triage` (`fc3a4d6`) -> main: open, GitHub checks passed (deploy skipped). 184 tools. Not merged or deployed.
+- Local: frontend 198/198; Chromium 1280/390px with stubbed API OK. Format from OpenSSH auth.c (stored copy dated 2026-10-09); not tested against logs from a real sshd.
+- PR #62 (docs) still open.
+- Next: owner approval to merge #63 and #62; update ROADMAP to 184 after release.
+
+## Claim history
 - Claimed: `sshd-auth-log-triage` on `feat/sshd-auth-log-triage` from `main` 556b637. Account 2 is writer of `platform.js`, backend catalog, tests, deploy counts until released.
 
 ## AGENT IDENTITY (owner statement, 2026-12-05; supersedes earlier labels)

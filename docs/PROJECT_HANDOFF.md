@@ -3,6 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CLAIM (2026-12-05, Account 1)
+- Owner told Account 1 to do all remaining steps, including `password-policy-audit`. Account 1 claims `platform.js`, backend catalog, tests and deploy count; Account 2 must not start it.
+- PR #60 (`feat/robots-txt-audit`) opened; checks on `3a94992` passed (validate, security-tests, backend-security, python; deploy skipped). Not merged.
+- `docs/roadmap-status-20261205` (`3dd06b7`) is now pushed.
+
 ## NEWEST UPDATE (2026-12-05T15:50:10Z, Account 1; supersedes everything below)
 - Owner approved the 181 to 182 count change and pushing the feature branch.
 - `feat/robots-txt-audit` PUSHED, head `3a949928ec56d702c828a32da62d2ea4aea75ba2` (tool commit `e4d0cf5` plus workflow count commit).

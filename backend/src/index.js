@@ -1222,6 +1222,13 @@ const TOOLS=[
     "description": "Test paths against pasted robots.txt rules per RFC 9309: group selection, longest match, allow on ties, wildcards, and common file mistakes."
   },
   {
+    "id": "password-policy-audit",
+    "name": "Password Policy Auditor (NIST SP 800-63B-4)",
+    "group": "Cybersecurity",
+    "mode": "browser",
+    "description": "Compare a password verifier policy you describe against NIST SP 800-63B-4 section 3.1.1.2: length, composition, rotation, blocklist, storage and more."
+  },
+  {
     "id": "cors-config-audit",
     "name": "CORS Configuration Audit",
     "group": "Cybersecurity",

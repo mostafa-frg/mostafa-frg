@@ -477,3 +477,22 @@ test('robots-txt-audit follows RFC 9309 group selection and matching', () => {
   assert.throws(() => T(longest, ''), /at least one path/);
   assert.throws(() => T(longest, '/', 'bad bot/1'), /product token/);
 });
+
+test('password-policy-audit applies NIST SP 800-63B-4 section 3.1.1.2 thresholds', () => {
+  const T = (settings) => run('password-policy-audit', { settings });
+  assert.match(T('factor=single\nmin_length=14'), /\[SHALL\] min_length: .*15/);
+  assert.match(T('factor=single\nmin_length=15'), /gaps: 0/);
+  assert.match(T('factor=mfa\nmin_length=8'), /gaps: 0/);
+  assert.match(T('factor=mfa\nmin_length=7'), /at least 8/);
+  assert.match(T('max_length=63'), /\[SHOULD\] max_length/);
+  assert.match(T('max_length=64\nsalt_bits=32'), /Settings passed: 2/);
+  assert.match(T('salt_bits=31'), /\[SHALL\] salt_bits/);
+  assert.match(T('composition_rules=yes\nperiodic_change=yes'), /Requirement \(SHALL\) gaps: 2/);
+  assert.match(T('blocklist=yes'), /Not assessed: factor, min_length/);
+  assert.doesNotMatch(T('unicode=no'), /nfc_normalization/);
+  assert.throws(() => T(''), /at least one/);
+  assert.throws(() => T('blocklist=maybe'), /yes or no/);
+  assert.throws(() => T('nope=1'), /Unknown setting/);
+  assert.throws(() => T('hints=no\nhints=yes'), /Duplicate/);
+  assert.throws(() => T('min_length=-1'), /whole number/);
+});

@@ -821,6 +821,39 @@ let best=null;for(const r of rules)if(glob(r.glob,t)&&(!best||r.len>best.len||(r
 return p+' => '+(best?(best.allow?'ALLOWED':'DISALLOWED')+' (line '+best.n+': '+(best.allow?'Allow: ':'Disallow: ')+best.raw+')':'ALLOWED (no matching rule)');});
 if(String(v.text||'').length>512000)notes.push('file exceeds 500 KiB; crawlers may stop parsing after their limit.');
 return rows([['Group used',used.length?label+' ('+used.length+' group'+(used.length>1?'s merged':'')+')':'none (no rules apply)'],['Rules considered',rules.length]])+'\n\n'+out.join('\n')+'\n\nNotes:\n'+(notes.slice(0,50).join('\n')||'none')+'\n\nrobots.txt is advisory and is not access control.';}}
+,
+{id:'password-policy-audit',name:'Password Policy Auditor (NIST SP 800-63B-4)',cat:'security',symbol:'PP',desc:'Compare a password verifier policy you describe against NIST SP 800-63B-4 section 3.1.1.2: length, composition, rotation, blocklist, storage and more.',tags:'password policy audit nist 800-63b verifier length rotation composition blocklist salt',fields:[['settings','Policy settings (key=value per line)','factor=single\nmin_length=8\nmax_length=64\ncomposition_rules=yes\nperiodic_change=yes\nhints=no\nsecurity_questions=no\nblocklist=no\npassword_managers=yes\npaste=yes\nshow_password=yes\nrate_limiting=yes\nfull_password_verified=yes\nsalted_hash=yes\nsalt_bits=128\nascii_and_space=yes\nunicode=yes\nnfc_normalization=no','textarea']],run:v=>{
+const yn=['composition_rules','periodic_change','hints','security_questions','blocklist','password_managers','paste','show_password','rate_limiting','full_password_verified','salted_hash','ascii_and_space','unicode','nfc_normalization'],nums=['min_length','max_length','salt_bits'],c=new Map();
+for(const line of String(v.settings||'').split(/\r?\n/)){const s=line.trim();if(!s||s.startsWith('#'))continue;const m=/^([a-z_]+)\s*=\s*(\S+)$/i.exec(s);if(!m)throw Error('Use key=value lines: '+s.slice(0,50));const k=m[1].toLowerCase(),x=m[2].toLowerCase();
+if(c.has(k))throw Error('Duplicate setting: '+k);
+if(k==='factor'){if(x!=='single'&&x!=='mfa')throw Error('factor must be single or mfa.');}else if(yn.includes(k)){if(x!=='yes'&&x!=='no')throw Error(k+' must be yes or no.');}else if(nums.includes(k)){if(!/^\d{1,6}$/.test(x))throw Error(k+' must be a whole number.');}else throw Error('Unknown setting: '+k.slice(0,40));
+c.set(k,x);}
+if(!c.size)throw Error('Enter at least one setting.');
+const f=[],missing=[];let passed=0;
+const check=(k,ok,level,msg)=>{if(!c.has(k)){missing.push(k);return;}if(ok(c.get(k)))passed++;else f.push('['+level+'] '+k+': '+msg);};
+const is=a=>x=>x===a,atLeast=n=>x=>Number(x)>=n;
+if(!c.has('factor'))missing.push('factor');
+const min=c.get('factor')==='mfa'?8:15;
+check('min_length',atLeast(min),'SHALL','minimum length must be at least '+min+(c.get('factor')?'':' (single-factor assumed)')+'.');
+check('max_length',atLeast(64),'SHOULD','allow a maximum of at least 64 characters.');
+check('composition_rules',is('no'),'SHALL NOT','do not impose character composition rules.');
+check('periodic_change',is('no'),'SHALL NOT','do not require periodic changes (force a change on evidence of compromise).');
+check('hints',is('no'),'SHALL NOT','do not store hints visible to unauthenticated users.');
+check('security_questions',is('no'),'SHALL NOT','do not prompt for knowledge-based authentication when choosing passwords.');
+check('blocklist',is('yes'),'SHALL','check new passwords against a blocklist of common or compromised values.');
+check('password_managers',is('yes'),'SHALL','allow password managers and autofill.');
+check('paste',is('yes'),'SHOULD','permit pasting.');
+check('show_password',is('yes'),'SHOULD','offer to display the password while typing.');
+check('rate_limiting',is('yes'),'SHALL','rate limit failed attempts.');
+check('full_password_verified',is('yes'),'SHALL','verify the entire password, with no truncation.');
+check('salted_hash',is('yes'),'SHALL','store with a salted, suitable password hashing scheme.');
+check('salt_bits',atLeast(32),'SHALL','salt must be at least 32 bits.');
+check('ascii_and_space',is('yes'),'SHOULD','accept all printing ASCII characters and space.');
+check('unicode',is('yes'),'SHOULD','accept Unicode, counting each code point as one character.');
+if(c.get('unicode')!=='no')check('nfc_normalization',is('yes'),'SHOULD','apply NFC normalization before hashing.');
+if(c.has('max_length')&&c.has('min_length')&&Number(c.get('max_length'))<Number(c.get('min_length')))f.push('[CONFIG] max_length is below min_length.');
+const bad=f.filter(x=>/^\[SHALL/.test(x)).length;
+return rows([['Requirement (SHALL) gaps',bad],['Recommendation (SHOULD) gaps',f.filter(x=>x.startsWith('[SHOULD]')).length],['Settings passed',passed],['Not assessed',missing.join(', ')||'none']])+'\n\n'+(f.join('\n')||'No gaps in the settings provided.')+'\n\nChecks a self-described policy against selected rules of NIST SP 800-63B-4 section 3.1.1.2; it is not a compliance certification.';}}
 
 ];
 function rows(items){return items.map(x=>x[0]+': '+x[1]).join('\n');}

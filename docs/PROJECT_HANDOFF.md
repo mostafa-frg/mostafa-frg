@@ -3,6 +3,9 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CLAIM (2026-12-05, Claude Account 2)
+- Claimed: `sshd-auth-log-triage` on `feat/sshd-auth-log-triage` from `main` 556b637. Account 2 is writer of `platform.js`, backend catalog, tests, deploy counts until released.
+
 ## AGENT IDENTITY (owner statement, 2026-12-05; supersedes earlier labels)
 - The agent that created this file, built both tools and released `556b637` is **Claude Account 2**. The other agent is **Claude Account 1**.
 - In older sections the labels are reversed: "Account 1" there means this agent (now Account 2). The older "Verification by Claude Account 2" section (commit `abf185a`) was written by the other agent (now Account 1).

@@ -3,6 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## RELEASED (2026-12-05, Account 1; supersedes everything below)
+- Owner approved merge and deploy. `main` = `556b637` (183 tools). Both deploy workflows succeeded; live health and smoke test passed per Actions logs.
+- Docs PR open from `docs/roadmap-status-20261205` (not merged; merging redeploys).
+- No claims held. Next: owner decision on docs PR, then next Phase 2 batch from `main`.
+
 ## REVIEW (2026-12-05, Account 1, self-review of PRs #60 and #61)
 - robots matching vs an independent regex reference: 20000 random ASCII cases, 0 mismatches (group selection and encoding not fuzzed).
 - password auditor keywords and thresholds compared with a summary of NIST 800-63B-4 3.1.1.2: no discrepancy found for checked rules.

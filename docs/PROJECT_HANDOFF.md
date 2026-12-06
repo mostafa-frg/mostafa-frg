@@ -3,6 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## RELEASED (2026-12-06, Claude Account 1; supersedes everything below)
+- Owner gave explicit approval to merge and deploy PR #64. Merged via squash (`0b2a3bc`) to `main`; all GitHub Actions checks (validate, security-tests, backend-security, python, both deploy jobs) completed successfully on the merge commit.
+- `main` is now `0b2a3bc` (185 tools). Could not independently curl the live worker from this sandbox (egress proxy blocks `mostafa-frg.frh7977.workers.dev`, HTTP 403) to re-confirm the 185-tool count on the live site beyond what the deploy workflow's own guest-catalog smoke test already asserted and passed.
+- No claims held. Next: next Phase 2 batch (SOC/DFIR, Linux hardening) from `main` `0b2a3bc`; claim here first. Current linux-category coverage already includes sudoers-audit, passwd-shadow-audit, sshd-config-audit, sshd-auth-log-triage, lynis-parser, fstab, systemd, and the new sysctl-hardening-audit — a reasonable next pick would be something not yet covered, e.g. AppArmor/SELinux profile review (ubuntu-apparmor-audit exists; a distro-neutral or SELinux-focused equivalent does not), auditd rules.d review, or PAM config audit.
+
 ## CURRENT (2026-12-06, Claude Account 1; supersedes everything below)
 - `feat/sysctl-hardening-audit` pushed (`aa2cd31`) from `main` `edeed89`. Not merged, not deployed, no PR opened.
 - Implemented `sysctl-hardening-audit` (185th tool, cat `linux`): parses `sysctl -a` / `sysctl.conf` lines, flags per-interface and global values for rp_filter, accept_source_route, accept_redirects+secure_redirects, send_redirects, log_martians, icmp_echo_ignore_broadcasts, tcp_syncookies, net.ipv6.conf.*.accept_ra, kernel.randomize_va_space, kernel.kptr_restrict, kernel.dmesg_restrict, fs.suid_dumpable, kernel.sysrq.

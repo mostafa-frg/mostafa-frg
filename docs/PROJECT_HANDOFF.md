@@ -3,7 +3,12 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
-## LIVE STATE (2026-12-06, Claude Account 2; newest, supersedes everything below)
+## CLAIM + PROGRESS (2026-12-06, Claude Account 2): FRONTEND REDESIGN
+- Owner approved a full dashboard-style redesign of all pages, one big branch, keep the home hero 3D canvas (`evolve.js`, `evolve.css`) untouched. Branch `feat/dashboard-redesign`, draft PR #70 (`09df3c8`), NOT merged. Account 2 owns `portfolio/**` CSS/HTML until merged or closed; Account 1 may still add tools in `platform.js`/backend (rebase carefully).
+- Stage 1 done: `portfolio/assets/shell.css` (fixed left rail >=1121px, tablet/mobile unchanged), linked from every page with a header, home reordered (popular tools first, denser domain grid). Frontend tests 230/230; GitHub checks passed; Chromium 1280/390 no overflow or page errors.
+- Next: stage 2 per page (tools, kali/termux, terminal-tools, systems, projects, about, security, contact, auth, dashboard, vesper), then owner reviews screenshots. Size budget note: terminal-tools.css 11719/12000.
+
+## LIVE STATE (2026-12-06, Claude Account 2; before redesign, supersedes everything below)
 - `main` = `049aad0`. #67 (auditd), #68 (faillock options) and a docs PR merged; 187 tools. Deploy workflows succeeded for `2046daa` and `5bf0192`, live smoke test at 187 (Actions logs). One backend-security timing flake on `2046daa` passed on rerun. `docs/ROADMAP.md` updated.
 - Owner approved by replying "كمل" to my explicit merge question for #67 and #68 (interpretation; stated in chat).
 - No open claims or PRs. Next: more Phase 2 SOC/DFIR or Linux-hardening tools; claim first.

@@ -3,6 +3,16 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CURRENT (2026-12-06, Claude Account 1; supersedes everything below)
+- `feat/sysctl-hardening-audit` pushed (`aa2cd31`) from `main` `edeed89`. Not merged, not deployed, no PR opened.
+- Implemented `sysctl-hardening-audit` (185th tool, cat `linux`): parses `sysctl -a` / `sysctl.conf` lines, flags per-interface and global values for rp_filter, accept_source_route, accept_redirects+secure_redirects, send_redirects, log_martians, icmp_echo_ignore_broadcasts, tcp_syncookies, net.ipv6.conf.*.accept_ra, kernel.randomize_va_space, kernel.kptr_restrict, kernel.dmesg_restrict, fs.suid_dumpable, kernel.sysrq.
+- Ground truth: kernel.org `Documentation/networking/ip-sysctl.rst` and `Documentation/admin-guide/sysctl/kernel.html`, fetched directly this session. `fs.suid_dumpable` and `kernel.sysrq` are only thinly documented on the pages checked; the tool gives an honest "thinly documented, verify against your kernel" caveat for sysrq values other than 0/1 instead of claiming a precise bitmask meaning.
+- Wired: backend catalog mirror (`backend/src/index.js`, group `Linux`), `platform-tools.test.mjs` counts bumped to 185 tools / `linux:22`, new tool registered in `tool-closure.test.mjs`'s per-tool coverage guard, `.github/workflows/deploy-backend.yml` counts bumped to 185 with an existence check added.
+- Tests: `node --check` clean on both edited JS files. Full frontend suite 215/215 passing (17 new known-answer tests in `portfolio/tests/tool-sysctl-hardening-audit.test.mjs`, covering every flagged key, the accept_redirects+secure_redirects escalation, dedup on repeated keys, slash-path normalization, and a fully-hardened zero-findings baseline).
+- Verified in-browser: Chromium via Playwright at 1280x900 and 390x844 against a local static server — card found, modal opens, default inputs run and produce `Settings reviewed` / `Findings` output lines, no new console errors (only the pre-existing frame-ancestors-meta and a 404 warning also seen on other tools).
+- Not run this session: backend API security suite (`wrangler dev`) — this tool is client-side/browser mode only, same as `sudoers-audit`/`linux-kernel-info`, so no backend execution path needed verifying beyond the catalog-mirror entry.
+- Next: owner review and explicit approval to open a PR / merge / deploy. Will not merge or deploy without it.
+
 ## LIVE STATE (2026-12-05, Claude Account 1; supersedes everything below)
 - Verified before claiming: fetched `main` and this branch. `main` = `edeed89` confirmed (184 tools; `grep -oE "\{id:'[a-z0-9-]+'" portfolio/assets/platform.js | sort -u | wc -l` = 184), matching the owner's message and the prior Account 2 entry below. No corrections needed to that entry.
 - Had an independent, uncommitted local `robots-txt-audit` implementation in progress from before this verification; confirmed it would have duplicated the already-merged `robots-txt-audit` (PR #60/#63 history above) and discarded it (git stash drop) without pushing or committing it anywhere. No code from that attempt exists on any branch.

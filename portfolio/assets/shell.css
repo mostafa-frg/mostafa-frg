@@ -1,0 +1,34 @@
+/* Dashboard shell: fixed left rail on desktop. Mobile and tablet keep the existing collapsible header.
+   Loaded after every other stylesheet; touches layout only, never the hero canvas or scene files. */
+@media(min-width:1121px){
+:root{--rail:236px}
+body{padding-left:var(--rail)}
+html{scroll-padding-top:24px}
+html:root body .top{position:fixed;inset:0 auto 0 0;width:var(--rail);height:100vh;z-index:90;overflow-y:auto;overscroll-behavior:contain;border-bottom:0;border-right:1px solid var(--p-line,var(--line));box-shadow:none;backdrop-filter:none;background:var(--p-surface,var(--panel))}
+html:root body .nav,html:root body .top .nav,html:root body .top>.wrap.nav{width:100%;min-height:100%;height:auto;margin:0;padding:20px 14px 16px;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:14px}
+html:root body .top .brand{padding:2px 8px 12px;border-bottom:1px solid var(--p-line,var(--line));flex-wrap:wrap;row-gap:2px}
+html:root body .top .brand-sub{display:block;flex-basis:100%;margin-left:46px;margin-top:-4px;opacity:.7}
+html:root body .top .menu{display:none}
+html:root body .top .brand{order:0}
+html:root body .top .navlinks{order:1}
+html:root body .top .nav-actions{order:2}
+html:root body .navlinks,html:root body .top .navlinks{display:flex;flex-direction:column;flex:1 1 auto;justify-content:flex-start;gap:2px;padding:0}
+html:root body .navlinks a,html:root body .top .navlinks a{display:flex;align-items:center;padding:10px 12px;font-size:11px;letter-spacing:.06em;border-radius:9px;border-left:2px solid transparent;white-space:nowrap;justify-content:flex-start;text-align:left;width:100%}
+html:root body .navlinks a.active,html:root body .top .navlinks a.active{border-left-color:var(--p-accent,var(--cyan));background:color-mix(in srgb,var(--p-accent,var(--cyan)) 12%,transparent)}
+html:root body .nav-actions,html:root body .top .nav-actions{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--p-line,var(--line))}
+html:root body .top .nav-actions>*{flex:1 1 auto;justify-content:center}
+.skip-link:focus{left:calc(var(--rail) + 12px)}
+
+html:root body .wrap{width:min(1280px,calc(100% - 64px));margin-inline:auto}
+html:root body .mosta-scene-host>.wrap{padding-inline:clamp(28px,3.5vw,56px)}
+}
+/* Home: denser dashboard grids. */
+@media(min-width:1121px){
+html:root body .domain-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html:root body .domain-card{padding:16px 16px 14px;min-height:0}
+html:root body .domain-card p{font-size:12.5px;line-height:1.5;margin:4px 0 10px}
+html:root body .domain-card h2{font-size:16px;margin:10px 0 0}
+html:root body .quick-grid{gap:10px;margin-bottom:34px}
+html:root body .portal-main .section-head{margin-bottom:14px}
+}
+@media(min-width:1121px) and (max-width:1420px){html:root body .domain-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

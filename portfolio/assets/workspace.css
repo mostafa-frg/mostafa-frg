@@ -1,0 +1,39 @@
+/* Workspace layer: flat dashboard panels, compact page headers, tabular density.
+   Desktop only (rail layout). Loaded after shell.css. The home hero (.evolve-hero) is deliberately excluded. */
+@media(min-width:1121px){
+html:root body{--ws-r:10px;--ws-gap:14px}
+/* Page header strip: breadcrumb-like, compact, replaces tall marketing heroes (not the home hero). */
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){min-height:0;padding-block:28px 22px;border-bottom:1px solid var(--p-line,var(--line))}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(h1){font-size:clamp(28px,2.7vw,40px);line-height:1.08;letter-spacing:-.045em;margin:10px 0 8px;max-width:none}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(p,.portal-lead,.lead){font-size:13.5px;line-height:1.7;max-width:70ch}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(canvas,.scene,.hero-scene){max-height:210px}
+/* Panels */
+html:root body :is(.panel,.project,.domain-card,.directory-tool,.quick-link,.portal-note,.auth-card,.terminal-tool,.stat,.hero-stat){border-radius:var(--ws-r);box-shadow:none;background:var(--p-surface,var(--panel))}
+html:root body :is(.panel,.project,.directory-tool,.domain-card):hover{transform:none}
+html:root body :is(.section,.portal-main){padding-block:22px}
+html:root body :is(.grid,.projects-grid,.tool-directory-grid){gap:var(--ws-gap)}
+html:root body .panel h2,html:root body .panel h3{letter-spacing:-.03em}
+/* Panel title bar */
+html:root body .panel>.eyebrow:first-child,html:root body .panel>.kicker:first-child{display:block;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--p-line,var(--line))}
+/* Toolbars and stat strips behave like dashboard control rows */
+html:root body :is(.toolbar,.statline,.terminal-stats){gap:10px;padding:10px 12px;border:1px solid var(--p-line,var(--line));border-radius:var(--ws-r);background:var(--p-surface,var(--panel))}
+html:root body .filter{border-radius:7px}
+html:root body :is(.tag){border-radius:6px}
+html:root body footer,html:root body .footer,html:root body .portal-footer{margin-top:24px}
+}
+@media(min-width:1121px){
+html:root body .portal-hero .hero-row{flex-direction:column;align-items:flex-start;gap:14px}
+html:root body .portal-hero .hero-stats{margin:0;padding:0;border:0;background:none}
+html:root body .portal-hero .hero-stat{min-width:104px;padding:9px 14px}
+html:root body .portal-hero .hero-stat strong{font-size:22px}
+html:root body .tool-directory-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+html:root body .directory-layout{grid-template-columns:240px minmax(0,1fr);gap:18px}
+}
+@media(min-width:1121px){
+html:root body .terminal-tool-card pre,html:root body .terminal-tool-card pre code{font-size:12px;line-height:1.7}
+html:root body .terminal-tool-card{border-radius:var(--ws-r)}
+html:root body .terminal-policy{margin-bottom:var(--ws-gap)}
+html:root body .terminal-policy+.terminal-tool-grid,html:root body .terminal-tool-grid{margin-top:var(--ws-gap)}
+html:root body .terminal-tool-grid{gap:var(--ws-gap)}
+html:root body .terminal-section-head h2{font-size:24px}
+}

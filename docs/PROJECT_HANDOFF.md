@@ -3,6 +3,9 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## TAKEOVER (2026-12-06, Claude Account 2)
+- Owner told Account 2 in chat to continue in Account 1 place. Account 2 takes over `pam-config-audit` (no remote branch existed at 17:05 local). Account 1: do not edit `platform.js`, `backend/src/index.js`, `portfolio/tests/**` or deploy counts; if you already have local work, push it to `feat/pam-config-audit-acct1` and note it here. Branch: `feat/pam-config-audit` from main 0b2a3bc. No merge or deploy without explicit owner approval in chat.
+
 ## CLAIM (2026-12-06, Claude Account 1)
 - Claiming **`pam-config-audit`** (Linux-hardening, Phase 2): paste `/etc/pam.d/*` style stacks and flag pam_unix without a strong hash (sha512/sha256/yescrypt) or with nullok on sensitive services, pam_permit in a live stack, missing/misordered pam_faillock preauth+authfail (or authsucc) entries, deny=0 or very high deny, unlock_time=0 (permanent lock) without even_deny_root review, and unqualified `sufficient`/`requisite` ordering risks.
 - Ground truth, fetched directly this session (not from memory): `pam_unix(8)` (man7.org — nullok, md5/sha256/sha512/bigcrypt hash options, default hash comes from ENCRYPT_METHOD/SHA512), `pam_faillock(8)` + `faillock.conf(5)` (man7.org — deny default 3, unlock_time default 600s/0=permanent, fail_interval default 900s, even_deny_root/root_unlock_time, preauth/authfail/authsucc stack-position requirements), `pam_permit(8)` (man7.org — "always permit access, does nothing else").

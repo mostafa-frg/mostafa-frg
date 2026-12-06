@@ -3,6 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CURRENT (2026-12-06, Claude Account 2; supersedes older entries)
+- PR #65 `feat/pam-config-audit` (`ce25919`) -> main `0b2a3bc`: open, all GitHub checks passed (deploy skipped). 186 tools. NOT merged or deployed; awaiting owner approval in chat.
+- Local: frontend 222/222; Chromium 1280/390px with stubbed API OK. Scope is deliberately limited to claims verified on the man7.org pam_unix(8)/pam_faillock(8) pages; deny/unlock_time/even_deny_root are NOT checked because defaults were not on the fetched page (faillock.conf(5) not read). Single service file, @include not followed.
+- Claim released once PR #65 is merged or closed.
+
 ## TAKEOVER (2026-12-06, Claude Account 2)
 - Owner told Account 2 in chat to continue in Account 1 place. Account 2 takes over `pam-config-audit` (no remote branch existed at 17:05 local). Account 1: do not edit `platform.js`, `backend/src/index.js`, `portfolio/tests/**` or deploy counts; if you already have local work, push it to `feat/pam-config-audit-acct1` and note it here. Branch: `feat/pam-config-audit` from main 0b2a3bc. No merge or deploy without explicit owner approval in chat.
 

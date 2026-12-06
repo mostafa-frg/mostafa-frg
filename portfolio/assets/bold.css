@@ -1,0 +1,37 @@
+/* Bold bento layer: coloured page banners, accent-tinted cards, no scenes on inner pages.
+   Loaded last. Home hero (.evolve-hero) and its canvas are untouched. */
+html:root body{--b1:#7c5cff;--b2:#22b8e8;--b3:#a3e635;--b4:#ff4d8d;--b5:#fbbf24}
+/* Inner pages: no animated scenes (home keeps its own evolve canvas) */
+html:root body .mosta-scene-canvas,html:root body .mosta-scene-fallback-canvas{display:none!important}
+/* Banner */
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){background:linear-gradient(115deg,#4f2ff0 0%,#9b3df0 45%,#ff4d8d 100%);color:#fff;border-bottom:0;min-height:0;padding-block:30px 26px;position:relative;overflow:hidden}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::after{content:"";position:absolute;right:-60px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);pointer-events:none}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(h1,h1 em,p,.portal-lead,.lead,.portal-kicker,.eyebrow,.hero-stat span){color:#fff;-webkit-text-fill-color:#fff;background:none;opacity:1}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1 em{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:rgba(255,255,255,.55)}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.hero-stat,.terminal-stat,.statline>*,.platform-hero-actions a,.terminal-controls a,.terminal-controls button){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.hero-stat strong,.terminal-stat strong,.terminal-stat span){color:#fff;-webkit-text-fill-color:#fff}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.terminal-stats,.statline,.hero-stats){background:none;border:0;padding:0}
+/* Accent cycle for cards */
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.portal-note){--acc:var(--b1)}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link):nth-child(5n+2){--acc:var(--b2)}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link):nth-child(5n+3){--acc:var(--b4)}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link):nth-child(5n+4){--acc:var(--b5)}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link):nth-child(5n+5){--acc:var(--b3)}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link){background:color-mix(in srgb,var(--acc) 11%,var(--p-surface,var(--panel)));border:1px solid color-mix(in srgb,var(--acc) 38%,var(--p-line,var(--line)));border-top:4px solid var(--acc);border-radius:14px}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool):hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 14px 30px color-mix(in srgb,var(--acc) 24%,transparent)}
+html:root body :is(.tool-symbol,.terminal-tool-symbol,.domain-icon,.category-icon){background:var(--acc,var(--b1));color:#0b0b14;border-radius:10px;font-weight:800}
+html:root body :is(.panel,.project,.terminal-tool-card) :is(.eyebrow,.kicker,.project-top span:first-child){color:var(--acc);filter:brightness(1.15)}
+html:root body :is(.tag){background:color-mix(in srgb,var(--acc,var(--b1)) 16%,transparent);border-color:color-mix(in srgb,var(--acc,var(--b1)) 45%,transparent)}
+html:root body :is(.panel,.project,.terminal-tool-card) h2,html:root body :is(.panel,.project,.terminal-tool-card) h3{font-size:1.2em}
+/* Buttons and active nav */
+html:root body .btn.primary,html:root body .ws-primary,html:root body .tool-run-form .btn{background:linear-gradient(100deg,var(--b1),var(--b4));color:#fff;border:0}
+html:root body .navlinks a.active{background:linear-gradient(100deg,color-mix(in srgb,var(--b1) 38%,transparent),color-mix(in srgb,var(--b4) 28%,transparent))}
+html:root body .brand-mark{background:linear-gradient(145deg,var(--b1),var(--b4))}
+html:root body .category-tab.active{background:color-mix(in srgb,var(--b1) 22%,var(--p-surface,var(--panel)));box-shadow:inset 4px 0 0 var(--b4)}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link){background:color-mix(in srgb,var(--acc) 17%,var(--p-surface,var(--panel)));box-shadow:inset 0 4px 0 var(--acc);border-top-width:1px}
+html:root body .mosta-scene-host{min-height:0!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){height:auto!important;min-height:0!important}
+html:root body :is(.portal-hero,.directory-hero,.hero,.terminal-hero,.vesper-hero,.platform-hero).mosta-scene-host:not(.evolve-hero){background:linear-gradient(115deg,#4f2ff0 0%,#9b3df0 45%,#ff4d8d 100%)!important;min-height:0!important;align-items:flex-start}
+html:root body .mosta-scene-host>.wrap{pointer-events:auto!important}
+@media(max-width:1120px){html:root body .mosta-scene-host>.wrap{width:calc(100% - 32px)!important;margin-inline:auto;padding-inline:0}
+html:root body :is(.portal-hero,.directory-hero,.hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){padding-block:26px 22px!important}}

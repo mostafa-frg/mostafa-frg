@@ -3,7 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
-## CURRENT (2026-12-06, Claude Account 2; supersedes older entries)
+## LIVE STATE (2026-12-06, Claude Account 2; supersedes older entries)
+- `main` = `374a7d8` (#65 PAM auditor merged on owner approval, then docs #66). 186 tools; deploy workflows succeeded for `7a893a3` with live smoke test at 186 tools (Actions logs). `docs/ROADMAP.md` updated.
+- No open claims or PRs. Next: auditd rules review or faillock deny/unlock_time check (read faillock.conf(5) first); claim here first.
+
+## CURRENT (2026-12-06, Claude Account 2; older)
 - PR #65 `feat/pam-config-audit` (`ce25919`) -> main `0b2a3bc`: open, all GitHub checks passed (deploy skipped). 186 tools. NOT merged or deployed; awaiting owner approval in chat.
 - Local: frontend 222/222; Chromium 1280/390px with stubbed API OK. Scope is deliberately limited to claims verified on the man7.org pam_unix(8)/pam_faillock(8) pages; deny/unlock_time/even_deny_root are NOT checked because defaults were not on the fetched page (faillock.conf(5) not read). Single service file, @include not followed.
 - Claim released once PR #65 is merged or closed.

@@ -895,6 +895,36 @@ if(!failed&&!accepted)throw Error('No "Failed ... ssh2" or "Accepted ... ssh2" s
 const sources=[...ips].sort((a,b)=>b[1].failed-a[1].failed).slice(0,20).map(([ip,s])=>ip+': '+s.failed+' failed, '+s.accepted+' accepted, '+s.users.size+' user name(s)'+(s.failed>=limit?'  [at or above threshold]':''));
 const top=[...users].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([u,n])=>u.slice(0,64)+': '+n);
 return rows([['Failed attempts',failed],['Accepted logins',accepted],['Source addresses',ips.size],['Other lines ignored',skipped]])+'\n\nSources (top 20 by failures):\n'+sources.join('\n')+'\n\nTargeted users (failures):\n'+(top.join('\n')||'none')+'\n\nSuccess after repeated failures (in pasted order):\n'+(flags.join('\n')||'none')+'\n\nCounts cover only the pasted lines; a flag is a lead to investigate, not proof of compromise.';}}
+,
+{id:'pam-config-audit',name:'PAM Stack Auditor',cat:'linux',symbol:'PM',desc:'Review one pasted /etc/pam.d service file: weak pam_unix hashes, nullok, pam_permit misuse, and pam_faillock preauth/authfail placement per the Linux-PAM man pages.',tags:'pam pam.d pam_unix pam_faillock pam_permit nullok sha512 yescrypt lockout linux hardening audit',fields:[['text','One /etc/pam.d service file','auth    required   pam_faillock.so preauth\nauth    [success=1 default=ignore]  pam_unix.so nullok\nauth    [default=die]  pam_faillock.so authfail\nauth    requisite  pam_deny.so\nauth    required   pam_permit.so\npassword  required  pam_unix.so md5 shadow','textarea']],run:v=>{
+const raw=String(v.text||'');
+if(raw.length>200000)throw Error('Paste at most 200000 characters.');
+const src=raw.replace(/\\\r?\n/g,' ').split(/\r?\n/),recs=[];
+src.forEach((line,i)=>{const s=line.replace(/#.*/,'').trim();if(!s||s[0]==='@')return;
+const m=/^-?(auth|account|password|session)\s+(\[[^\]]*\]|\S+)\s+(\S+)(?:\s+(.*))?$/i.exec(s);
+if(!m)return;recs.push({n:i+1,type:m[1].toLowerCase(),ctl:m[2].toLowerCase(),mod:m[3].split('/').pop().replace(/\.so$/,'').toLowerCase(),args:(m[4]||'').split(/\s+/).filter(Boolean).map(x=>x.toLowerCase())});});
+if(!recs.length)throw Error('Paste PAM rule lines such as "auth required pam_unix.so".');
+const f=[],hashes=['md5','bigcrypt','sha256','sha512','yescrypt','blowfish','gost_yescrypt'],weak=['md5','bigcrypt'];
+const add=(lv,r,msg)=>f.push(lv+' line '+r.n+': '+msg);
+for(const r of recs){
+if(r.mod==='pam_unix'){
+if(r.args.includes('nullok')&&r.type==='auth')add('MEDIUM',r,'pam_unix has nullok; accounts with an empty password can authenticate (the default refuses blank passwords).');
+if(r.type==='password'){const w=r.args.filter(a=>weak.includes(a));if(w.length)add('HIGH',r,'pam_unix password hash option '+w.join(', ')+' is a weak scheme; man page lists sha512 or yescrypt as alternatives.');
+else if(!r.args.some(a=>hashes.includes(a)))f.push('INFO line '+r.n+': no hash option; the hash comes from ENCRYPT_METHOD in login.defs, else SHA512 (check that file).');}}
+if(r.mod==='pam_permit'){
+if(r.ctl==='sufficient')add('HIGH',r,'pam_permit is "sufficient"; it always succeeds, so later modules in this '+r.type+' stack are skipped.');}
+}
+const auths=recs.filter(r=>r.type==='auth'),first=auths[0];
+if(first&&first.mod==='pam_permit'&&['required','requisite'].includes(first.ctl))add('HIGH',first,'the first auth module is pam_permit, which always permits; no credential check runs before it.');
+const fl=auths.filter(r=>r.mod==='pam_faillock'),cred=auths.findIndex(r=>r.mod==='pam_unix');
+if(fl.length){
+const pre=fl.filter(r=>r.args.includes('preauth')),fail=fl.filter(r=>r.args.includes('authfail'));
+if(!pre.length)f.push('MEDIUM: pam_faillock is present but has no preauth line; man page says preauth is used before the credential-asking modules.');
+if(!fail.length)f.push('MEDIUM: pam_faillock is present but has no authfail line, so failed attempts are not recorded.');
+if(cred>=0){for(const r of pre)if(auths.indexOf(r)>cred)add('MEDIUM',r,'preauth comes after pam_unix; it must run before the modules that ask for credentials.');
+for(const r of fail)if(auths.indexOf(r)<cred)add('MEDIUM',r,'authfail comes before pam_unix; it must run after the module that decides the outcome.');}}
+else if(auths.length)f.push('INFO: no pam_faillock in the auth stack; lockout may be configured elsewhere (not assessed).');
+return rows([['Rule lines parsed',recs.length],['Findings',f.filter(x=>!x.startsWith('INFO')).length]])+'\n\n'+(f.join('\n')||'No findings.')+'\n\nChecks one service file at a time against selected statements in the pam_unix(8) and pam_faillock(8) man pages; included files (@include) are not followed.';}}
 
 ];
 function rows(items){return items.map(x=>x[0]+': '+x[1]).join('\n');}

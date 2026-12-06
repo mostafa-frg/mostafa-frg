@@ -655,6 +655,13 @@ const TOOLS=[
     "description": "Flag insecure network and kernel sysctl values against kernel.org documentation: rp_filter, redirects, ASLR, kptr/dmesg restrict, suid_dumpable, sysrq and more."
   },
   {
+    "id": "pam-config-audit",
+    "name": "PAM Stack Auditor",
+    "group": "Linux",
+    "mode": "browser",
+    "description": "Review one pasted /etc/pam.d service file: weak pam_unix hashes, nullok, pam_permit misuse, and pam_faillock preauth/authfail placement per the Linux-PAM man pages."
+  },
+  {
     "id": "ubuntu-apt-plan",
     "name": "Ubuntu APT Maintenance Planner",
     "group": "Ubuntu",

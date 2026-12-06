@@ -284,6 +284,35 @@ for(const [uid,n] of Object.entries(byUid))if(n.length>1&&uid!=='0')f.push('MEDI
 for(const [name,n] of Object.entries(byName))if(n.length>1)f.push('HIGH duplicate username '+name);
 let sh=0;for(const l of (v.shadow||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'))){const p=l.split(':');sh++;const h=p[1];if(h==='')f.push('HIGH '+p[0]+' has an empty password in shadow (no password required)');else if(/^\$1\$/.test(h))f.push('HIGH '+p[0]+' uses MD5-crypt ($1$)');else if(/^\$5\$/.test(h))f.push('INFO '+p[0]+' uses SHA-256-crypt ($5$); prefer yescrypt/SHA-512');else if(h&&!/^[!*]/.test(h)&&!/^\$(6|y|2[abxy]|7)\$/.test(h)&&!/^\$5\$/.test(h))f.push('MEDIUM '+p[0]+' uses an unrecognized or legacy hash format');}
 return rows([['Accounts',users.length],['Shadow entries',sh],['Findings',f.length]])+'\n\n'+(f.join('\n')||'No findings from these checks.');}},
+{id:'login-defs-audit',name:'login.defs Policy Auditor',cat:'linux',symbol:'LDEF',desc:'Review /etc/login.defs-style settings for disabled password expiry, permissive UMASK, weak ENCRYPT_METHOD and unset SHA_CRYPT rounds, per login.defs(5).',tags:'login.defs linux password policy umask encrypt_method sha_crypt pass_max_days hardening',fields:[['text','login.defs contents','PASS_MAX_DAYS\t-1\nPASS_WARN_AGE\t-1\nUMASK\t002\nENCRYPT_METHOD\tDES\nLOGIN_RETRIES\t5','textarea']],run:v=>{
+const text=String(v.text);const kv={};
+for(const raw of text.split(/\r?\n/)){const t=raw.trim();if(!t||t[0]==='#')continue;const m=/^([A-Za-z][A-Za-z0-9_]*)\s+(\S+)/.exec(t);if(!m)continue;kv[m[1].toUpperCase()]=m[2];}
+if(!Object.keys(kv).length)throw Error('Paste login.defs-style lines: KEY value (whitespace-separated).');
+const f=[];
+if(kv.PASS_MAX_DAYS==='-1')f.push('INFO PASS_MAX_DAYS=-1: password expiration is disabled (no maximum password age)');
+if(kv.PASS_WARN_AGE==='-1')f.push('INFO PASS_WARN_AGE=-1: no warning is given before a password expires');
+if('UMASK' in kv){
+  const digits=kv.UMASK.split('').filter(ch=>/[0-7]/.test(ch));
+  if(digits.length>=2){
+    while(digits.length<3)digits.unshift('0');
+    const g=parseInt(digits[digits.length-2],10),o=parseInt(digits[digits.length-1],10);
+    if((g&2)===0)f.push('MEDIUM UMASK='+kv.UMASK+': new files are group-writable by default (the write bit is not masked for group; the documented default is 022)');
+    if((o&2)===0)f.push('MEDIUM UMASK='+kv.UMASK+': new files are other-writable by default (the write bit is not masked for other; the documented default is 022)');
+  }
+}
+if(kv.ENCRYPT_METHOD==='DES')f.push('HIGH ENCRYPT_METHOD=DES: the documentation itself calls DES an "unsafe algorithm" that some programs still default to; use SHA512 or yescrypt');
+if('LOGIN_RETRIES' in kv)f.push('INFO LOGIN_RETRIES='+kv.LOGIN_RETRIES+': PAM will most likely override this value, since pam_unix has a built-in limit of 3 retries unless MAXTRIES is configured through PAM');
+{
+  const method=kv.ENCRYPT_METHOD;
+  const usesRounds=method==='SHA256'||method==='SHA512'||!('ENCRYPT_METHOD' in kv);
+  const minR='SHA_CRYPT_MIN_ROUNDS' in kv?parseInt(kv.SHA_CRYPT_MIN_ROUNDS,10):null;
+  const maxR='SHA_CRYPT_MAX_ROUNDS' in kv?parseInt(kv.SHA_CRYPT_MAX_ROUNDS,10):null;
+  if(usesRounds&&minR===null&&maxR===null)f.push('INFO SHA_CRYPT_MIN_ROUNDS/SHA_CRYPT_MAX_ROUNDS not set: the libc default round count is, in the documentation\'s own words, "orders of magnitude too low for modern hardware"');
+  for(const pair of [['SHA_CRYPT_MIN_ROUNDS',minR],['SHA_CRYPT_MAX_ROUNDS',maxR]])if(pair[1]!==null&&(pair[1]<1000||pair[1]>999999999))f.push('HIGH '+pair[0]+'='+pair[1]+': outside the documented valid range of 1000-999999999');
+  if(minR!==null&&maxR!==null&&minR>maxR)f.push('INFO SHA_CRYPT_MIN_ROUNDS > SHA_CRYPT_MAX_ROUNDS: the documentation says the highest value will be used');
+}
+const seen=new Set();const u=f.filter(x=>!seen.has(x)&&seen.add(x));
+return rows([['Settings reviewed',Object.keys(kv).length],['Findings',u.length]])+'\n\n'+(u.join('\n')||'No findings from these checks against the parameters covered here.');}},
 {id:'checksum-calc',name:'CRC and Adler Checksum Calculator',cat:'developer',symbol:'CK',desc:'Compute CRC-32, CRC-32C, CRC-16 (ARC and CCITT-FALSE), CRC-8 and Adler-32 for text or hex bytes; check values match the standard catalogue.',tags:'crc32 crc16 adler32 checksum crc32c integrity',fields:[['input','Input','123456789','textarea'],['mode','Input is','Text (UTF-8)','select',['Text (UTF-8)','Hex bytes']]],run:v=>{
 let b;if(v.mode==='Hex bytes'){const h=v.input.replace(/\s+/g,'').replace(/^0x/i,'');if(!/^([0-9a-f]{2})*$/i.test(h))throw Error('Hex input must contain an even number of hex digits.');b=Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));}else b=new TextEncoder().encode(v.input);
 const crc=(w,poly,init,refin,xorout,d)=>{let c=init;const top=2**(w-1),mask=w===32?0xffffffff:(2**w)-1;const rv=(x,n)=>{let r=0;for(let i=0;i<n;i++){r=(r*2)+(x&1);x=Math.floor(x/2);}return r;};for(const byte of d){const x=refin?rv(byte,8):byte;c=(c^(x*(w>8?2**(w-8):1)))>>>0;for(let i=0;i<8;i++)c=((c&top)?((c*2)^poly):(c*2));c=(c&mask)>>>0;}if(refin)c=rv(c,w);return ((c^xorout)&mask)>>>0;};

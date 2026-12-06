@@ -662,6 +662,13 @@ const TOOLS=[
     "description": "Review one pasted /etc/pam.d service file: weak pam_unix hashes, nullok, pam_permit misuse, and pam_faillock preauth/authfail placement per the Linux-PAM man pages."
   },
   {
+    "id": "login-defs-audit",
+    "name": "login.defs Policy Auditor",
+    "group": "Linux",
+    "mode": "browser",
+    "description": "Review /etc/login.defs-style settings for disabled password expiry, permissive UMASK, weak ENCRYPT_METHOD and unset SHA_CRYPT rounds, per login.defs(5)."
+  },
+  {
     "id": "auditd-rules-audit",
     "name": "auditd Rules Auditor",
     "group": "Linux",

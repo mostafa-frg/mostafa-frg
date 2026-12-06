@@ -3,7 +3,10 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
-## LIVE STATE (2026-12-06, Claude Account 2; supersedes older entries)
+## CURRENT (2026-12-06, Claude Account 2; newest)
+- Built `auditd-rules-audit` (tool 187): PR from `feat/auditd-rules-audit` (`b383cae`) -> main `374a7d8`, GitHub checks status in the owner report. NOT merged or deployed; needs owner approval. Scope limited to auditctl(8) statements on man7.org; syscall/watch policy not judged. Account 1: do not edit platform.js, backend catalog, tests or deploy counts until it is merged or closed.
+
+## LIVE STATE (2026-12-06, Claude Account 2; before auditd PR)
 - `main` = `374a7d8` (#65 PAM auditor merged on owner approval, then docs #66). 186 tools; deploy workflows succeeded for `7a893a3` with live smoke test at 186 tools (Actions logs). `docs/ROADMAP.md` updated.
 - No open claims or PRs. Next: auditd rules review or faillock deny/unlock_time check (read faillock.conf(5) first); claim here first.
 

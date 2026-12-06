@@ -925,6 +925,27 @@ if(cred>=0){for(const r of pre)if(auths.indexOf(r)>cred)add('MEDIUM',r,'preauth 
 for(const r of fail)if(auths.indexOf(r)<cred)add('MEDIUM',r,'authfail comes before pam_unix; it must run after the module that decides the outcome.');}}
 else if(auths.length)f.push('INFO: no pam_faillock in the auth stack; lockout may be configured elsewhere (not assessed).');
 return rows([['Rule lines parsed',recs.length],['Findings',f.filter(x=>!x.startsWith('INFO')).length]])+'\n\n'+(f.join('\n')||'No findings.')+'\n\nChecks one service file at a time against selected statements in the pam_unix(8) and pam_faillock(8) man pages; included files (@include) are not followed.';}}
+,
+{id:'auditd-rules-audit',name:'auditd Rules Auditor',cat:'linux',symbol:'AU',desc:'Review a pasted audit.rules file against the auditctl(8) man page: lock flag placement, failure mode, backlog, rule syntax, arch ordering and watch permissions.',tags:'auditd audit.rules auditctl -e 2 immutable failure backlog syscall watch linux hardening dfir',fields:[['text','audit.rules contents','-D\n-b 8192\n-f 1\n-w /etc/passwd -p wa -k identity\n-a always,exit -S execve -F arch=b64 -k exec\n-e 2','textarea']],run:v=>{
+const raw=String(v.text||'');
+if(raw.length>200000)throw Error('Paste at most 200000 characters.');
+const recs=[];raw.split(/\r?\n/).forEach((line,i)=>{const s=line.replace(/#.*/,'').trim();if(s)recs.push({n:i+1,t:s.split(/\s+/)});});
+if(!recs.length||!recs.some(r=>/^-[a-zA-Z]$/.test(r.t[0])))throw Error('Paste auditctl rules such as "-w /etc/passwd -p wa -k identity".');
+const f=[],add=(lv,r,m)=>f.push(lv+' line '+r.n+': '+m);let rules=0,lock=null,fail=null,backlog=null;
+for(const r of recs){const [o,a]=r.t;
+if(o==='-e'){lock=r;if(!['0','1','2'].includes(a))add('HIGH',r,'-e takes 0, 1 or 2.');}
+else if(o==='-f'){fail=r;if(!['0','1','2'].includes(a))add('HIGH',r,'-f takes 0, 1 or 2.');else if(a==='0')add('MEDIUM',r,'-f 0 is silent: audit failures are not reported at all (man page: default 1, secure environments advised 2).');}
+else if(o==='-b'){backlog=r;if(!/^\d+$/.test(a||''))add('HIGH',r,'-b needs a number.');else if(Number(a)<64)add('LOW',r,'backlog '+a+' is below the kernel default of 64.');}
+else if(o==='-a'||o==='-A'){rules++;if(!/^[a-z]+,[a-z]+$/.test(a||''))add('HIGH',r,'expected action,list or list,action joined by a comma (e.g. always,exit).');
+const iS=r.t.indexOf('-S'),iA=r.t.findIndex(x=>/^arch=/.test(x)&&r.t[r.t.indexOf(x)-1]==='-F');
+if(iS>=0&&iA>iS)add('MEDIUM',r,'-F arch comes after -S; the man page says arch should precede -S so the right syscall table is used.');}
+else if(o==='-w'){rules++;const i=r.t.indexOf('-p');if(i>=0){const p=r.t[i+1]||'';if(!/^[rwxa]+$/.test(p))add('HIGH',r,'-p permissions may only use r, w, x and a.');}}}
+if(!rules)f.push('INFO: no rules (-a, -A or -w) found.');
+if(!lock)f.push('INFO: no -e line; the configuration is not locked (-e 2 makes changes need a reboot).');
+else{const l=recs[recs.length-1];if(lock.t[1]==='2'&&l!==lock)add('MEDIUM',lock,'-e 2 is not the last command; the man page says locking is intended to be last, so later lines (line '+l.n+') will not be loaded.');}
+if(!fail)f.push('INFO: no -f line; the kernel default failure mode is 1 (printk).');
+if(!backlog)f.push('INFO: no -b line; the kernel default backlog is 64.');
+return rows([['Lines parsed',recs.length],['Rules (-a/-A/-w)',rules],['Findings',f.filter(x=>!x.startsWith('INFO')).length]])+'\n\n'+(f.join('\n')||'No findings.')+'\n\nChecks selected statements in the auditctl(8) man page. It does not judge which events your policy should audit.';}}
 
 ];
 function rows(items){return items.map(x=>x[0]+': '+x[1]).join('\n');}

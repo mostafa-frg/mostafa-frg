@@ -3,7 +3,12 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
-## CURRENT (2026-12-06, Claude Account 2; newest)
+## LIVE STATE (2026-12-06, Claude Account 2; newest, supersedes everything below)
+- `main` = `049aad0`. #67 (auditd), #68 (faillock options) and a docs PR merged; 187 tools. Deploy workflows succeeded for `2046daa` and `5bf0192`, live smoke test at 187 (Actions logs). One backend-security timing flake on `2046daa` passed on rerun. `docs/ROADMAP.md` updated.
+- Owner approved by replying "كمل" to my explicit merge question for #67 and #68 (interpretation; stated in chat).
+- No open claims or PRs. Next: more Phase 2 SOC/DFIR or Linux-hardening tools; claim first.
+
+## CURRENT (2026-12-06, Claude Account 2; older)
 - PR #68 `feat/pam-faillock-options` (`e13f9ca`): pam-config-audit now reads unlock_time=0 and deny=0 on the pam_faillock line (source faillock.conf(5), man7.org). GitHub checks passed; frontend 223/223 locally. Not merged. No count change. PR #67 (auditd, 187 tools) also awaits approval; merge #67 and #68 independently.
 
 ## CURRENT-PREV (2026-12-06, Claude Account 2)

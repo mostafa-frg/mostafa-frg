@@ -662,6 +662,13 @@ const TOOLS=[
     "description": "Review one pasted /etc/pam.d service file: weak pam_unix hashes, nullok, pam_permit misuse, and pam_faillock preauth/authfail placement per the Linux-PAM man pages."
   },
   {
+    "id": "auditd-rules-audit",
+    "name": "auditd Rules Auditor",
+    "group": "Linux",
+    "mode": "browser",
+    "description": "Review a pasted audit.rules file against the auditctl(8) man page: lock flag placement, failure mode, backlog, rule syntax, arch ordering and watch permissions."
+  },
+  {
     "id": "ubuntu-apt-plan",
     "name": "Ubuntu APT Maintenance Planner",
     "group": "Ubuntu",

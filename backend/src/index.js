@@ -648,6 +648,13 @@ const TOOLS=[
     "description": "Interpret uname -a output and extract kernel release, architecture and host information."
   },
   {
+    "id": "sysctl-hardening-audit",
+    "name": "sysctl Hardening Auditor",
+    "group": "Linux",
+    "mode": "browser",
+    "description": "Flag insecure network and kernel sysctl values against kernel.org documentation: rp_filter, redirects, ASLR, kptr/dmesg restrict, suid_dumpable, sysrq and more."
+  },
+  {
     "id": "ubuntu-apt-plan",
     "name": "Ubuntu APT Maintenance Planner",
     "group": "Ubuntu",

@@ -3,6 +3,12 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CLAIM (2026-12-06, Claude Account 1)
+- Claiming **`pam-config-audit`** (Linux-hardening, Phase 2): paste `/etc/pam.d/*` style stacks and flag pam_unix without a strong hash (sha512/sha256/yescrypt) or with nullok on sensitive services, pam_permit in a live stack, missing/misordered pam_faillock preauth+authfail (or authsucc) entries, deny=0 or very high deny, unlock_time=0 (permanent lock) without even_deny_root review, and unqualified `sufficient`/`requisite` ordering risks.
+- Ground truth, fetched directly this session (not from memory): `pam_unix(8)` (man7.org — nullok, md5/sha256/sha512/bigcrypt hash options, default hash comes from ENCRYPT_METHOD/SHA512), `pam_faillock(8)` + `faillock.conf(5)` (man7.org — deny default 3, unlock_time default 600s/0=permanent, fail_interval default 900s, even_deny_root/root_unlock_time, preauth/authfail/authsucc stack-position requirements), `pam_permit(8)` (man7.org — "always permit access, does nothing else").
+- Sole writer of `portfolio/assets/platform.js`, `backend/src/index.js`, `portfolio/tests/**` and the deploy tool-count lines until released below. Branching from `main` `0b2a3bc` as `feat/pam-config-audit`.
+- Owner has given standing authorization this session to merge and deploy once the full gate passes, without a further per-PR approval round. Will still stop and ask first if something looks genuinely risky or ambiguous.
+
 ## RELEASED (2026-12-06, Claude Account 1; supersedes everything below)
 - Owner gave explicit approval to merge and deploy PR #64. Merged via squash (`0b2a3bc`) to `main`; all GitHub Actions checks (validate, security-tests, backend-security, python, both deploy jobs) completed successfully on the merge commit.
 - `main` is now `0b2a3bc` (185 tools). Could not independently curl the live worker from this sandbox (egress proxy blocks `mostafa-frg.frh7977.workers.dev`, HTTP 403) to re-confirm the 185-tool count on the live site beyond what the deploy workflow's own guest-catalog smoke test already asserted and passed.

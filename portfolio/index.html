@@ -5,13 +5,24 @@
 <meta name="robots" content="index,follow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://speed.cloudflare.com https://cloudflare-dns.com https://api.ipify.org https://api.macvendors.com https://crt.sh; form-action 'self'; upgrade-insecure-requests">
 <link rel="icon" href="assets/mosta-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/refinement.css"><link rel="stylesheet" href="assets/portal.css"><link rel="stylesheet" href="assets/evolve.css"><link rel="stylesheet" href="assets/evolve-theme.css"><script src="assets/evolve.js" defer></script><script src="assets/site.js" defer></script><script src="assets/platform.js" defer></script><title>MOSTA — Engineering Systems</title>
-</head><body class="portal platform-home evolve-home">
+<link rel="stylesheet" href="assets/shell.css"></head><body class="portal platform-home evolve-home">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="top"><div class="nav"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MOSTA <span class="brand-sub">ENGINEERING SYSTEMS</span></a><button class="menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">MENU</button><nav class="navlinks" id="siteNav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="tools.html">Tool Library</a><a href="systems.html">Systems</a><a href="terminal-tools.html">Desktop CLI</a><a href="kali.html">Kali Linux</a><a href="termux.html">Termux</a><a href="projects.html">Labs &amp; Projects</a><a href="vesper.html">VESPER</a><a href="auth.html">Workspace</a><a href="about.html">About</a><a href="security.html">Security</a><a href="contact.html">Support</a></nav><div class="nav-actions"><button class="theme-switch" id="themeSwitch" type="button" aria-label="Toggle color theme">◐ DARK</button></div></div></header>
 <main id="main-content">
 <section class="portal-hero evolve-hero" aria-label="MOSTA introduction"><canvas id="evolveCanvas" aria-hidden="true"></canvas><div class="evolve-glow" aria-hidden="true"></div><div class="wrap evolve-content"><div class="portal-kicker">MOSTA — Engineering Systems</div><div class="hero-row"><div class="evolve-copy"><h1>Tools for<br><em>technical work.</em></h1><p class="portal-lead">Browser-based utilities and technical references for engineering and security work. Public tools require no account; sign in for workspace features.</p>
 <div class="portal-search"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="homeToolSearch">Search tools</label><input id="homeToolSearch" type="search" placeholder="What are you trying to do? e.g. subnet, bash, Linux terminal, Nmap…" autocomplete="off"><kbd>ENTER ↵</kbd></div><p class="public-access-hint"><span aria-hidden="true">●</span> PUBLIC ACCESS · No account required. <a href="tools.html">Explore all tools →</a></p></div><div class="hero-stats"><div class="hero-stat"><strong id="homeToolTotal">—</strong><span>UTILITIES</span></div><div class="hero-stat"><strong>10</strong><span>TOOL DOMAINS</span></div><div class="hero-stat"><strong>11</strong><span>WORKSPACES</span></div></div></div></div></section>
 <section class="portal-main"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h2>Popular tools.</h2><p>Open a tool to get started.</p></div><a class="domain-open" href="tools.html">BROWSE LIBRARY →</a></div>
+<div class="quick-grid">
+<a class="quick-link" href="tools.html?tool=subnet"><span class="tool-symbol">IP</span><span><strong>IPv4 Subnet Calculator</strong><small>NETWORKING</small></span></a>
+<a class="quick-link" href="tools.html?tool=dns"><span class="tool-symbol">DNS</span><span><strong>DNS Record Lookup</strong><small>NETWORKING</small></span></a>
+<a class="quick-link" href="tools.html?tool=acl-match"><span class="tool-symbol">ACL</span><span><strong>Cisco ACL Matcher</strong><small>NETWORKING</small></span></a>
+<a class="quick-link" href="tools.html?tool=access-log-analyzer"><span class="tool-symbol">LOG</span><span><strong>Access Log Analyzer</strong><small>SOC</small></span></a>
+<a class="quick-link" href="tools.html?tool=dockerfile-audit"><span class="tool-symbol">DOCK</span><span><strong>Dockerfile Security Review</strong><small>CYBERSECURITY</small></span></a>
+<a class="quick-link" href="tools.html?tool=bash-script-audit"><span class="tool-symbol">SH</span><span><strong>Bash Script Auditor</strong><small>BASH</small></span></a>
+<a class="quick-link" href="tools.html?tool=secret-leak-scanner"><span class="tool-symbol">SL</span><span><strong>Secret Leak Scanner</strong><small>CYBERSECURITY</small></span></a>
+<a class="quick-link" href="tools.html?tool=kali-nmap-builder"><span class="tool-symbol">NMAP</span><span><strong>Nmap Command Builder</strong><small>KALI LINUX</small></span></a>
+</div>
 <div class="section-head"><div><div class="eyebrow">YOUR WORKSPACES</div><h2>Browse by domain.</h2><p>Select a domain to open its tools.</p></div><a class="domain-open" href="tools.html">VIEW ALL TOOLS →</a></div>
 <div class="domain-grid">
 <a class="domain-card" href="tools.html?category=networking"><div class="domain-top"><span class="domain-icon">NET</span><span class="domain-count" data-home-count="networking">— tools</span></div><h2>Networking</h2><p>IPv4/IPv6, subnetting, DNS, ACLs, ports and diagnostics.</p><span class="domain-open">OPEN NETWORKING →</span></a>
@@ -26,17 +37,6 @@
 <a class="domain-card" href="tools.html?category=cloud"><div class="domain-top"><span class="domain-icon">CLD</span><span class="domain-count" data-home-count="cloud">— tools</span></div><h2>Cloud & DevOps</h2><p>Workers configuration, Kubernetes manifests and deployment review.</p><span class="domain-open">OPEN CLOUD WORKSPACE →</span></a>
 <a class="domain-card" href="tools.html?category=database"><div class="domain-top"><span class="domain-icon">DB</span><span class="domain-count" data-home-count="database">— tools</span></div><h2>Database Engineering</h2><p>Migration safety and destructive-query detection.</p><span class="domain-open">OPEN DATABASE TOOLS →</span></a>
 <a class="domain-card" href="terminal-tools.html"><div class="domain-top"><span class="domain-icon">CLI</span><span class="domain-count">WINDOWS + LINUX + macOS</span></div><h2>Desktop CLI Catalog</h2><p>Upstream command-line tools with install and verification guidance.</p><span class="domain-open">OPEN DESKTOP CLI →</span></a>
-</div>
-<div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h2>Popular tools.</h2><p>Open a tool to get started.</p></div><a class="domain-open" href="tools.html">BROWSE LIBRARY →</a></div>
-<div class="quick-grid">
-<a class="quick-link" href="tools.html?tool=subnet"><span class="tool-symbol">IP</span><span><strong>IPv4 Subnet Calculator</strong><small>NETWORKING</small></span></a>
-<a class="quick-link" href="tools.html?tool=dns"><span class="tool-symbol">DNS</span><span><strong>DNS Record Lookup</strong><small>NETWORKING</small></span></a>
-<a class="quick-link" href="tools.html?tool=acl-match"><span class="tool-symbol">ACL</span><span><strong>Cisco ACL Matcher</strong><small>NETWORKING</small></span></a>
-<a class="quick-link" href="tools.html?tool=access-log-analyzer"><span class="tool-symbol">LOG</span><span><strong>Access Log Analyzer</strong><small>SOC</small></span></a>
-<a class="quick-link" href="tools.html?tool=dockerfile-audit"><span class="tool-symbol">DOCK</span><span><strong>Dockerfile Security Review</strong><small>CYBERSECURITY</small></span></a>
-<a class="quick-link" href="tools.html?tool=bash-script-audit"><span class="tool-symbol">SH</span><span><strong>Bash Script Auditor</strong><small>BASH</small></span></a>
-<a class="quick-link" href="tools.html?tool=secret-leak-scanner"><span class="tool-symbol">SL</span><span><strong>Secret Leak Scanner</strong><small>CYBERSECURITY</small></span></a>
-<a class="quick-link" href="tools.html?tool=kali-nmap-builder"><span class="tool-symbol">NMAP</span><span><strong>Nmap Command Builder</strong><small>KALI LINUX</small></span></a>
 </div>
 </div></section>
 </main>

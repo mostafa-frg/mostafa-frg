@@ -3,6 +3,26 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## HANDOFF (2026-12-07, Claude Account 2 -> next agent): FRONTEND REDESIGN, owner NOT satisfied
+
+Claim released: Account 2 stops working on `portfolio/**` CSS/HTML. The next agent may take it.
+
+Merged to main and deployed (Actions deploy jobs green; live site not viewed from the sandbox):
+- #70 `shell.css`: fixed left rail at min-width 1121px; tablet/mobile keep the old header.
+- #71 `workspace.css` + `workspace.js`: compact headers, flat panels, sticky top bar (breadcrumb, search, links).
+- #72 `bold.css`: gradient page banners, accent-cycled cards, `.mosta-scene-canvas` hidden on inner pages (home `evolve` hero untouched).
+Live URL: https://mostafa-frg.github.io/mostafa-frg/ (the owner once opened a 404 URL by mistake; the path must include /mostafa-frg/).
+
+Owner feedback: "I do not like the overall design, nor the layout." The three PRs restyle the old markup; the layout/division was NOT rebuilt. Owner chose: bold and colourful direction, remove scenes from inner pages, keep the home 3D object.
+
+Not done / not reviewed:
+- Screenshots of about, dashboard, auth, contact, vesper, termux, security, systems after bold.css were not reviewed.
+- A real layout rebuild (new markup per page) was never started. Ask the owner what specifically they dislike (screenshots) before more CSS layering.
+- bold.css hides the scene canvases with CSS only; `premium-scenes.js` still loads because `tests/mosta-scenes.test.mjs` requires it on every page. Removing it needs that test updated.
+- Mobile: the rail is desktop only; no mobile-specific redesign.
+
+Constraints to keep: CSP meta tags, noindex on auth/dashboard, nav#siteNav links, size budgets in deploy-portfolio.yml, PBKDF2 ITER 100000, no merge to main or deploy without the owner's explicit approval.
+
 ## CLAIM + PROGRESS (2026-12-06, Claude Account 2): FRONTEND REDESIGN
 - Owner approved a full dashboard-style redesign of all pages, one big branch, keep the home hero 3D canvas (`evolve.js`, `evolve.css`) untouched. Branch `feat/dashboard-redesign`, draft PR #70 (`09df3c8`), NOT merged. Account 2 owns `portfolio/**` CSS/HTML until merged or closed; Account 1 may still add tools in `platform.js`/backend (rebase carefully).
 - Stage 1 done: `portfolio/assets/shell.css` (fixed left rail >=1121px, tablet/mobile unchanged), linked from every page with a header, home reordered (popular tools first, denser domain grid). Frontend tests 230/230; GitHub checks passed; Chromium 1280/390 no overflow or page errors.

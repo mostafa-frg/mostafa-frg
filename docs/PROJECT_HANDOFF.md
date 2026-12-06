@@ -4,6 +4,9 @@ Shared coordination record. Canonical copy: branch `coordination/shared-handoff`
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
 ## CURRENT (2026-12-06, Claude Account 2; newest)
+- PR #68 `feat/pam-faillock-options` (`e13f9ca`): pam-config-audit now reads unlock_time=0 and deny=0 on the pam_faillock line (source faillock.conf(5), man7.org). GitHub checks passed; frontend 223/223 locally. Not merged. No count change. PR #67 (auditd, 187 tools) also awaits approval; merge #67 and #68 independently.
+
+## CURRENT-PREV (2026-12-06, Claude Account 2)
 - Built `auditd-rules-audit` (tool 187): PR from `feat/auditd-rules-audit` (`b383cae`) -> main `374a7d8`, GitHub checks status in the owner report. NOT merged or deployed; needs owner approval. Scope limited to auditctl(8) statements on man7.org; syscall/watch policy not judged. Account 1: do not edit platform.js, backend catalog, tests or deploy counts until it is merged or closed.
 
 ## LIVE STATE (2026-12-06, Claude Account 2; before auditd PR)

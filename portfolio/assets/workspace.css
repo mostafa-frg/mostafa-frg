@@ -29,3 +29,11 @@ html:root body .portal-hero .hero-stat strong{font-size:22px}
 html:root body .tool-directory-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 html:root body .directory-layout{grid-template-columns:240px minmax(0,1fr);gap:18px}
 }
+@media(min-width:1121px){
+html:root body .terminal-tool-card pre,html:root body .terminal-tool-card pre code{font-size:12px;line-height:1.7}
+html:root body .terminal-tool-card{border-radius:var(--ws-r)}
+html:root body .terminal-policy{margin-bottom:var(--ws-gap)}
+html:root body .terminal-policy+.terminal-tool-grid,html:root body .terminal-tool-grid{margin-top:var(--ws-gap)}
+html:root body .terminal-tool-grid{gap:var(--ws-gap)}
+html:root body .terminal-section-head h2{font-size:24px}
+}

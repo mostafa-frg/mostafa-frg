@@ -53,3 +53,12 @@ test('parses comments, continuations, full module paths, leading dash and ignore
   const o = R('# c\n@include common-auth\n-auth required /lib/security/pam_unix.so \\\n   nullok # x');
   assert.match(o, /Rule lines parsed: 1/); assert.match(o, /nullok/);
 });
+
+test('reads faillock.conf(5) options given on the pam_faillock line', () => {
+  const base = 'auth required pam_faillock.so preauth ';
+  const tail = '\nauth [success=1] pam_unix.so\nauth [default=die] pam_faillock.so authfail';
+  assert.match(R(base + 'unlock_time=0' + tail), /MEDIUM line 1: unlock_time=0 .*never re-enabled/);
+  assert.match(R(base + 'unlock_time=600 deny=3' + tail), /Findings: 0/);
+  const o = R(base + 'deny=0' + tail);
+  assert.match(o, /Findings: 0/); assert.match(o, /INFO line 1: deny=0 is not described/);
+});

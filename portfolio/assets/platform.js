@@ -918,13 +918,16 @@ const auths=recs.filter(r=>r.type==='auth'),first=auths[0];
 if(first&&first.mod==='pam_permit'&&['required','requisite'].includes(first.ctl))add('HIGH',first,'the first auth module is pam_permit, which always permits; no credential check runs before it.');
 const fl=auths.filter(r=>r.mod==='pam_faillock'),cred=auths.findIndex(r=>r.mod==='pam_unix');
 if(fl.length){
+for(const r of fl){const num=k=>{const x=r.args.find(y=>y.startsWith(k+'='));return x?x.slice(k.length+1):null;};
+if(num('unlock_time')==='0')add('MEDIUM',r,'unlock_time=0 means a locked account is never re-enabled until reset with faillock(8) (faillock.conf(5)); failed guesses can lock out real users.');
+if(num('deny')==='0')f.push('INFO line '+r.n+': deny=0 is not described on the faillock.conf(5) page; verify its meaning for your version.');}
 const pre=fl.filter(r=>r.args.includes('preauth')),fail=fl.filter(r=>r.args.includes('authfail'));
 if(!pre.length)f.push('MEDIUM: pam_faillock is present but has no preauth line; man page says preauth is used before the credential-asking modules.');
 if(!fail.length)f.push('MEDIUM: pam_faillock is present but has no authfail line, so failed attempts are not recorded.');
 if(cred>=0){for(const r of pre)if(auths.indexOf(r)>cred)add('MEDIUM',r,'preauth comes after pam_unix; it must run before the modules that ask for credentials.');
 for(const r of fail)if(auths.indexOf(r)<cred)add('MEDIUM',r,'authfail comes before pam_unix; it must run after the module that decides the outcome.');}}
 else if(auths.length)f.push('INFO: no pam_faillock in the auth stack; lockout may be configured elsewhere (not assessed).');
-return rows([['Rule lines parsed',recs.length],['Findings',f.filter(x=>!x.startsWith('INFO')).length]])+'\n\n'+(f.join('\n')||'No findings.')+'\n\nChecks one service file at a time against selected statements in the pam_unix(8) and pam_faillock(8) man pages; included files (@include) are not followed.';}}
+return rows([['Rule lines parsed',recs.length],['Findings',f.filter(x=>!x.startsWith('INFO')).length]])+'\n\n'+(f.join('\n')||'No findings.')+'\n\nChecks one service file at a time against selected statements in the pam_unix(8), pam_faillock(8) and faillock.conf(5) man pages; only options written on the pam_faillock line are read, not /etc/security/faillock.conf; included files (@include) are not followed.';}}
 ,
 {id:'auditd-rules-audit',name:'auditd Rules Auditor',cat:'linux',symbol:'AU',desc:'Review a pasted audit.rules file against the auditctl(8) man page: lock flag placement, failure mode, backlog, rule syntax, arch ordering and watch permissions.',tags:'auditd audit.rules auditctl -e 2 immutable failure backlog syscall watch linux hardening dfir',fields:[['text','audit.rules contents','-D\n-b 8192\n-f 1\n-w /etc/passwd -p wa -k identity\n-a always,exit -F arch=b64 -S execve -k exec\n-e 2','textarea']],run:v=>{
 const raw=String(v.text||'');

@@ -21,6 +21,15 @@ Not done / not reviewed:
 - bold.css hides the scene canvases with CSS only; `premium-scenes.js` still loads because `tests/mosta-scenes.test.mjs` requires it on every page. Removing it needs that test updated.
 - Mobile: the rail is desktop only; no mobile-specific redesign.
 
+Review of main @ a139c00 (Account 2, 2026-12-07): 230/230 frontend tests pass (`node --test tests/*.test.mjs`), 14 pages x 1280/1000/390 show no horizontal overflow and no JS errors. Defects found, NOT fixed yet (todo for next agent, in `portfolio/assets/bold.css` unless noted):
+1. `vesper.html`: its particle ring IS the page's content; `.mosta-scene-canvas{display:none}` blanked it. Exempt vesper (e.g. scope the hide rule with `body:not(.vesper)` or a page marker) and keep its canvas.
+2. `dashboard.html` (signed-in Workspace): builds its own header, so the rail shows only "Public site"/"Sign out" and no page links; the banner is not coloured. Fix the rail links (see `assets/dashboard.js` and the header markup) and apply the banner style.
+3. Hero buttons in about.html and contact.html (`.platform-hero-actions a`, e.g. "Explore the toolbox", "Report an issue") have low-contrast text on the gradient banner; give them solid white-on-dark or dark-on-white styling.
+4. Vesper chips under the title (particle motion engine etc.) are unreadable on the banner; raise contrast.
+5. Light theme was not re-checked after bold.css; check every page with `data-theme=light`.
+Verification harness idea: serve `portfolio/` with a stub `/api`, screenshot each page at 1280 and 390 with Playwright (Chromium is preinstalled), and compare `document.documentElement.scrollWidth` to the viewport width.
+After fixing: run all tests, check size budgets, open a PR, wait for green CI, and get the owner's explicit approval before merging (merging portfolio/** deploys to GitHub Pages).
+
 Constraints to keep: CSP meta tags, noindex on auth/dashboard, nav#siteNav links, size budgets in deploy-portfolio.yml, PBKDF2 ITER 100000, no merge to main or deploy without the owner's explicit approval.
 
 ## CLAIM + PROGRESS (2026-12-06, Claude Account 2): FRONTEND REDESIGN

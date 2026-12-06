@@ -67,11 +67,16 @@ Run from the repo root:
 - "Zero errors" cannot be guaranteed; the guarantee is that no tool ships without passing known-answer tests and the gate.
 
 ## Status (update every session)
-### Release (2026-12-05, latest)
+### Release (2026-12-06, latest)
+- `main` at `7a893a3` (#65): 186 browser tools; added `sysctl-hardening-audit` (#64) and `pam-config-audit` (#65). Frontend tests 222/222 on the #65 branch.
+- Deployed: both deploy workflows succeeded for `7a893a3`; live smoke test passed with 186 tools (Actions logs). No D1 migrations.
+- Next: more Phase 2 Linux-hardening/SOC tools (e.g. auditd rules review); `pam-config-audit` does not yet check faillock `deny`/`unlock_time` (needs faillock.conf(5) read first).
+
+### Previous release (2026-12-05, 184 tools)
 - `main` at `cd4faa0` (#63): 184 browser tools; added `sshd-auth-log-triage`. Frontend tests 198/198 on the feature branch.
 - Deployed: both deploy workflows succeeded for `cd4faa0`, including the live health check and smoke test (Actions logs).
 
-### Previous release (2026-12-05)
+### Earlier release (2026-12-05)
 - `main` at `556b637` (#60, includes #61): 183 browser tools; added `robots-txt-audit` and `password-policy-audit`.
 - Deployed and verified from the GitHub Actions logs for `556b637`: both deploy workflows succeeded; the live health check and
   smoke test passed with 183 public catalog tools; no D1 migrations to apply.

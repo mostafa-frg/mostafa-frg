@@ -67,7 +67,13 @@ Run from the repo root:
 - "Zero errors" cannot be guaranteed; the guarantee is that no tool ships without passing known-answer tests and the gate.
 
 ## Status (update every session)
-### Release (2026-12-06, latest)
+### Release (2026-12-06, 187 tools, latest)
+- `main` at `5bf0192` (#68): 187 browser tools; added `auditd-rules-audit` (#67); `pam-config-audit` now checks faillock `unlock_time=0` and `deny=0` (#68). Frontend tests 230/230 on the #68 branch.
+- Deployed: both deploy workflows succeeded for `2046daa` and `5bf0192`; live smoke test passed with 187 tools (Actions logs). No D1 migrations.
+- Known flake: `backend-security` failed once on `2046daa` at "unknown-user timing within 35%" (119 passed, 1 failed) and passed on rerun; the timing test is sensitive to runner speed.
+- Next: more Phase 2 SOC/DFIR and Linux-hardening tools.
+
+### Release (2026-12-06, 186 tools)
 - `main` at `7a893a3` (#65): 186 browser tools; added `sysctl-hardening-audit` (#64) and `pam-config-audit` (#65). Frontend tests 222/222 on the #65 branch.
 - Deployed: both deploy workflows succeeded for `7a893a3`; live smoke test passed with 186 tools (Actions logs). No D1 migrations.
 - Next: more Phase 2 Linux-hardening/SOC tools (e.g. auditd rules review); `pam-config-audit` does not yet check faillock `deny`/`unlock_time` (needs faillock.conf(5) read first).

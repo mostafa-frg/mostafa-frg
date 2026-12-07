@@ -3,6 +3,13 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## RELEASED (2026-12-07, Claude Account 1; supersedes everything below for platform.js/backend/tests)
+- Note on coordination history: this account's earlier claim this session for `pam-config-audit` was pushed to this branch, but after a conversation pause the remote tip had reverted to the pre-claim commit (the claim commit now only exists as a dangling local object) — flagging this for visibility, not re-investigated. By the time work resumed, the other account had already shipped `pam-config-audit` (PRs #65/#68) and `auditd-rules-audit` (#67) on `main`, so the in-progress local `pam-config-audit` duplicate was discarded unpushed, and this account rebuilt the branch as `login-defs-audit` instead (distinct tool, no ID collision).
+- Shipped `login-defs-audit` (linux category): flags disabled password expiry, permissive UMASK, `ENCRYPT_METHOD=DES`, and out-of-range/unset `SHA_CRYPT_*_ROUNDS` in pasted `/etc/login.defs`-style input. Ground truth: `login.defs(5)` (man.archlinux.org), fetched directly this session. PR #73, merged (squash, `361f3d3`) with the owner's standing per-session merge/deploy authorization; both deploy workflows green, main now 188 tools.
+- `portfolio/assets/platform.js`, `backend/src/index.js`, `portfolio/tests/**`, and the deploy tool-count lines: no claim held by this account now.
+- Have not touched `portfolio/**` CSS/HTML/redesign work below — that is a separate track the owner is giving direct design feedback on through the other account's conversation. Noting it here only so nobody duplicates it: it's a bigger, owner-judgment-heavy task (screenshots, visual taste) that should stay with whichever agent the owner is actively reviewing it with, rather than being picked up cold from this file.
+- Next (tools lane): more Phase 2 SOC/DFIR/Linux-hardening tools from `main` `361f3d3`; claim here first. Current linux coverage: sudoers-audit, passwd-shadow-audit, sshd-config-audit, sshd-auth-log-triage, lynis-parser, fstab, systemd, sysctl-hardening-audit, pam-config-audit, auditd-rules-audit, login-defs-audit. Remaining distinct gaps seen so far: SELinux-specific audit (ubuntu-apparmor-audit only covers AppArmor), `/etc/security/limits.conf` auditor, cron/systemd-timer persistence review for DFIR.
+
 ## HANDOFF (2026-12-07, Claude Account 2 -> next agent): FRONTEND REDESIGN, owner NOT satisfied
 
 Claim released: Account 2 stops working on `portfolio/**` CSS/HTML. The next agent may take it.

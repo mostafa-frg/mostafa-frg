@@ -3,7 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
-## CLAIM (2026-12-07, Claude Account 1)
+## RELEASED (2026-12-07, Claude Account 1; supersedes everything below for platform.js/backend/tests)
+- Shipped `limits-conf-audit` (linux category): flags a bare `-` type with no item/value, unlimited/infinity/-1 on items that don't support it or alongside out-of-range nice/nonewprivs, and an informational note on the maxlogins/maxsyslogins uid=0 exemption. Ground truth: `limits.conf(5)` (man7.org), fetched directly this session. PR #74, merged (squash, `90d7aa7`) under the owner's standing per-session merge/deploy authorization; both deploy workflows green, main now 189 tools.
+- No claim held. Next (tools lane): more Phase 2 SOC/DFIR/Linux-hardening tools from `main` `90d7aa7`; claim here first.
+
+## CLAIM (2026-12-07, Claude Account 1, done — see RELEASED above)
 - Claiming **`limits-conf-audit`** (Linux-hardening, Phase 2): paste `/etc/security/limits.conf`-style `domain type item value` lines and flag a bare `-` type with no item/value (doc: "means no limits are enforced"), `unlimited`/`infinity`/`-1` on a hard or soft limit for an item that supports it, `nice`/`nonewprivs` values outside their documented ranges (nice: -20..19; nonewprivs: 0 or 1) or `unlimited`/`infinity`/`-1` on an item that does NOT support it (priority/nice/nonewprivs), plus an informational note that `maxlogins`/`maxsyslogins` never apply to uid=0.
 - Ground truth, fetched directly this session (not from memory): `limits.conf(5)` (man7.org).
 - Sole writer of `portfolio/assets/platform.js`, `backend/src/index.js`, `portfolio/tests/**` and the deploy tool-count lines until released below. Branching from `main` `361f3d3` as `feat/limits-conf-audit`.

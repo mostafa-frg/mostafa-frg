@@ -65,3 +65,31 @@ html:root body .dash-head h1{font-size:clamp(28px,3.4vw,42px);font-weight:800;li
 html:root body .dash-head h1 em{font-style:normal;opacity:.85}
 html:root body .dash-head .pill{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
 html[data-theme=light]:root body :is(.panel,.project,.terminal-tool-card) :is(.eyebrow,.kicker,.meta,.project-top span:first-child){color:color-mix(in srgb,var(--acc) 55%,#10131f);filter:none}
+/* Mobile: app-like tab bar, compact banners, denser grids */
+@media(max-width:1120px){
+html:root body.has-tabs{padding-bottom:76px}
+html:root .ws-tabs{position:fixed!important;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(9,11,24,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12)}
+html:root .ws-tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;color:#9aa8d4;text-decoration:none;font:600 10.5px var(--p-font,inherit)}
+html:root .ws-tabs a i{font-style:normal;font-size:19px;line-height:1}
+html:root .ws-tabs a[aria-current=page]{color:#fff;background:linear-gradient(120deg,#7c5cff,#ff5c93)}
+html[data-theme=light]:root .ws-tabs{background:rgba(255,255,255,.95);border-top-color:rgba(16,19,31,.12)}
+html[data-theme=light]:root .ws-tabs a{color:#5b667f}
+html[data-theme=light]:root .ws-tabs a[aria-current=page]{color:#fff}
+html[data-theme=light] .ws-tabs a[aria-current=page]{color:#fff}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1{font-size:clamp(26px,8vw,34px);line-height:1.1;margin:8px 0}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) p{font-size:14px;line-height:1.6}
+html:root body .domain-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+html:root body .domain-card{padding:14px!important;min-height:0!important}
+html:root body .domain-card p{display:none}
+html:root body .domain-card h2{font-size:15px!important;margin:10px 0 4px}
+html:root body .domain-card .domain-open,html:root body .domain-card .domain-count{font-size:10px}
+html:root body .domain-card .domain-open{display:none}
+html:root body .quick-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+html:root body .quick-link{padding:10px!important}
+html:root body .quick-link small,html:root body .quick-link span:last-child{font-size:10px}
+html:root body .section-head{margin-bottom:12px}
+html:root body .domain-card .domain-count:not([data-home-count]){display:none}
+html:root body .guest-access-note{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start}
+html:root body .guest-access-note>div{flex:1 1 200px;min-width:0}
+html:root body .guest-access-note a{flex-basis:100%}
+}

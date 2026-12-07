@@ -669,6 +669,13 @@ const TOOLS=[
     "description": "Review /etc/login.defs-style settings for disabled password expiry, permissive UMASK, weak ENCRYPT_METHOD and unset SHA_CRYPT rounds, per login.defs(5)."
   },
   {
+    "id": "limits-conf-audit",
+    "name": "limits.conf Policy Auditor",
+    "group": "Linux",
+    "mode": "browser",
+    "description": "Review /etc/security/limits.conf-style domain/type/item/value lines for no-limits-enforced rules, unbounded hard/soft limits, and out-of-range nice/nonewprivs values, per limits.conf(5)."
+  },
+  {
     "id": "auditd-rules-audit",
     "name": "auditd Rules Auditor",
     "group": "Linux",

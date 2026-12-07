@@ -313,6 +313,34 @@ if('LOGIN_RETRIES' in kv)f.push('INFO LOGIN_RETRIES='+kv.LOGIN_RETRIES+': PAM wi
 }
 const seen=new Set();const u=f.filter(x=>!seen.has(x)&&seen.add(x));
 return rows([['Settings reviewed',Object.keys(kv).length],['Findings',u.length]])+'\n\n'+(u.join('\n')||'No findings from these checks against the parameters covered here.');}},
+{id:'limits-conf-audit',name:'limits.conf Policy Auditor',cat:'linux',symbol:'ULIM',desc:'Review /etc/security/limits.conf-style domain/type/item/value lines for no-limits-enforced rules, unbounded hard/soft limits, and out-of-range nice/nonewprivs values, per limits.conf(5).',tags:'limits.conf linux ulimit pam_limits nofile nproc nice resource hardening',fields:[['text','limits.conf contents','*\t\t-\tcore\t\t0\n*\t\thard\tnofile\t\tunlimited\nftp\t\thard\tnproc\t\t0\n@wheel\t\tsoft\tnproc\t\tunlimited\nbaduser\t\t-\n*\t\thard\tnice\t\t25\nroot\t\tsoft\tnonewprivs\t2\n*\t\thard\tmaxlogins\t10','textarea']],run:v=>{
+const text=String(v.text);
+const noUnlimited=new Set(['priority','nice','nonewprivs']);
+const entries=[];
+for(const raw of text.split(/\r?\n/)){const t=raw.trim();if(!t||t[0]==='#')continue;const parts=t.split(/\s+/);if(parts.length<2)continue;entries.push(parts);}
+if(!entries.length)throw Error('Paste limits.conf-style lines: domain type item value.');
+const f=[];let hasMaxlogins=false;
+for(const parts of entries){
+  const domain=parts[0],type=parts[1];
+  if(parts.length===2&&type==='-'){f.push('HIGH '+domain+' -: a bare "-" type with no item or value means no limits are enforced for this domain');continue;}
+  if(parts.length<4)continue;
+  const item=parts[2],value=parts[3];
+  if(item==='maxlogins'||item==='maxsyslogins')hasMaxlogins=true;
+  const isUnlimited=value==='unlimited'||value==='infinity'||value==='-1';
+  if(isUnlimited){
+    if(noUnlimited.has(item))f.push('HIGH '+domain+' '+type+' '+item+' '+value+': this item does not support unlimited/infinity/-1 per the documentation');
+    else f.push('MEDIUM '+domain+' '+type+' '+item+' '+value+': removes any ceiling on '+item+' for this domain'+(item==='nofile'?' (resolves to the contents of /proc/sys/fs/nr_open)':''));
+  } else if(item==='nice'){
+    const n=parseInt(value,10);if(!Number.isFinite(n)||n<-20||n>19)f.push('HIGH '+domain+' '+type+' nice '+value+': outside the documented range of -20 to 19');
+  } else if(item==='nonewprivs'){
+    if(value!=='0'&&value!=='1')f.push('HIGH '+domain+' '+type+' nonewprivs '+value+': must be 0 or 1 per the documentation');
+  } else if((item==='core'||item==='nofile'||item==='nproc')&&value==='0'){
+    f.push('INFO '+domain+' '+type+' '+item+' 0: sets a hard limit of 0 on '+item+'; the documentation does not define special behavior for 0 here, so confirm this is intentional');
+  }
+}
+if(hasMaxlogins)f.push('INFO maxlogins/maxsyslogins: these limits do not apply to the user with uid=0 (root), regardless of this configuration');
+const seen=new Set();const u=f.filter(x=>!seen.has(x)&&seen.add(x));
+return rows([['Lines reviewed',entries.length],['Findings',u.length]])+'\n\n'+(u.join('\n')||'No findings from these checks against the rules covered here.');}},
 {id:'checksum-calc',name:'CRC and Adler Checksum Calculator',cat:'developer',symbol:'CK',desc:'Compute CRC-32, CRC-32C, CRC-16 (ARC and CCITT-FALSE), CRC-8 and Adler-32 for text or hex bytes; check values match the standard catalogue.',tags:'crc32 crc16 adler32 checksum crc32c integrity',fields:[['input','Input','123456789','textarea'],['mode','Input is','Text (UTF-8)','select',['Text (UTF-8)','Hex bytes']]],run:v=>{
 let b;if(v.mode==='Hex bytes'){const h=v.input.replace(/\s+/g,'').replace(/^0x/i,'');if(!/^([0-9a-f]{2})*$/i.test(h))throw Error('Hex input must contain an even number of hex digits.');b=Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));}else b=new TextEncoder().encode(v.input);
 const crc=(w,poly,init,refin,xorout,d)=>{let c=init;const top=2**(w-1),mask=w===32?0xffffffff:(2**w)-1;const rv=(x,n)=>{let r=0;for(let i=0;i<n;i++){r=(r*2)+(x&1);x=Math.floor(x/2);}return r;};for(const byte of d){const x=refin?rv(byte,8):byte;c=(c^(x*(w>8?2**(w-8):1)))>>>0;for(let i=0;i<8;i++)c=((c&top)?((c*2)^poly):(c*2));c=(c&mask)>>>0;}if(refin)c=rv(c,w);return ((c^xorout)&mask)>>>0;};

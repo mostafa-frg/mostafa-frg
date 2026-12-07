@@ -1,0 +1,43 @@
+/* Fast-path UI: launcher panel, ticker, spotlight and high-energy motion. Disabled under prefers-reduced-motion. */
+html:root body .portal-search{position:relative}
+.lx-panel{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:80;max-height:min(70vh,520px);overflow:auto;padding:8px;border:1px solid var(--p-line,#2b2b30);border-radius:16px;background:var(--p-surface,#151517);box-shadow:0 30px 80px rgba(0,0,0,.45);text-align:left;transform-origin:top;animation:lx-in .22s cubic-bezier(.2,.8,.2,1) both}
+.lx-panel[hidden]{display:none}
+.lx-title{padding:8px 12px 6px;font:600 10px var(--p-mono,monospace);letter-spacing:.14em;color:var(--p-muted,#a1a1a6)}
+.lx-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--p-ink,#f5f5f7);text-decoration:none;animation:lx-row .3s calc(var(--i,0)*40ms) cubic-bezier(.2,.8,.2,1) both}
+.lx-item.on{background:color-mix(in srgb,var(--p-accent,#2997ff) 16%,transparent);box-shadow:inset 3px 0 0 var(--p-accent,#2997ff)}
+.lx-sym{min-width:42px;padding:6px 8px;border-radius:9px;text-align:center;font:700 11px var(--p-mono,monospace);color:var(--p-accent,#2997ff);background:color-mix(in srgb,var(--p-accent,#2997ff) 14%,transparent);border:1px solid color-mix(in srgb,var(--p-accent,#2997ff) 30%,transparent)}
+.lx-body{display:grid;min-width:0;flex:1}.lx-body strong{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lx-body small{font:10px var(--p-mono,monospace);letter-spacing:.08em;color:var(--p-muted,#a1a1a6)}
+.lx-go{font:11px var(--p-mono,monospace);color:var(--p-muted,#a1a1a6);border:1px solid var(--p-line,#2b2b30);border-radius:6px;padding:2px 7px;opacity:0;transition:opacity .15s}.lx-item.on .lx-go{opacity:1}
+.lx-empty{padding:18px 12px;color:var(--p-muted,#a1a1a6);font-size:13px}
+@keyframes lx-in{from{opacity:0;transform:perspective(900px) rotateX(-8deg) translateY(-8px)}}
+@keyframes lx-row{from{opacity:0;transform:translateX(-14px)}}
+/* ticker */
+.lx-ticker{overflow:hidden;border-block:1px solid var(--p-line,#2b2b30);background:var(--p-surface,#151517);padding:12px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lx-track{display:flex;gap:12px;width:max-content;animation:lx-marquee 70s linear infinite}
+.lx-ticker:hover .lx-track{animation-play-state:paused}
+.lx-chip{white-space:nowrap;padding:7px 14px;border:1px solid var(--p-line,#2b2b30);border-radius:999px;font:500 12px var(--p-font,sans-serif);color:var(--p-muted,#a1a1a6)}
+.lx-chip b{font:700 11px var(--p-mono,monospace);color:var(--p-accent,#2997ff);margin-right:6px}
+@keyframes lx-marquee{to{transform:translateX(-50%)}}
+/* cursor spotlight on cards */
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap){position:relative;overflow:hidden}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap)::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--p-accent,#2997ff) 22%,transparent),transparent 70%)}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap):hover::before{opacity:1}
+html:root body :is(.btn,.ws-link,.ws-search,.theme-switch){transition:transform .18s ease,border-color .2s,background .2s}
+/* banners: drifting blueprint grid + scanning line + pulsing marker */
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){animation:lx-grid 40s linear infinite}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--p-accent,#2997ff),transparent);animation:lx-scan 5s ease-in-out infinite;pointer-events:none;z-index:3}
+@keyframes lx-grid{to{background-position:48px 48px,48px 48px,0 0}}
+@keyframes lx-scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(220px);opacity:0}}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1{animation:lx-title .9s cubic-bezier(.2,.8,.2,1) both}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(p,.eyebrow,.platform-hero-actions,.hero-stats,.terminal-stats,.portal-search){animation:lx-title .9s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lx-title{from{opacity:0;transform:perspective(800px) rotateX(18deg) translateY(28px);filter:blur(6px)}}
+html:root body .navlinks a{transition:transform .2s,background .2s,color .2s}
+html:root body .navlinks a:hover{transform:translateX(4px)}
+html:root body :is(.domain-icon,.tool-symbol,.terminal-tool-symbol,.category-icon):hover,html:root body :is(.domain-card,.directory-tool,.quick-link):hover :is(.domain-icon,.tool-symbol){animation:lx-pop .5s ease both}
+@keyframes lx-pop{40%{transform:scale(1.18) rotate(-6deg)}}
+.top-progress{background:var(--p-accent,#2997ff)!important}
+@media(prefers-reduced-motion:reduce){.lx-track,.lx-panel,.lx-item,html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero),html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(h1,p,.eyebrow){animation:none!important}}
+html:root body .lx-panel{background:#141418!important;border-color:#2e2e36!important}
+html:root body .lx-panel .lx-item,html:root body .lx-panel .lx-body strong{color:#f5f5f7!important}
+html:root body .lx-panel :is(.lx-title,.lx-body small,.lx-go,.lx-empty){color:#a1a1a6!important}
+html:root body .lx-panel .lx-sym{color:#64b5ff!important}

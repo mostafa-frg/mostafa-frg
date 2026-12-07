@@ -1153,6 +1153,7 @@ else {
  const home=$('#homeToolTotal');if(home)home.textContent=String(tools.length);
  $$('[data-home-count]').forEach(node=>{{const n=counts[node.dataset.homeCount]??0;node.textContent=n+(n===1?' tool':' tools');}});
 }
+window.MOSTA_CATALOG=tools.map(t=>({id:t.id,name:t.name,cat:t.cat,symbol:t.symbol,desc:t.desc,tags:t.tags||''}));window.MOSTA_CATEGORIES=categories;document.dispatchEvent(new Event('mosta:catalog'));
 const homeSearch=$('#homeToolSearch');
 homeSearch?.addEventListener('keydown',e=>{if(e.key==='Enter'){location.href='tools.html?q='+encodeURIComponent(homeSearch.value.trim());}});
 homeSearch?.addEventListener('input',()=>{const q=homeSearch.value.trim().toLowerCase();if(q.length>1){const t=tools.find(x=>(x.name+' '+x.tags+' '+x.desc).toLowerCase().includes(q));homeSearch.setAttribute('aria-description',t?'Suggested: '+t.name:'Search all tools');}});

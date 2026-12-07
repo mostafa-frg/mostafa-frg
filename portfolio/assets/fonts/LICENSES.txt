@@ -1,0 +1,3 @@
+Fonts bundled in assets/fonts (Latin subsets):
+- Inter, SIL Open Font License 1.1, (c) The Inter Project Authors, https://github.com/rsms/inter
+- DejaVu Sans Mono, free Bitstream Vera / DejaVu licence, https://dejavu-fonts.github.io

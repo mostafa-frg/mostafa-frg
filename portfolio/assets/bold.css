@@ -1,8 +1,19 @@
-/* Bold bento layer: coloured page banners, accent-tinted cards, no scenes on inner pages.
-   Loaded last. Home hero (.evolve-hero) and its canvas are untouched. */
-html:root body{--b1:#7c5cff;--b2:#22b8e8;--b3:#a3e635;--b4:#ff4d8d;--b5:#fbbf24}
+/* MOSTA v3 design layer: self-hosted type, refined bold palette, coloured banners, accent cards.
+   Fonts: Inter (OFL) and DejaVu Sans Mono (free licence), Latin subset, self-hosted for CSP font-src 'self'.
+   The home hero (.evolve-hero) and the VESPER particle stage are untouched. */
+@font-face{font-family:'MOSTA Sans';src:url(fonts/inter-400.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'MOSTA Sans';src:url(fonts/inter-500.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'MOSTA Sans';src:url(fonts/inter-600.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'MOSTA Sans';src:url(fonts/inter-700.woff) format('woff');font-weight:700 900;font-display:swap}
+@font-face{font-family:'MOSTA Mono';src:url(fonts/mono-400.woff) format('woff');font-weight:400 600;font-display:swap}
+@font-face{font-family:'MOSTA Mono';src:url(fonts/mono-700.woff) format('woff');font-weight:700;font-display:swap}
+html:root body{--p-font:'MOSTA Sans',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--p-mono:'MOSTA Mono',ui-monospace,SFMono-Regular,Consolas,monospace;--mono:var(--p-mono);font-family:var(--p-font);font-size:15px;line-height:1.65;font-feature-settings:'kern','calt';-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html:root body :is(button,input,select,textarea){font-family:inherit}
+html:root body :is(h1,h2,h3,h4){font-family:var(--p-font);letter-spacing:-.03em}
+html:root body :is(.eyebrow,.kicker,.meta,.pill,.tag,kbd,code,pre,.portal-kicker){font-family:var(--p-mono)}
+html:root body{--b1:#7c5cff;--b2:#22b8e8;--b3:#7bd88f;--b4:#ff5c93;--b5:#f5b94a}
 /* Inner pages: no animated scenes (home keeps its own evolve canvas) */
-html:root body .mosta-scene-canvas,html:root body .mosta-scene-fallback-canvas{display:none!important}
+html:root body :is(.mosta-scene-host:not(.mosta-scene-vesper))>:is(.mosta-scene-canvas,.mosta-scene-fallback-canvas){display:none!important}
 /* Banner */
 html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){background:linear-gradient(115deg,#4f2ff0 0%,#9b3df0 45%,#ff4d8d 100%);color:#fff;border-bottom:0;min-height:0;padding-block:30px 26px;position:relative;overflow:hidden}
 html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::after{content:"";position:absolute;right:-60px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);pointer-events:none}
@@ -29,9 +40,28 @@ html:root body .navlinks a.active{background:linear-gradient(100deg,color-mix(in
 html:root body .brand-mark{background:linear-gradient(145deg,var(--b1),var(--b4))}
 html:root body .category-tab.active{background:color-mix(in srgb,var(--b1) 22%,var(--p-surface,var(--panel)));box-shadow:inset 4px 0 0 var(--b4)}
 html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link){background:color-mix(in srgb,var(--acc) 17%,var(--p-surface,var(--panel)));box-shadow:inset 0 4px 0 var(--acc);border-top-width:1px}
-html:root body .mosta-scene-host{min-height:0!important}
+html:root body .mosta-scene-host:not(.mosta-scene-vesper){min-height:0!important}
 html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){height:auto!important;min-height:0!important}
 html:root body :is(.portal-hero,.directory-hero,.hero,.terminal-hero,.vesper-hero,.platform-hero).mosta-scene-host:not(.evolve-hero){background:linear-gradient(115deg,#4f2ff0 0%,#9b3df0 45%,#ff4d8d 100%)!important;min-height:0!important;align-items:flex-start}
 html:root body .mosta-scene-host>.wrap{pointer-events:auto!important}
 @media(max-width:1120px){html:root body .mosta-scene-host>.wrap{width:calc(100% - 32px)!important;margin-inline:auto;padding-inline:0}
 html:root body :is(.portal-hero,.directory-hero,.hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){padding-block:26px 22px!important}}
+/* v3 refinements */
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero),html:root body :is(.portal-hero,.directory-hero,.hero,.terminal-hero,.vesper-hero,.platform-hero).mosta-scene-host:not(.evolve-hero){background:radial-gradient(120% 140% at 100% 0,rgba(255,92,147,.55),transparent 55%),linear-gradient(120deg,#2a1b8c 0%,#5a35e6 100%)!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1{font-weight:800}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.platform-hero-actions a,.terminal-controls a,.btn,.vesper-specs span){background:#fff;color:#1b1250;-webkit-text-fill-color:#1b1250;border-color:#fff;font-weight:700}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) .vesper-specs span{background:rgba(255,255,255,.16);color:#fff;-webkit-text-fill-color:#fff;border-color:rgba(255,255,255,.4)}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.platform-hero-actions a,.btn):hover{background:#ece8ff}
+/* neutral cards: accent only on the top rule, icon chip and eyebrow */
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link){background:color-mix(in srgb,var(--acc) 6%,var(--p-surface,var(--panel)))}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link) :is(p,.notice,li){color:var(--p-muted,var(--muted))}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool) h2{font-size:21px;font-weight:700}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool) h3{font-size:17px;font-weight:700}
+html:root body .section>.wrap>h2,html:root body .terminal-section-head h2{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+/* Workspace (dashboard) head as a banner */
+html:root body .dash-head{background:radial-gradient(120% 140% at 100% 0,rgba(255,92,147,.55),transparent 55%),linear-gradient(120deg,#2a1b8c,#5a35e6);color:#fff;border:0;border-radius:16px;padding:28px 30px;box-shadow:none}
+html:root body .dash-head :is(h1,h1 em,p,.eyebrow,.lead){color:#fff;-webkit-text-fill-color:#fff;background:none}
+html:root body .dash-head h1{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.1}
+html:root body .dash-head h1 em{font-style:normal;opacity:.85}
+html:root body .dash-head .pill{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
+html[data-theme=light]:root body :is(.panel,.project,.terminal-tool-card) :is(.eyebrow,.kicker,.meta,.project-top span:first-child){color:color-mix(in srgb,var(--acc) 55%,#10131f);filter:none}

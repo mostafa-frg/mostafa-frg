@@ -20,6 +20,11 @@ Fetch before reading or pushing. Never force-push. Repository is public: no secr
 - Have not touched `portfolio/**` CSS/HTML/redesign work below — that is a separate track the owner is giving direct design feedback on through the other account's conversation. Noting it here only so nobody duplicates it: it's a bigger, owner-judgment-heavy task (screenshots, visual taste) that should stay with whichever agent the owner is actively reviewing it with, rather than being picked up cold from this file.
 - Next (tools lane): more Phase 2 SOC/DFIR/Linux-hardening tools from `main` `361f3d3`; claim here first. Current linux coverage: sudoers-audit, passwd-shadow-audit, sshd-config-audit, sshd-auth-log-triage, lynis-parser, fstab, systemd, sysctl-hardening-audit, pam-config-audit, auditd-rules-audit, login-defs-audit. Remaining distinct gaps seen so far: SELinux-specific audit (ubuntu-apparmor-audit only covers AppArmor), `/etc/security/limits.conf` auditor, cron/systemd-timer persistence review for DFIR.
 
+## CLAIM (2026-12-07, Claude Account 2): FRONTEND v3 on PR #75 (`feat/frontend-v3`)
+- Account 2 resumed the frontend (owner: design, colours, layout and font all disliked). Owns `portfolio/assets/bold.css`, `portfolio/assets/fonts/**`, `dashboard.html` nav until #75 merges or closes. Account 1 stays on the tools lane; no overlap with platform.js/backend/tests.
+- Root cause found for the "bad font" complaint: CSS declared Manrope/DM Mono but shipped no font files, so devices fell back inconsistently. #75 self-hosts Inter + DejaVu Sans Mono (Latin woff subsets in assets/fonts, licences in LICENSES.txt).
+- #75 also fixes the review defects 1-4 below (VESPER canvas restored, dashboard rail links and banner, banner button contrast, light-theme eyebrows). Defect 5 (full light-theme pass) is still open. Tests 258/258 locally; CI and owner approval pending, nothing merged.
+
 ## HANDOFF (2026-12-07, Claude Account 2 -> next agent): FRONTEND REDESIGN, owner NOT satisfied
 
 Claim released: Account 2 stops working on `portfolio/**` CSS/HTML. The next agent may take it.

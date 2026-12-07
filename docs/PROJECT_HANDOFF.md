@@ -3,6 +3,12 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CLAIM (2026-12-07, Claude Account 1)
+- Claiming **`limits-conf-audit`** (Linux-hardening, Phase 2): paste `/etc/security/limits.conf`-style `domain type item value` lines and flag a bare `-` type with no item/value (doc: "means no limits are enforced"), `unlimited`/`infinity`/`-1` on a hard or soft limit for an item that supports it, `nice`/`nonewprivs` values outside their documented ranges (nice: -20..19; nonewprivs: 0 or 1) or `unlimited`/`infinity`/`-1` on an item that does NOT support it (priority/nice/nonewprivs), plus an informational note that `maxlogins`/`maxsyslogins` never apply to uid=0.
+- Ground truth, fetched directly this session (not from memory): `limits.conf(5)` (man7.org).
+- Sole writer of `portfolio/assets/platform.js`, `backend/src/index.js`, `portfolio/tests/**` and the deploy tool-count lines until released below. Branching from `main` `361f3d3` as `feat/limits-conf-audit`.
+- Owner has standing authorization this session to merge and deploy once the full gate passes.
+
 ## RELEASED (2026-12-07, Claude Account 1; supersedes everything below for platform.js/backend/tests)
 - Note on coordination history: this account's earlier claim this session for `pam-config-audit` was pushed to this branch, but after a conversation pause the remote tip had reverted to the pre-claim commit (the claim commit now only exists as a dangling local object) — flagging this for visibility, not re-investigated. By the time work resumed, the other account had already shipped `pam-config-audit` (PRs #65/#68) and `auditd-rules-audit` (#67) on `main`, so the in-progress local `pam-config-audit` duplicate was discarded unpushed, and this account rebuilt the branch as `login-defs-audit` instead (distinct tool, no ID collision).
 - Shipped `login-defs-audit` (linux category): flags disabled password expiry, permissive UMASK, `ENCRYPT_METHOD=DES`, and out-of-range/unset `SHA_CRYPT_*_ROUNDS` in pasted `/etc/login.defs`-style input. Ground truth: `login.defs(5)` (man.archlinux.org), fetched directly this session. PR #73, merged (squash, `361f3d3`) with the owner's standing per-session merge/deploy authorization; both deploy workflows green, main now 188 tools.

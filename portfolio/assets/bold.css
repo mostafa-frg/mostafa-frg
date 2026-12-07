@@ -93,3 +93,56 @@ html:root body .guest-access-note{display:flex;flex-wrap:wrap;gap:8px 14px;align
 html:root body .guest-access-note>div{flex:1 1 200px;min-width:0}
 html:root body .guest-access-note a{flex-basis:100%}
 }
+
+/* ===== v4: Apple/Notion calm palette, technical blueprint banners, 3D motion ===== */
+html:root body{--b1:#0071e3;--b2:#0071e3;--b3:#0071e3;--b4:#0071e3;--b5:#0071e3;
+ --p-bg:#0b0b0d;--p-surface:#151517;--p-surface-2:#1c1c1f;--p-line:#2b2b30;--p-ink:#f5f5f7;--p-muted:#a1a1a6;--p-accent:#2997ff;--p-accent-2:#64d2ff;--p-radius:14px;--p-shadow:0 18px 50px rgba(0,0,0,.45);
+ --bg:#0b0b0d;--panel:#151517;--ink:#f5f5f7;--muted:#a1a1a6;--line:#2b2b30;--cyan:#2997ff;--lime:#2997ff}
+html:root body[data-theme=light]{--p-bg:#fbfbfd;--p-surface:#ffffff;--p-surface-2:#f5f5f7;--p-line:#e3e3e8;--p-ink:#1d1d1f;--p-muted:#6e6e73;--p-accent:#0071e3;--p-accent-2:#0a84ff;--p-shadow:0 14px 40px rgba(0,0,0,.07);
+ --bg:#fbfbfd;--panel:#ffffff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--cyan:#0071e3;--lime:#0071e3}
+html:root body{background:var(--p-bg)!important;color:var(--p-ink)}
+/* blueprint banner */
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero),html:root body :is(.portal-hero,.directory-hero,.hero,.terminal-hero,.vesper-hero,.platform-hero).mosta-scene-host:not(.evolve-hero){background:linear-gradient(var(--p-line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--p-line) 1px,transparent 1px) 0 0/48px 48px,var(--p-surface)!important;background-blend-mode:normal;color:var(--p-ink);border-bottom:1px solid var(--p-line)!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::after{display:none}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(h1,h1 em,p,.portal-lead,.lead){color:var(--p-ink)!important;-webkit-text-fill-color:var(--p-ink)!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(p,.lead,.portal-lead){color:var(--p-muted)!important;-webkit-text-fill-color:var(--p-muted)!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.eyebrow,.portal-kicker){color:var(--p-accent)!important;-webkit-text-fill-color:var(--p-accent)!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1 em{text-decoration-color:var(--p-accent);color:var(--p-accent)!important;-webkit-text-fill-color:var(--p-accent)!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.hero-stat,.terminal-stat,.statline>*){background:var(--p-surface-2);border-color:var(--p-line);color:var(--p-ink);backdrop-filter:none}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.hero-stat strong,.terminal-stat strong,.hero-stat span,.terminal-stat span){color:var(--p-ink)!important;-webkit-text-fill-color:var(--p-ink)!important}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) :is(.platform-hero-actions a,.terminal-controls a,.btn,.vesper-specs span){background:var(--p-accent);color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:var(--p-accent);font-weight:600}
+html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) .vesper-specs span{background:var(--p-surface-2);color:var(--p-ink);-webkit-text-fill-color:var(--p-ink);border-color:var(--p-line)}
+html:root body .dash-head{background:var(--p-surface)!important;border:1px solid var(--p-line)}
+html:root body .dash-head :is(h1,h1 em,p,.eyebrow,.lead){color:var(--p-ink)!important;-webkit-text-fill-color:var(--p-ink)!important}
+html:root body .dash-head .eyebrow{color:var(--p-accent)!important;-webkit-text-fill-color:var(--p-accent)!important}
+html:root body .dash-head .pill{background:var(--p-surface-2);color:var(--p-ink);border-color:var(--p-line)}
+/* calm cards: neutral surface, accent only on interaction */
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap){background:var(--p-surface)!important;border:1px solid var(--p-line)!important;box-shadow:none!important;border-radius:16px}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link){border-top-width:1px}
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card):hover{border-color:var(--p-accent)!important;box-shadow:var(--p-shadow)!important}
+html:root body :is(.tool-symbol,.terminal-tool-symbol,.domain-icon,.category-icon){background:color-mix(in srgb,var(--p-accent) 14%,transparent);color:var(--p-accent);border:1px solid color-mix(in srgb,var(--p-accent) 30%,transparent);font-weight:700}
+html:root body :is(.panel,.project,.terminal-tool-card) :is(.eyebrow,.kicker,.meta,.project-top span:first-child){color:var(--p-accent);filter:none}
+html:root body :is(.tag){background:var(--p-surface-2);border-color:var(--p-line);color:var(--p-muted)}
+html:root body .btn.primary,html:root body .ws-primary,html:root body .tool-run-form .btn{background:var(--p-accent);color:#fff;border:0}
+html:root body .navlinks a.active{background:color-mix(in srgb,var(--p-accent) 16%,transparent);color:var(--p-accent)}
+html:root body .brand-mark{background:none}
+html:root body .category-tab.active{background:color-mix(in srgb,var(--p-accent) 12%,var(--p-surface));box-shadow:inset 3px 0 0 var(--p-accent)}
+html:root .ws-tabs a[aria-current=page],html:root body[data-theme=light] .ws-tabs a[aria-current=page]{background:#0071e3;color:#fff}
+html:root body[data-theme=light] .ws-tabs{background:rgba(255,255,255,.92);border-top-color:#e3e3e8}
+html:root body[data-theme=light] .ws-tabs a{color:#6e6e73}
+html:root body[data-theme=light] .ws-tabs a[aria-current=page]{color:#fff}
+/* 3D: perspective tilt, scroll reveal, page transition */
+html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap){transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .25s ease,border-color .2s,box-shadow .25s;will-change:transform}
+html:root body .ws3d{opacity:0;transform:perspective(900px) rotateX(10deg) translateY(26px) scale(.98)}
+html:root body .ws3d.in{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:ws-out .28s ease both}
+::view-transition-new(root){animation:ws-in .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ws-out{to{opacity:0;transform:perspective(1200px) rotateY(-8deg) scale(.97)}}
+@keyframes ws-in{from{opacity:0;transform:perspective(1200px) rotateY(8deg) translateX(24px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){html:root body .ws3d{opacity:1;transform:none}::view-transition-old(root),::view-transition-new(root){animation:none}html:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap){transform:none!important}}
+html:root body .vesper-specs span{background:var(--p-surface-2)!important;color:var(--p-ink)!important;-webkit-text-fill-color:var(--p-ink)!important;border:1px solid var(--p-line)!important}
+html:root body #vesperStage{background:#06080f!important;border-radius:16px;border:1px solid var(--p-line)}
+html:root body :is(.footer,footer){background:var(--p-surface-2)!important;color:var(--p-muted)!important;border-top:1px solid var(--p-line)}
+html:root body :is(.footer,footer) a{color:var(--p-accent)!important}
+html:root body .vesper-hero .vesper-copy .vesper-specs span{background:var(--p-surface-2)!important;color:var(--p-ink)!important;-webkit-text-fill-color:var(--p-ink)!important;opacity:1!important}

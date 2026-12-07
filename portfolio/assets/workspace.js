@@ -22,11 +22,6 @@
     items.forEach(function(it){var a=document.createElement('a');a.href=it[0];if(it[0]===cur)a.setAttribute('aria-current','page');var i=document.createElement('i');i.setAttribute('aria-hidden','true');i.textContent=it[2];var s=document.createElement('span');s.textContent=it[1];a.appendChild(i);a.appendChild(s);nav.appendChild(a);});
     document.documentElement.appendChild(nav);document.body.classList.add('has-tabs');
   }
-  /* default to the calm light theme unless the visitor chose one */
-  try{
-    var saved=localStorage.getItem('mosta-theme');
-    if(saved!=='light'&&saved!=='dark'&&!document.body.dataset.theme&&document.body.classList.contains('portal')){document.body.dataset.theme='light';var sw=document.getElementById('themeSwitch');if(sw){sw.textContent='\u263C LIGHT';sw.setAttribute('aria-pressed','true');}}
-  }catch(e){}
   /* 3D tilt on pointer devices, reveal-on-scroll with depth */
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var sel='.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap';

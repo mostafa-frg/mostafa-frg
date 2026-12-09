@@ -94,6 +94,6 @@ test('all interior pages request versioned scene assets to avoid stale cached re
     assert.ok(!html.includes('assets/premium-scenes.js?' + version + '?v='), page + ' must not duplicate the JS cache version');
   }
   const home = read('index.html');
-  assert.ok(home.includes('assets/evolve.js'), 'homepage must keep its EVOLVE renderer');
+  assert.ok(home.includes('assets/mosta-3d.js'), 'homepage must keep its 3D hero renderer');
   assert.ok(!home.includes('assets/premium-scenes.js'), 'interior renderer must not replace the homepage renderer');
 });

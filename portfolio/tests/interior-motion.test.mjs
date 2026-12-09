@@ -13,7 +13,7 @@ test('interior motion system is delivered exactly once on every non-homepage rou
   const home=read('index.html');
   assert.ok(!home.includes('assets/interior-motion.css'),'homepage must not load interior motion CSS');
   assert.ok(!home.includes('assets/interior-motion.js'),'homepage must not load interior motion JS');
-  assert.ok(home.includes('assets/evolve.js'),'homepage EVOLVE entry remains intact');
+  assert.ok(home.includes('assets/mosta-3d.js'),'homepage hero entry (mosta-3d.js) remains intact');
 });
 test('motion runtime protects homepage and supports reduced motion and low-capability fallback',()=>{
   const js=read('assets/interior-motion.js');

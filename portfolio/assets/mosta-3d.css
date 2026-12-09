@@ -14,3 +14,7 @@ body.evolve-home.portal .top .navlinks a:hover,body.evolve-home.portal .top .the
 canvas[data-scene3d]{display:block;width:100%;height:100%;pointer-events:none}
 .scene3d-host{position:relative;isolation:isolate}
 .scene3d-host>canvas[data-scene3d]{position:absolute;inset:0;z-index:0}
+/* keep hero copy above the scene canvas and the decorative scan line */
+.scene3d-host>.wrap,.scene3d-host>.mosta-hero-copy{position:relative;z-index:2}
+html:root body .scene3d-host::before{z-index:1!important}
+@media(max-width:700px){.scene3d-host>canvas[data-scene3d]{opacity:.55}}

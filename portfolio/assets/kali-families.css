@@ -1,0 +1,28 @@
+/* Kali families: icon tiles, family headings and per-tool monogram logos (original artwork). */
+html:root{--kf-forensics:#4d8dff;--kf-hardening:#88cc14;--kf-reverse:#b07cff;--kf-recovery:#ff9f43;--kf-crypto:#ffd23f;--kf-reporting:#8fa3c7;--kf-assessment:#2dd4bf;--kf-databases:#ff6b9a;--kf-detection:#ff5d5d;}
+.k-ico{width:22px;height:22px;flex:none;color:currentColor}
+[data-catalog] .catalog-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+[data-catalog] .catalog-chip{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:12px;text-align:left;text-transform:none;letter-spacing:0;font-size:13px}
+[data-catalog] .catalog-chip b{font:700 12px var(--font-mono,ui-monospace,monospace);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent)}
+[data-catalog] .catalog-chip .k-ico{width:24px;height:24px}
+.catalog-group{gap:12px}.catalog-group .k-ico{width:26px;height:26px}.catalog-group b{font:600 11px var(--font-mono,ui-monospace,monospace);color:var(--p-muted);order:3}.catalog-group::after{order:2}
+.catalog-group.k-forensics{color:var(--kf-forensics)}.catalog-group.k-forensics span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-forensics{background:color-mix(in srgb,var(--kf-forensics) 18%,var(--p-surface));color:var(--kf-forensics);border:1px solid color-mix(in srgb,var(--kf-forensics) 45%,transparent)}
+.catalog-group.k-hardening{color:var(--kf-hardening)}.catalog-group.k-hardening span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-hardening{background:color-mix(in srgb,var(--kf-hardening) 18%,var(--p-surface));color:var(--kf-hardening);border:1px solid color-mix(in srgb,var(--kf-hardening) 45%,transparent)}
+.catalog-group.k-reverse{color:var(--kf-reverse)}.catalog-group.k-reverse span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-reverse{background:color-mix(in srgb,var(--kf-reverse) 18%,var(--p-surface));color:var(--kf-reverse);border:1px solid color-mix(in srgb,var(--kf-reverse) 45%,transparent)}
+.catalog-group.k-recovery{color:var(--kf-recovery)}.catalog-group.k-recovery span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-recovery{background:color-mix(in srgb,var(--kf-recovery) 18%,var(--p-surface));color:var(--kf-recovery);border:1px solid color-mix(in srgb,var(--kf-recovery) 45%,transparent)}
+.catalog-group.k-crypto{color:var(--kf-crypto)}.catalog-group.k-crypto span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-crypto{background:color-mix(in srgb,var(--kf-crypto) 18%,var(--p-surface));color:var(--kf-crypto);border:1px solid color-mix(in srgb,var(--kf-crypto) 45%,transparent)}
+.catalog-group.k-reporting{color:var(--kf-reporting)}.catalog-group.k-reporting span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-reporting{background:color-mix(in srgb,var(--kf-reporting) 18%,var(--p-surface));color:var(--kf-reporting);border:1px solid color-mix(in srgb,var(--kf-reporting) 45%,transparent)}
+.catalog-group.k-assessment{color:var(--kf-assessment)}.catalog-group.k-assessment span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-assessment{background:color-mix(in srgb,var(--kf-assessment) 18%,var(--p-surface));color:var(--kf-assessment);border:1px solid color-mix(in srgb,var(--kf-assessment) 45%,transparent)}
+.catalog-group.k-databases{color:var(--kf-databases)}.catalog-group.k-databases span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-databases{background:color-mix(in srgb,var(--kf-databases) 18%,var(--p-surface));color:var(--kf-databases);border:1px solid color-mix(in srgb,var(--kf-databases) 45%,transparent)}
+.catalog-group.k-detection{color:var(--kf-detection)}.catalog-group.k-detection span{color:var(--p-ink)}
+html:root .terminal-tool-symbol.k-detection{background:color-mix(in srgb,var(--kf-detection) 18%,var(--p-surface));color:var(--kf-detection);border:1px solid color-mix(in srgb,var(--kf-detection) 45%,transparent)}
+.terminal-tool-symbol.k-logo{font:800 14px var(--font-mono,ui-monospace,monospace);letter-spacing:.02em;width:42px;height:42px;border-radius:12px}
+@media(max-width:520px){[data-catalog] .catalog-chips{grid-template-columns:1fr 1fr}}

@@ -47,3 +47,8 @@ html:root body .lx-hidden{display:none!important}
 @keyframes px-fill{from{width:0}}
 @media(max-width:1120px){.px-grid{grid-template-columns:1fr 1fr;gap:10px}.px-card{padding:14px}.px-card h3{font-size:15px}.px-stats{width:100%}.px-stat{flex:1;min-width:0;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.px-card,.px-bar i{animation:none!important}}
+/* form controls inside panels and the auth card */
+html:root body :is(.panel,.auth-card,.dash-card,.tool-modal) :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:var(--p-surface-2);color:var(--p-ink);border:1px solid var(--p-line);border-radius:10px;font-family:var(--p-font)}
+html:root body :is(.panel,.auth-card,.dash-card,.tool-modal) :is(input,textarea,select):focus{outline:2px solid color-mix(in srgb,var(--p-accent) 60%,transparent);outline-offset:1px;border-color:var(--p-accent)}
+html:root body :is(.panel,.auth-card,.dash-card,.tool-modal) :is(input,textarea)::placeholder{color:var(--p-muted)}
+html:root body :is(.panel,.auth-card,.dash-card) :is(label,.hint){color:var(--p-muted)}

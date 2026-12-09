@@ -1325,6 +1325,90 @@ const TOOLS=[
     "group": "Networking",
     "mode": "browser",
     "description": "Convert an IPv4 or IPv6 address to its in-addr.arpa / ip6.arpa PTR name, or a PTR name back to the address."
+  },
+  {
+    "id": "kali-nmap-guide",
+    "name": "Nmap Install and Troubleshooting Guide",
+    "group": "Kali Linux",
+    "mode": "browser",
+    "description": "Kali Linux Nmap guide: how it works, install, requirements and common and rare errors with fixes."
+  },
+  {
+    "id": "kali-wireshark-guide",
+    "name": "Wireshark Install and Troubleshooting Guide",
+    "group": "Kali Linux",
+    "mode": "browser",
+    "description": "Kali Linux Wireshark guide: how capture works, install, group permissions and common and rare errors."
+  },
+  {
+    "id": "kali-tcpdump-guide",
+    "name": "tcpdump Install and Troubleshooting Guide",
+    "group": "Kali Linux",
+    "mode": "browser",
+    "description": "Kali Linux tcpdump guide: how capture filters work, install, permissions and common and rare errors."
+  },
+  {
+    "id": "kali-lynis-guide",
+    "name": "Lynis Audit Install and Troubleshooting Guide",
+    "group": "Kali Linux",
+    "mode": "browser",
+    "description": "Kali Linux Lynis guide: how the audit works, install, requirements and common and rare issues."
+  },
+  {
+    "id": "kali-apt-repair-guide",
+    "name": "Kali APT and Keyring Repair Guide",
+    "group": "Kali Linux",
+    "mode": "browser",
+    "description": "Fix Kali apt update failures: expired signing key, dpkg locks, interrupted dpkg, hash sum mismatch and unmet dependencies."
+  },
+  {
+    "id": "kali-python-env-guide",
+    "name": "Kali Python pip and pipx Guide",
+    "group": "Kali Linux",
+    "mode": "browser",
+    "description": "Explain the externally-managed-environment error on Kali and install Python tools with pipx or a virtual environment."
+  },
+  {
+    "id": "termux-repo-guide",
+    "name": "Termux Repository and Mirror Guide",
+    "group": "Termux",
+    "mode": "browser",
+    "description": "Fix pkg update failures in Termux: mirrors, unsigned repository, Unable to locate package, and broken upgrades."
+  },
+  {
+    "id": "termux-storage-guide",
+    "name": "Termux Shared Storage Guide",
+    "group": "Termux",
+    "mode": "browser",
+    "description": "Set up termux-setup-storage and fix missing ~/storage, permission denied and shared-storage limitations."
+  },
+  {
+    "id": "termux-ssh-guide",
+    "name": "Termux OpenSSH Server Guide",
+    "group": "Termux",
+    "mode": "browser",
+    "description": "Run sshd in Termux on port 8022: user name, password or keys, background kills, and connection errors."
+  },
+  {
+    "id": "termux-python-guide",
+    "name": "Termux Python and pip Guide",
+    "group": "Termux",
+    "mode": "browser",
+    "description": "Install Python in Termux and fix pip build failures, missing headers, Rust requirements and wheels."
+  },
+  {
+    "id": "termux-nmap-guide",
+    "name": "Termux Nmap Guide for Android",
+    "group": "Termux",
+    "mode": "browser",
+    "description": "Use Nmap in Termux without root: TCP connect scans, raw socket errors and Android limitations."
+  },
+  {
+    "id": "termux-api-guide",
+    "name": "Termux:API Setup Guide",
+    "group": "Termux",
+    "mode": "browser",
+    "description": "Set up the termux-api package and Termux:API app: matching sources, permissions and commands that hang."
   }
 ];
 

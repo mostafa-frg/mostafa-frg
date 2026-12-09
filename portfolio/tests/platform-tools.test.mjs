@@ -203,15 +203,15 @@ test('homepage search and quick-access deep links resolve to real tool workspace
   for(const id of deepLinks)assert.ok(tools.some(tool=>tool.id===id),'Homepage deep link resolves: '+id);
 });
 
-test('tool registry has unique IDs and ten declared workspaces', () => {
+test('tool registry has unique IDs and eleven declared workspaces', () => {
   const ids = tools.map(tool => tool.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(tools.length, 189);
+  assert.equal(tools.length, 201);
   assert.deepEqual(
     [...new Set(tools.map(tool => tool.cat))].sort(),
-    ['bash','cloud','database','developer','kali','linux','networking','security','soc','ubuntu'].sort(),
+    ['bash','cloud','database','developer','kali','linux','networking','security','soc','termux','ubuntu'].sort(),
   );
-  const expected={networking:40,security:45,soc:17,linux:26,ubuntu:12,kali:14,bash:13,developer:19,cloud:2,database:1};
+  const expected={networking:40,security:45,soc:17,linux:26,ubuntu:12,kali:20,termux:6,bash:13,developer:19,cloud:2,database:1};
   for(const [category,count] of Object.entries(expected))
     assert.equal(tools.filter(tool=>tool.cat===category).length,count,category+' tool count');
 });
@@ -382,12 +382,12 @@ test('query string builder safely encodes values and preserves duplicate keys', 
 
 
 test('every registered utility has a unique ID, description, category and executable handler', () => {
-  assert.equal(tools.length, 189);
+  assert.equal(tools.length, 201);
   for (const tool of tools) {
     assert.match(tool.id, /^[a-z0-9-]+$/);
     assert.ok(tool.name && tool.name.length >= 5, tool.id + ' has a useful name');
     assert.ok(tool.desc && tool.desc.length >= 35, tool.id + ' has a task description');
-    assert.ok(['networking','security','soc','linux','ubuntu','kali','bash','developer','cloud','database'].includes(tool.cat));
+    assert.ok(['networking','security','soc','linux','ubuntu','kali','termux','bash','developer','cloud','database'].includes(tool.cat));
     assert.equal(typeof tool.run, 'function', tool.id + ' has a run handler');
     const fieldNames = (tool.fields || []).map(field => field[0]);
     assert.equal(new Set(fieldNames).size, fieldNames.length, tool.id + ' has unique input names');
@@ -838,4 +838,21 @@ test('route summary, throughput, converters, command builders, TTL and ATT&CK lo
   assert.match(await r('attack-reference', { q: 'lateral' }), /T1021/);
   assert.match(await r('journalctl-builder', { unit: 'ssh.service', since: '1 hour ago', prio: 'err' }), /journalctl -u ssh\.service --since "1 hour ago" -p err --no-pager/);
   assert.throws(() => byId('journalctl-builder').run({ unit: 'a; rm', since: 'today', prio: 'all' }), /Unit/);
+});
+
+test('Kali and Termux guides expose every section with sources and a verify disclaimer', () => {
+  const wanted = ['kali-nmap-guide','kali-wireshark-guide','kali-tcpdump-guide','kali-lynis-guide','kali-apt-repair-guide','kali-python-env-guide','termux-repo-guide','termux-storage-guide','termux-ssh-guide','termux-python-guide','termux-nmap-guide','termux-api-guide'];
+  const guides = wanted.map(id => tools.find(t => t.id === id));
+  assert.ok(guides.every(Boolean), 'all twelve guides are registered');
+  assert.equal(guides.length, 12);
+  for (const g of guides) {
+    const all = g.run({ section: 'all' });
+    const text = typeof all === 'string' ? all : JSON.stringify(all);
+    for (const h of ['HOW IT WORKS', 'INSTALL', 'WHAT YOU NEED', 'COMMON ERRORS', 'LESS COMMON ERRORS', 'VERIFY IT WORKS', 'SOURCES'])
+      assert.ok(text.includes(h), g.id + ' has ' + h);
+    assert.match(text, /https:\/\//, g.id + ' cites sources');
+    assert.match(text, /confirm against the official pages/, g.id + ' has verification note');
+    assert.ok(String(g.run({ section: 'install' })).includes('INSTALL'));
+    assert.throws(() => g.run({ section: 'nope' }), /Section/);
+  }
 });

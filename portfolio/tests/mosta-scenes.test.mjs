@@ -8,7 +8,7 @@ const read = path => readFileSync(new URL(path, root), 'utf8');
 test('home page keeps its dedicated EVOLVE particle experience', () => {
   const html = read('index.html');
   assert.ok(html.includes('id="evolveCanvas"'));
-  assert.ok(html.includes('assets/evolve.js'));
+  assert.ok(html.includes('assets/mosta-3d.js'));
 });
 
 test('VESPER remains a standalone particle experience', () => {

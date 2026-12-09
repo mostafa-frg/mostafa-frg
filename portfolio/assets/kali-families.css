@@ -1,5 +1,5 @@
 /* Kali families: icon tiles, family headings and per-tool monogram logos (original artwork). */
-html:root{--kf-forensics:#4d8dff;--kf-hardening:#88cc14;--kf-reverse:#b07cff;--kf-recovery:#ff9f43;--kf-crypto:#ffd23f;--kf-reporting:#8fa3c7;--kf-assessment:#2dd4bf;--kf-databases:#ff6b9a;--kf-detection:#ff5d5d;}
+html:root{--kf-forensics:#4d9bff;--kf-hardening:#2dd4bf;--kf-reverse:#8b7cff;--kf-recovery:#38bdf8;--kf-crypto:#a78bfa;--kf-reporting:#8fa3c7;--kf-assessment:#22d3ee;--kf-databases:#6aa8ff;--kf-detection:#7dd3fc;}
 .k-ico{width:22px;height:22px;flex:none;color:currentColor}
 [data-catalog] .catalog-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 [data-catalog] .catalog-chip{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:12px;text-align:left;text-transform:none;letter-spacing:0;font-size:13px}

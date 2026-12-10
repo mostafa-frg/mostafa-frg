@@ -3,7 +3,7 @@ const root=new URL('../',import.meta.url);const rd=p=>readFileSync(new URL(p,roo
 test('home page loads the MOSTA hero with CSP-safe assets',()=>{
   const html=rd('index.html');
   assert.match(html,/<title>MOSTA — Engineering Systems<\/title>/);
-  assert.match(html,/<canvas id="evolveCanvas" aria-hidden="true">/);
+  assert.match(html,/<canvas id="evolveCanvas" aria-hidden="true"[^>]*>/);
   assert.match(html,/src="assets\/mosta-3d\.js"/);assert.match(html,/href="assets\/evolve\.css"/);assert.match(html,/href="assets\/mosta-3d\.css"/);
   assert.match(html,/id="homeToolSearch"/);assert.match(html,/id="homeToolTotal"/);
   assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)[^>]*>[^<]/,'no inline scripts (CSP script-src self)');

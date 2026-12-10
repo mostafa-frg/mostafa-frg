@@ -34,3 +34,6 @@ html:root:root body.portal .top,html:root body .ws-tabs{-webkit-backdrop-filter:
 html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){background:transparent!important;border-bottom:1px solid rgba(120,160,230,.14)}
 html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::before,html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::after{display:none!important}
 html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1 em{text-decoration:none!important;background:linear-gradient(95deg,#4d9bff,#22d3ee 70%,#8b7cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;color:transparent!important}
+/* WebGL ops-room background (ops-3d.js): one fixed canvas behind everything */
+#ops-bg{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none;background:#050912}
+html[data-bg3d="webgl"] body::before{opacity:.55}

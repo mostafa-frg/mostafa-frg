@@ -1,0 +1,7 @@
+{
+  "name": "mosta-ops-3d",
+  "private": true,
+  "description": "Build tool for portfolio/assets/ops-3d.js (Three.js scene bundle). Not deployed.",
+  "scripts": { "build": "esbuild ops-3d.src.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=../../portfolio/assets/ops-3d.js" },
+  "devDependencies": { "esbuild": "0.24.2", "three": "0.170.0" }
+}

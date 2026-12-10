@@ -3,6 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## RELEASED (2026-12-10, Claude Account 2; supersedes the frontend v3 CLAIM and HANDOFF below)
+Merged to main with the owner's per-PR approval; Actions status checked (live site not reachable from the sandbox): #76 mobile bottom tabs; #77 v4 palette and 3D motion; #79 launcher and learning paths (`assets/launcher.js`, `fast.css`, `thm.css`, `window.MOSTA_CATALOG` in platform.js); #81 twelve Kali/Termux guide tools (6 Kali, 6 Termux, new `termux` category, 189 -> 201 tools; tests, backend mirror and deploy-backend counts updated; `api-security.mjs` now allows the Termux group at the owner's request); #82 Kali family tiles, icons and per-tool monogram logos (`kali-families.css`, `kali-icons.svg`, original artwork).
+Not merged: #80 (form-control styling in `thm.css`), may conflict with the later 3D redesign (#83, #84) by another agent.
+Notes: the portfolio deploy for #81 failed once on a GitHub artifact error and was superseded by the successful run on #82. Guide content is reference text with source links; commands were not run on real Kali or Android systems. Count tests: `platform-tools.test.mjs` expects 201; each new tool id must appear quoted in a test file (closure guard).
+
 ## RELEASED (2026-12-07, Claude Account 1; supersedes everything below for platform.js/backend/tests)
 - Shipped `limits-conf-audit` (linux category): flags a bare `-` type with no item/value, unlimited/infinity/-1 on items that don't support it or alongside out-of-range nice/nonewprivs, and an informational note on the maxlogins/maxsyslogins uid=0 exemption. Ground truth: `limits.conf(5)` (man7.org), fetched directly this session. PR #74, merged (squash, `90d7aa7`) under the owner's standing per-session merge/deploy authorization; both deploy workflows green, main now 189 tools.
 - No claim held. Next (tools lane): more Phase 2 SOC/DFIR/Linux-hardening tools from `main` `90d7aa7`; claim here first.

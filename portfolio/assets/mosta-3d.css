@@ -16,5 +16,21 @@ canvas[data-scene3d]{display:block;width:100%;height:100%;pointer-events:none}
 .scene3d-host>canvas[data-scene3d]{position:absolute;inset:0;z-index:0}
 /* keep hero copy above the scene canvas and the decorative scan line */
 .scene3d-host>.wrap,.scene3d-host>.mosta-hero-copy{position:relative;z-index:2}
-html:root body .scene3d-host::before{z-index:1!important}
+html:root:root body .scene3d-host::before{z-index:1!important}
 @media(max-width:700px){.scene3d-host>canvas[data-scene3d]{opacity:.55}}
+/* ---- full-page 3D background: one fixed canvas behind every page ---- */
+html{background:#050912}
+#mosta-bg{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none}
+html:root:root body{background:transparent!important}
+html:root:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 80% 20%,rgba(34,211,238,.10),transparent 70%),radial-gradient(ellipse 60% 60% at 10% 85%,rgba(37,99,235,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 50% 100%,rgba(139,124,255,.10),transparent 70%)}
+/* glass surfaces so the background reads through */
+html:root:root body :is(.panel,.project,.terminal-tool-card,.domain-card,.directory-tool,.quick-link,.card,.cap,.px-card,.px-stat){background:rgba(8,14,30,.42)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);border-color:rgba(120,160,230,.2)!important}
+html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){background:linear-gradient(180deg,rgba(7,11,22,.55),rgba(7,11,22,.15))!important}
+html:root:root body .scene3d-host>canvas[data-scene3d]{display:none}
+html:root:root body.portal .top,html:root body .ws-tabs{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.portal .evolve-hero{background:transparent!important}
+@media(max-width:700px){#mosta-bg{opacity:.8}}
+/* hero bands become transparent so the page background shows; drop the old grid and the scan line */
+html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero){background:transparent!important;border-bottom:1px solid rgba(120,160,230,.14)}
+html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::before,html:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero)::after{display:none!important}
+html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1 em{text-decoration:none!important;background:linear-gradient(95deg,#4d9bff,#22d3ee 70%,#8b7cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;color:transparent!important}

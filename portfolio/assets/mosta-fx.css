@@ -34,3 +34,6 @@ html:root:root body :is(.panel,.auth-card,.dash-card,.tool-modal) :is(input,text
 html:root:root body :is(.panel,.auth-card,.dash-card,.tool-modal) :is(input,textarea,select):focus{outline:2px solid var(--p-accent);outline-offset:1px;box-shadow:0 0 22px rgba(34,211,238,.2)}
 @media(max-width:760px){.fx-hud{display:none}}
 @media(prefers-reduced-motion:reduce){html:root:root body *,html:root:root body *::before,html:root:root body *::after{animation:none!important}.fx-led{animation:none}}
+/* adaptive performance: if frames run slow the canvas shuts off and heavy effects are dropped */
+html.fx-off .fx-hud{display:none}
+html.fx-off:root:root body :is(.px-card,.px-stat,.hero-stat,.terminal-tool-card)::before,html.fx-off:root:root body :is(.terminal-tool-symbol,.px-ico,.cat-symbol,.symbol){animation:none}

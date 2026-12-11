@@ -1,0 +1,39 @@
+/* MOSTA FX: data-flow canvas, HUD readout, card spotlight and edge light, flowing gradients. Loads after mosta-3d.css. */
+@property --fx-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+#mosta-fx{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block;opacity:.95}
+.fx-hud{position:fixed;right:18px;bottom:14px;z-index:60;display:flex;gap:14px;align-items:center;padding:6px 12px;border:1px solid rgba(120,160,230,.22);border-radius:999px;background:rgba(6,10,22,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 10.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#8fb4e8;pointer-events:none}
+.fx-hud b{color:#d8ecff;font-weight:700}.fx-hud i{font-style:normal;color:#7f95bd}.fx-hud i[data-k=n]{color:#5eead4}.fx-hud i.off{color:#ff7a8a}
+.fx-led{width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:fx-led 1.8s ease-out infinite}
+@keyframes fx-led{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}100%{box-shadow:0 0 0 9px rgba(34,211,238,0)}}
+/* edge light and spotlight on glass cards (cards that already own ::before/::after only get the glow) */
+html:root:root body :is(.panel,.terminal-tool-card,.px-card,.px-stat,.hero-stat,.quick-link,.card,.cap,.tool-card){position:relative;transition:box-shadow .35s,border-color .35s,transform .35s}
+html:root:root body :is(.panel,.terminal-tool-card,.px-card,.px-stat,.hero-stat,.quick-link,.card,.cap,.tool-card)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--fx-x,50%) var(--fx-y,50%),rgba(77,155,255,.16),transparent 62%)}
+html:root:root body :is(.panel,.terminal-tool-card,.px-card,.px-stat,.hero-stat,.quick-link,.card,.cap,.tool-card).fx-hot::after{opacity:1}
+html:root:root body :is(.panel,.terminal-tool-card,.px-card,.px-stat,.hero-stat,.quick-link,.card,.cap,.tool-card,.project,.domain-card,.directory-tool).fx-hot{border-color:rgba(34,211,238,.55)!important;box-shadow:0 0 0 1px rgba(34,211,238,.25),0 18px 50px rgba(37,99,235,.28),0 0 34px rgba(34,211,238,.14)!important}
+/* rotating edge light on key tiles */
+html:root:root body :is(.px-card,.px-stat,.hero-stat,.terminal-tool-card)::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--fx-a),transparent 0 70%,rgba(34,211,238,.9) 85%,rgba(139,124,255,.9) 94%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.55;animation:fx-spin 7s linear infinite}
+@keyframes fx-spin{to{--fx-a:360deg}}
+/* icon tiles breathe */
+html:root:root body :is(.terminal-tool-symbol,.px-ico,.cat-symbol,.symbol){animation:fx-breathe 3.6s ease-in-out infinite}
+@keyframes fx-breathe{0%,100%{box-shadow:0 0 0 0 rgba(77,155,255,0)}50%{box-shadow:0 0 18px 1px rgba(77,155,255,.38)}}
+/* headings: flowing gradient and glow */
+html:root:root body :is(h1,h2) em{background-size:220% 100%;animation:fx-flow 6s ease-in-out infinite alternate}
+@keyframes fx-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+html:root:root body :is(.portal-kicker,.eyebrow,.px-eyebrow,.kicker){animation:fx-glow 3.2s ease-in-out infinite}
+@keyframes fx-glow{0%,100%{text-shadow:0 0 0 rgba(77,155,255,0)}50%{text-shadow:0 0 16px rgba(77,155,255,.65)}}
+/* rail: staggered entrance and moving light on the active item */
+html:root:root body .top .navlinks>*{animation:fx-rail .55s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes fx-rail{from{opacity:0;transform:translateX(-14px)}}
+html:root:root body .top .navlinks>*:nth-child(1){animation-delay:.04s}html:root:root body .top .navlinks>*:nth-child(2){animation-delay:.08s}html:root:root body .top .navlinks>*:nth-child(3){animation-delay:.12s}html:root:root body .top .navlinks>*:nth-child(4){animation-delay:.16s}html:root:root body .top .navlinks>*:nth-child(5){animation-delay:.2s}html:root:root body .top .navlinks>*:nth-child(6){animation-delay:.24s}html:root:root body .top .navlinks>*:nth-child(7){animation-delay:.28s}html:root:root body .top .navlinks>*:nth-child(8){animation-delay:.32s}html:root:root body .top .navlinks>*:nth-child(n+9){animation-delay:.36s}
+/* footer line travels */
+html:root:root body footer{position:relative}
+html:root:root body footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#22d3ee,#8b7cff,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:fx-run 5s linear infinite}
+@keyframes fx-run{from{background-position:-40% 0}to{background-position:140% 0}}
+/* forms (from PR #80) */
+html:root:root body :is(.panel,.auth-card,.dash-card,.tool-modal) :is(input,textarea,select){background:var(--p-surface-2);border:1px solid var(--p-line);color:var(--p-ink)}
+html:root:root body :is(.panel,.auth-card,.dash-card,.tool-modal) :is(input,textarea,select):focus{outline:2px solid var(--p-accent);outline-offset:1px;box-shadow:0 0 22px rgba(34,211,238,.2)}
+@media(max-width:760px){.fx-hud{display:none}}
+@media(prefers-reduced-motion:reduce){html:root:root body *,html:root:root body *::before,html:root:root body *::after{animation:none!important}.fx-led{animation:none}}
+/* adaptive performance: if frames run slow the canvas shuts off and heavy effects are dropped */
+html.fx-off .fx-hud{display:none}
+html.fx-off:root:root body :is(.px-card,.px-stat,.hero-stat,.terminal-tool-card)::before,html.fx-off:root:root body :is(.terminal-tool-symbol,.px-ico,.cat-symbol,.symbol){animation:none}

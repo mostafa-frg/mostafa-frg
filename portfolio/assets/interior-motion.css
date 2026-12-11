@@ -8,8 +8,8 @@ body[data-mosta-motion="security"]{--mosta-motion-accent:rgba(45,215,190,.16);--
 body[data-mosta-motion="vesper"]{--mosta-motion-accent:rgba(65,235,180,.17);--mosta-motion-accent-2:rgba(135,90,255,.14)}
 .mosta-cursor-aura{position:fixed;z-index:0;top:0;left:0;width:300px;height:300px;border-radius:50%;pointer-events:none;opacity:.22;background:radial-gradient(circle, var(--mosta-motion-accent),transparent 68%);filter:blur(12px);will-change:transform;transition:opacity .25s ease}
 .mosta-cursor-aura.mosta-cursor-hidden{opacity:0}
-body.mosta-motion-enabled.mosta-motion-ready{animation:mosta-page-enter .48s cubic-bezier(.2,.7,.2,1) both}
-@keyframes mosta-page-enter{from{opacity:.88;filter:blur(2px)}to{opacity:1;filter:blur(0)}}
+body.mosta-motion-enabled.mosta-motion-ready{animation:mosta-page-enter .48s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes mosta-page-enter{from{opacity:.88}to{opacity:1}}
 .mosta-motion-hero .mosta-hero-copy{animation:mosta-hero-arrive .85s cubic-bezier(.2,.75,.2,1) both}
 @keyframes mosta-hero-arrive{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 .mosta-motion-nav{animation:mosta-nav-arrive .6s .08s both}

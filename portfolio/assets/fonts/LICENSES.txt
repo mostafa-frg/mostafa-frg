@@ -1,3 +1,5 @@
 Fonts bundled in assets/fonts (Latin subsets):
 - Inter, SIL Open Font License 1.1, (c) The Inter Project Authors, https://github.com/rsms/inter
 - DejaVu Sans Mono, free Bitstream Vera / DejaVu licence, https://dejavu-fonts.github.io
+- Space Grotesk, SIL OFL 1.1, (c) The Space Grotesk Project Authors, https://github.com/floriankarsten/space-grotesk
+- JetBrains Mono, SIL OFL 1.1, (c) JetBrains s.r.o., https://github.com/JetBrains/JetBrainsMono

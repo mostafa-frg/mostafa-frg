@@ -206,3 +206,9 @@ html:root:root:root body .ops-hero .ops-stats .hero-stat{min-width:0!important;w
 }
 html:root:root:root body .ops-stats::before,html:root:root:root body .ops-stats::after{display:none!important;content:none!important}
 html:root:root:root body .ops-stats>.hero-stat{grid-column:auto!important;grid-row:auto!important}
+
+/* readability pass: calmer scene behind inner pages, tighter inner headlines */
+html:root:root body:not(.evolve-home) #ops-bg{opacity:.5}
+html:root:root body:not(.evolve-home)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,20,.78) 0%,rgba(5,9,20,.55) 45%,rgba(5,9,20,0) 80%)}
+html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1{font-size:clamp(30px,3.4vw,50px)!important;max-width:22ch!important}
+html:root:root body .ws-bar,html:root:root body .ws-rail{backdrop-filter:blur(18px) saturate(1.2)}

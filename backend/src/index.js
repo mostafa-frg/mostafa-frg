@@ -1,6 +1,7 @@
+import * as PL from "./prompts.js";
 // Cloudflare Workers WebCrypto supports PBKDF2 iteration counts up to 100,000.
 // Keep this ceiling aligned with the login hash-upgrade path; verify before raising it.
-const COOKIE="__Host-mosta_session",SESSION=604800,ITER=100000,LOGIN_PAIR_LIMIT=5,LOGIN_IP_LIMIT=20,BOOT_LIMIT=5,WINDOW=900,MAX_BODY=16384,MAX_SESSIONS=10;
+const COOKIE="__Host-mosta_session",SESSION=604800,ITER=100000,LOGIN_PAIR_LIMIT=5,LOGIN_IP_LIMIT=20,BOOT_LIMIT=5,WINDOW=900,MAX_BODY=16384,PBODY=65536,MAX_SESSIONS=10;
 class HttpError extends Error{constructor(status,message){super(message);this.status=status;}}
 const TOOLS=[
   {
@@ -1428,12 +1429,12 @@ async function tokenOK(given,expected){const x=unb64(await hash(String(given||""
 function cookie(req){for(const p of (req.headers.get("Cookie")||"").split(";")){const x=p.trim().split("=");if(x[0]===COOKIE)return x.slice(1).join("=");}return null;}
 const setCookie=v=>COOKIE+"="+v+"; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age="+SESSION,clearCookie=()=>COOKIE+"=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0";
 function sameOrigin(req){const sf=req.headers.get("Sec-Fetch-Site");if(sf&&sf!=="same-origin"&&sf!=="none")return false;try{return new URL(req.headers.get("Origin")||"").origin===new URL(req.url).origin;}catch{return false;}}
-async function body(req){
+async function body(req,max=MAX_BODY){
 const declared=req.headers.get("content-length");
-if(declared!==null){if(!/^\d+$/.test(declared))throw new HttpError(400,"Invalid Content-Length.");if(Number(declared)>MAX_BODY)throw new HttpError(413,"Request body too large.");}
+if(declared!==null){if(!/^\d+$/.test(declared))throw new HttpError(400,"Invalid Content-Length.");if(Number(declared)>max)throw new HttpError(413,"Request body too large.");}
 const reader=req.body?.getReader();if(!reader)throw new HttpError(400,"JSON body required.");
 const chunks=[];let size=0;
-try{while(true){const{done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_BODY){await reader.cancel();throw new HttpError(413,"Request body too large.");}chunks.push(value);}}
+try{while(true){const{done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw new HttpError(413,"Request body too large.");}chunks.push(value);}}
 finally{reader.releaseLock();}
 if(declared!==null&&Number(declared)!==size)throw new HttpError(400,"Content-Length mismatch.");
 const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
@@ -1466,8 +1467,26 @@ if(cred.iter<ITER){const upgraded=await passHash(pw);await env.DB.prepare("UPDAT
 await env.DB.prepare("DELETE FROM auth_attempts WHERE id=?").bind(reserve.id).run();await env.DB.prepare("DELETE FROM sessions WHERE expires_at<?").bind(now).run();
 const raw=await newSession(env,user.id,now);await audit(env,user.id,"auth.login");return json({ok:true,user:{id:user.id,username:user.username,role:user.role}},200,{"set-cookie":setCookie(raw)});}
 if(p==="/api/auth/logout"&&m==="POST"){if(!sameOrigin(req))return fail("Cross-origin request rejected.",403);const raw=cookie(req),user=await current(req,env);if(raw)await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await hash(raw)).run();if(user)await audit(env,user.id,"auth.logout");return json({ok:true},200,{"set-cookie":clearCookie()});}
+if(p==="/api/mcp")return PL.handleMcp(req,env,{json,audit});
+if(p==="/api/public/prompts"&&m==="GET"){const q=Object.fromEntries(u.searchParams);return json({prompts:await PL.searchPrompts(env,null,q),categories:await PL.categoriesWithCounts(env,null)},200,{"cache-control":"public, max-age=60"});}
+if(/^\/api\/public\/prompts\/[A-Za-z0-9_-]{1,40}$/.test(p)&&m==="GET"){return json({prompt:await PL.getPrompt(env,null,p.split("/")[4]).then(r=>PL.shapePrompt(r))},200,{"cache-control":"public, max-age=60"});}
 if(p==="/api/public/tools"&&m==="GET"){const publicModes=new Set(["browser","browser-file","external","command"]);return json({authenticated:false,role:"guest",tools:TOOLS.filter(t=>publicModes.has(t.mode)).map(({id,name,group,mode,description})=>({id,name,group,mode,description}))},200,{"cache-control":"public, max-age=300, stale-while-revalidate=600"});}
 const user=await current(req,env);if(!user)return fail("Authentication required.",401);if(m!=="GET"&&!sameOrigin(req))return fail("Cross-origin request rejected.",403);
+if(p.startsWith("/api/prompts")){const ps=p.split("/").slice(3);const A=(e,id,act,det)=>audit(e,id,act,det);
+if(ps.length===0&&m==="GET"){const q=Object.fromEntries(u.searchParams);return json({prompts:await PL.searchPrompts(env,user,q),categories:await PL.categoriesWithCounts(env,user),favorites:await PL.favoriteIds(env,user)});}
+if(ps.length===0&&m==="POST"){const d=await body(req,PBODY);return json({prompt:await PL.createPrompt(env,user,d,A)},201);}
+if(ps[0]==="import"&&m==="POST"){const d=await body(req,PBODY*8);return json(await PL.importPrompts(env,user,d,A));}
+if(ps[0]==="export"&&m==="GET"){return json(await PL.exportPrompts(env,user,Object.fromEntries(u.searchParams)));}
+if(ps[0]==="tokens"){if(ps.length===1&&m==="GET")return json({tokens:await PL.listTokens(env,user)});if(ps.length===1&&m==="POST"){const d=await body(req);return json(await PL.createToken(env,user,d,A),201);}if(ps.length===2&&m==="DELETE"){await PL.revokeToken(env,user,ps[1],A);return json({ok:true});}}
+if(ps[0]==="collections"){if(ps.length===1&&m==="GET")return json({collections:await PL.listCollections(env,user)});if(ps.length===1&&m==="POST"){const d=await body(req);return json({collection:await PL.createCollection(env,user,d)},201);}if(ps.length===2&&m==="DELETE"){await PL.deleteCollection(env,user,ps[1]);return json({ok:true});}if(ps.length===3&&(m==="PUT"||m==="DELETE"))return json(await PL.collectionItem(env,user,ps[1],ps[2],m==="PUT"));}
+if(/^[A-Za-z0-9_-]{1,40}$/.test(ps[0]||"")){const id=ps[0];
+if(ps.length===1&&m==="GET")return json({prompt:PL.shapePrompt(await PL.getPrompt(env,user,id))});
+if(ps.length===1&&m==="PUT"){const d=await body(req,PBODY);return json({prompt:await PL.updatePrompt(env,user,id,d,A)});}
+if(ps.length===1&&m==="DELETE"){await PL.deletePrompt(env,user,id,A);return json({ok:true});}
+if(ps[1]==="versions"&&m==="GET")return json({versions:await PL.listVersions(env,user,id)});
+if(ps[1]==="favorite"&&m==="POST")return json(await PL.toggleFavorite(env,user,id));
+if(ps[1]==="use"&&m==="POST"){const r=await PL.getPrompt(env,user,id);await PL.recordUse(env,r.id);return json({ok:true});}}
+return fail("Not found.",404);}
 if(p==="/api/auth/me"&&m==="GET")return json({user:{id:user.id,username:user.username,role:user.role}});
 if(p==="/api/auth/change-password"&&m==="POST"){const d=await body(req),cur=String(d.currentPassword||""),nw=String(d.newPassword||""),ipHash=await ipId(req,env),now=Math.floor(Date.now()/1000),key="__pw:"+user.id;
 const reserve=await reservePairAttempt(env,key,ipHash,now,LOGIN_PAIR_LIMIT);if(!reserve)return fail("Too many attempts. Try again in 15 minutes.",429,{"retry-after":"900"});
@@ -1504,7 +1523,7 @@ const SEC={"x-content-type-options":"nosniff","strict-transport-security":"max-a
 const API_CSP="default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; frame-src 'none'",STATIC_CSP="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://speed.cloudflare.com https://cloudflare-dns.com https://api.ipify.org https://api.macvendors.com https://crt.sh; upgrade-insecure-requests";
 const secure=(src,csp,ref)=>{const h=new Headers(src);for(const[k,v]of Object.entries(SEC))h.set(k,v);h.set("content-security-policy",csp);h.set("referrer-policy",ref);return h;};
 const redirect=(to,req)=>new Response(null,{status:302,headers:secure({location:new URL(to,req.url).href,"cache-control":"no-store"},STATIC_CSP,"strict-origin-when-cross-origin")});
-export default{async fetch(req,env){try{const u=new URL(req.url);if(u.pathname.startsWith("/api/")){let r;try{r=await api(req,env);}catch(e){if(e instanceof HttpError)r=json({error:e.message},e.status);else throw e;}return new Response(r.body,{status:r.status,headers:secure(r.headers,API_CSP,"no-referrer")});}
+export default{async fetch(req,env){try{const u=new URL(req.url);if(u.pathname.startsWith("/api/")){let r;try{r=await api(req,env);}catch(e){if(e instanceof HttpError||e instanceof PL.PromptError)r=json({error:e.message},e.status);else throw e;}return new Response(r.body,{status:r.status,headers:secure(r.headers,API_CSP,"no-referrer")});}
 const base=(u.pathname.replace(/\/+$/,"").replace(/\.html$/i,"")||"/").toLowerCase();
 if(base==="/dashboard"&&!await current(req,env))return redirect("/auth.html",req);if(base==="/auth"&&await current(req,env))return redirect("/dashboard.html",req);
 const asset=await env.ASSETS.fetch(req),headers=secure(asset.headers,STATIC_CSP,"strict-origin-when-cross-origin");if(u.pathname.endsWith(".html"))headers.set("cache-control","no-cache");return new Response(asset.body,{status:asset.status,statusText:asset.statusText,headers});}catch(e){console.error("unhandled",e&&e.message);return new Response(JSON.stringify({error:"Internal server error."}),{status:500,headers:secure({"content-type":"application/json; charset=utf-8","cache-control":"no-store"},API_CSP,"no-referrer")});}}};

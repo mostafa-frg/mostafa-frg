@@ -37,6 +37,9 @@ jobs:
         run: |
           set -euo pipefail
           node --check backend/src/index.js
+          node --check backend/src/prompts.js
+          node --check portfolio/assets/prompts.js
+          node --test backend/tests/prompts.test.mjs
           node --check portfolio/assets/auth.js
           node --check portfolio/assets/dashboard.js
           node --check portfolio/assets/account.js

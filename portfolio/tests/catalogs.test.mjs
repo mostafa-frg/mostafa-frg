@@ -38,3 +38,14 @@ test('catalogue pages load the styles and the filter script, and have no inline 
     assert.doesNotMatch(h,/\sstyle=/);assert.doesNotMatch(h,/<script(?![^>]*\bsrc=)[^>]*>[^<]/);}
   assert.match(rd('terminal-tools.html'),/assets\/terminal-tools\.css/);
 });
+
+test('prompts library page is CSP-safe and wired to the API', () => {
+  const html = readFileSync(new URL('../prompts.html', import.meta.url), 'utf8');
+  assert.ok(/<title>Prompts Library/.test(html));
+  assert.ok(html.includes('assets/prompts.js') && html.includes('assets/prompts.css'));
+  assert.ok(!/<script(?![^>]*\bsrc=)/i.test(html), 'no inline scripts');
+  assert.ok(!/\sstyle=/i.test(html), 'no inline styles');
+  const js = readFileSync(new URL('../assets/prompts.js', import.meta.url), 'utf8');
+  assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|eval\(/.test(js), 'prompt text is rendered as text only');
+  assert.ok(js.includes('/api/prompts') && js.includes('/api/public/prompts'));
+});

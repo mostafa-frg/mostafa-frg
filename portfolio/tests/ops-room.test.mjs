@@ -27,7 +27,8 @@ test('every page: ops.css is the last stylesheet, ops-3d loads before mosta-3d, 
   for(const f of pages){
     const h=rd(f);
     const links=[...h.matchAll(/<link rel="stylesheet" href="assets\/([a-z0-9-]+\.css)">/g)].map(m=>m[1]);
-    assert.equal(links[links.length-1],'ops.css',f+': ops.css must be last');
+    const tail=f==='index.html'?links.slice(-2):links.slice(-1);
+    assert.deepEqual(tail,f==='index.html'?['ops.css','home-bp.css']:['ops.css'],f+': ops.css must be last (index.html may add home-bp.css after it)');
     assert.ok(h.indexOf('assets/ops-3d.js')>-1&&h.indexOf('assets/ops-3d.js')<h.indexOf('assets/mosta-3d.js'),f+': ops-3d before mosta-3d');
     assert.doesNotMatch(h,/\sstyle=/,f+': inline style blocked by CSP');
     assert.doesNotMatch(h,/<script(?![^>]*\bsrc=)[^>]*>[^<]/,f+': inline script blocked by CSP');

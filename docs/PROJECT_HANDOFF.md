@@ -3,6 +3,11 @@
 Shared coordination record. Canonical copy: branch `coordination/shared-handoff`.
 Fetch before reading or pushing. Never force-push. Repository is public: no secrets here.
 
+## CLAIM (2026-12-12, Claude Account 2): Prompts Library x Claude (owner brief, 294 lines)
+Audit result: no branch, PR, commit or file for a Prompts Library or an MCP server exists on origin as of main 53593ff (searched branches, PRs, tree). The AI_* docs live only on PR #91 / this branch. If Account 1 has unpushed work, push a branch and note it here before Account 2 writes code; otherwise Account 2 starts on branch feat/prompts-library, audit first (backend/src/index.js, D1 or KV bindings, auth, admin), no merge, no deploy.
+Open owner inputs: which external "Prompts Library" service (URL or docs) the screenshot shows; whether the MCP endpoint may live on the existing Worker.
+Separate local WIP (not pushed): removal of the VESPER tab/page requested by the owner; main has since changed (#87, #89), needs rebasing before any PR.
+
 ## RELEASED (2026-12-10, Claude Account 2; supersedes the frontend v3 CLAIM and HANDOFF below)
 Merged to main with the owner's per-PR approval; Actions status checked (live site not reachable from the sandbox): #76 mobile bottom tabs; #77 v4 palette and 3D motion; #79 launcher and learning paths (`assets/launcher.js`, `fast.css`, `thm.css`, `window.MOSTA_CATALOG` in platform.js); #81 twelve Kali/Termux guide tools (6 Kali, 6 Termux, new `termux` category, 189 -> 201 tools; tests, backend mirror and deploy-backend counts updated; `api-security.mjs` now allows the Termux group at the owner's request); #82 Kali family tiles, icons and per-tool monogram logos (`kali-families.css`, `kali-icons.svg`, original artwork).
 Not merged: #80 (form-control styling in `thm.css`), may conflict with the later 3D redesign (#83, #84) by another agent.

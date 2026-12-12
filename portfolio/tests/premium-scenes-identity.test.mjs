@@ -32,8 +32,7 @@ const routes = {
   'contact.html': 'signal',
   'auth.html': 'lock',
   'dashboard.html': 'dashboard',
-  '404.html': 'portal',
-  'vesper.html': 'vesper'
+  '404.html': 'portal'
 };
 
 test('every interior tab has a unique semantic 3D sculpture', () => {

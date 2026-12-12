@@ -15,10 +15,9 @@ const defs={
 'contact.html':['signal','SIGNAL LINK','SUPPORT · COMMUNICATION'],
 'auth.html':['lock','IDENTITY GATE','SECURE ACCESS'],
 'dashboard.html':['dashboard','OPS CONSOLE','WORKSPACE TELEMETRY'],
-'404.html':['portal','ROUTE PORTAL','NAVIGATION SYSTEM'],
-'vesper.html':['vesper','VESPER / PARTICLE MOTION','A LIVING INTERFACE']};
+'404.html':['portal','ROUTE PORTAL','NAVIGATION SYSTEM']};
 const cfg=defs[page];if(!cfg)return;
-const directionMap={'tools.html':'interactive-webgl','systems.html':'cinematic','terminal-tools.html':'motion-design','kali.html':'immersive-landing','termux.html':'particle-systems','projects.html':'scroll-driven','about.html':'three-dimensional','security.html':'cinematic','contact.html':'motion-design','auth.html':'three-dimensional','dashboard.html':'interactive-webgl','404.html':'immersive-landing','vesper.html':'particle-systems'};
+const directionMap={'tools.html':'interactive-webgl','systems.html':'cinematic','terminal-tools.html':'motion-design','kali.html':'immersive-landing','termux.html':'particle-systems','projects.html':'scroll-driven','about.html':'three-dimensional','security.html':'cinematic','contact.html':'motion-design','auth.html':'three-dimensional','dashboard.html':'interactive-webgl','404.html':'immersive-landing'};
 const direction=directionMap[page]||'three-dimensional';
 /* Each route owns a deliberate visual signature: geometry stays unique, while palette,
    framing and motion are tuned to the subject instead of reusing one generic treatment. */
@@ -34,13 +33,11 @@ const sceneProfiles={
  'contact.html':{palette:8,scale:1.02,motion:1.04,spin:1.12},
  'auth.html':{palette:9,scale:1.00,motion:.72,spin:.68},
  'dashboard.html':{palette:10,scale:1.00,motion:.82,spin:.84},
- '404.html':{palette:11,scale:1.08,motion:1.04,spin:.98},
- 'vesper.html':{palette:12,scale:1.10,motion:1.12,spin:1.02}
+ '404.html':{palette:11,scale:1.08,motion:1.04,spin:.98}
 };
 const profile=sceneProfiles[page]||sceneProfiles['tools.html'];
 
-const host=page==='vesper.html'?document.querySelector('#vesperStage'):
-(['auth.html','dashboard.html'].includes(page)?document.querySelector(page==='auth.html'?'.auth-card':'.dash-head'):
+const host=(['auth.html','dashboard.html'].includes(page)?document.querySelector(page==='auth.html'?'.auth-card':'.dash-head'):
 document.querySelector('.portal-hero,.directory-hero,.hero'));
 if(!host||host.dataset.sceneReady)return;host.dataset.sceneReady='evolve';
 host.classList.add('mosta-scene-host','mosta-scene-page-hero','mosta-scene-'+page.replace('.html',''),'mosta-direction-'+direction);
@@ -130,13 +127,7 @@ if(type==='radar'){
  box(-.74,-.62,0,.16,.5,.16,1,20);box(.74,-.62,0,.16,.5,.16,1,20);
  const swirlN=Math.max(180,Math.round(900*DENSITY));
  for(let i=0;i<swirlN;i++){const t=(i+.5)/swirlN,a=i*2.399963,r=.60*Math.pow(t,.6),x=Math.cos(a)*r,y=-.08+Math.sin(a)*r*.85,z=.12*(1-t);add([x,y,z],[0,0,1],i%3)}
- }else if(type==='vesper'){
- const turns=3.4,steps=380,helixN=Math.max(120,Math.round(steps*DENSITY));
- const pathA=[],pathB=[];for(let i=0;i<=helixN;i++){const t=i/helixN,ang=turns*2*Math.PI*t,r=.34+.05*Math.sin(t*Math.PI);pathA.push([Math.cos(ang)*r,-.95+1.9*t,Math.sin(ang)*r]);pathB.push([Math.cos(ang+Math.PI)*r,-.95+1.9*t,Math.sin(ang+Math.PI)*r])}
- tube(pathA,.04,0,helixN,10);tube(pathB,.04,1,helixN,10);
- for(let i=0;i<=helixN;i+=Math.max(6,Math.round(helixN/22)))tube([pathA[i],pathB[i]],.016,2,24,6);
- ell(0,0,0,.95,1.05,.95,3,900);
- }else{torus(1,.15,0,'y',5200);torus(1,.09,1,'x',4200);torus(1,.05,2,'z',3200);ell(0,0,0,.22,.22,.22,3,1800)}
+  }else{torus(1,.15,0,'y',5200);torus(1,.09,1,'x',4200);torus(1,.05,2,'z',3200);ell(0,0,0,.22,.22,.22,3,1800)}
 }
 
 build();
@@ -211,11 +202,7 @@ build();
   /* Event-horizon rim glow and inward-converging lines along the archway. */
   for(let i=0;i<14;i++){const a=Math.PI*(i+.5)/14,x=Math.cos(a)*.74,y=-.28+Math.sin(a)*.95;line([x,y,0],[x*.18,y*.18-.05,.05],.006,i%3,48)}
   halo(0,-.06,.05,.82,.92,.30,1400,3);
- }else if(type==='vesper'){
-  /* two slow wide orbital rings framing the helix, plus a soft ambient field — no competing rings close to it */
-  torus(1.05,.012,1,'y',1400);torus(1.22,.008,2,'x',1200);
-  halo(0,0,0,1.15,1.15,.55,1600,3);
- }else{
+  }else{
   halo(0,0,0,1.2,1.2,.6,2000,3);
  }
  /* Animated depth ribbons: three independently moving orbital trails sit at front, middle,

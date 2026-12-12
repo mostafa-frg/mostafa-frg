@@ -1,0 +1,29 @@
+/* Home: blueprint direction. Loaded after ops.css on index.html only. */
+html:root:root:root body.evolve-home{background-color:#0a2540!important;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)!important;background-size:40px 40px!important;background-attachment:fixed!important;--ops-cyan:#7fb4e8;--ops-blue:#ffd166}
+html:root:root:root body.evolve-home #ops-bg{opacity:.22}
+html:root:root:root body.evolve-home::before{display:none}
+html:root:root:root body.evolve-home .ops-hero-grid{display:flex!important;flex-direction:column!important;gap:56px!important;align-items:stretch!important}
+html:root:root:root body.evolve-home .ops-hero-grid::before{display:none!important}
+html:root:root:root body.evolve-home .ops-hero h1{font-family:'Ops Display',sans-serif!important;font-size:clamp(40px,6.2vw,92px)!important;line-height:1.02!important;letter-spacing:-.03em!important;max-width:14ch}
+html:root:root:root body.evolve-home .ops-hero h1 em{background:none!important;-webkit-text-fill-color:#ffd166!important;color:#ffd166!important;animation:none!important;filter:none!important}
+html:root:root:root body.evolve-home .ops-status{border-radius:0;border-color:#7fb4e8;background:rgba(10,37,64,.85);color:#7fb4e8}
+html:root:root:root body.evolve-home .ops-btn{border-radius:0;border:1.5px solid #7fb4e8;background:rgba(10,37,64,.85)}
+html:root:root:root body.evolve-home .ops-btn.primary{background:#ffd166;border-color:#ffd166;color:#0a2540}
+html:root:root:root body.evolve-home .ops-stats .hero-stat{border-radius:0;border:1.5px solid #7fb4e8;background:rgba(10,37,64,.85)}
+html:root:root:root body.evolve-home .ops-console{width:100%;max-width:none;border-radius:0;border:1.5px solid #7fb4e8;background:rgba(10,37,64,.9);animation:none}
+html:root:root:root body.evolve-home .ops-console::before,html:root:root:root body.evolve-home .ops-console::after{display:none}
+html:root:root:root body.evolve-home .ops-flow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:22px;margin:0;list-style:none;position:relative}
+html:root:root:root body.evolve-home .ops-flow::before{display:none!important}
+html:root:root:root body.evolve-home .ops-step{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border:1.5px solid #7fb4e8;border-radius:0;background:rgba(10,37,64,.85)}
+html:root:root:root body.evolve-home .ops-step+.ops-step{margin-left:34px}
+html:root:root:root body.evolve-home .ops-step+.ops-step::before{content:"→";position:absolute;left:-30px;top:50%;transform:translateY(-50%);color:#7fb4e8;font-size:20px;display:block;width:auto;height:auto;background:none;border:0}
+html:root:root:root body.evolve-home .ops-step+.ops-step::after{content:"";position:absolute;left:-34px;top:calc(50% + 14px);width:34px;height:2px;background:linear-gradient(90deg,transparent,#ffd166,transparent);background-size:60% 100%;background-repeat:no-repeat;animation:bp-packet 2.4s linear infinite}
+html:root:root:root body.evolve-home .ops-step:nth-child(3)::after{animation-delay:.6s}
+html:root:root:root body.evolve-home .ops-step:nth-child(4)::after{animation-delay:1.2s}
+html:root:root:root body.evolve-home .ops-step .n{border-radius:0;background:none;border-color:#7fb4e8;color:#7fb4e8}
+html:root:root:root body.evolve-home .ops-step .ok{align-self:flex-end;position:absolute;top:14px;right:14px}
+@keyframes bp-packet{from{background-position:-60% 0}to{background-position:160% 0}}
+@media (max-width:900px){html:root:root:root body.evolve-home .ops-flow{grid-template-columns:1fr;gap:34px}html:root:root:root body.evolve-home .ops-step+.ops-step{margin-left:0}html:root:root:root body.evolve-home .ops-step+.ops-step::before{content:"↓";left:50%;top:-30px;transform:translateX(-50%)}html:root:root:root body.evolve-home .ops-step+.ops-step::after{display:none}}
+@media (prefers-reduced-motion:reduce){html:root:root:root body.evolve-home .ops-step::after{animation:none!important}}
+html:root:root:root body.evolve-home .ops-console{transform:none!important;rotate:none;perspective:none}
+html:root:root:root body.evolve-home .ops-stats .hero-stat{border-radius:0!important;background:rgba(10,37,64,.85)!important}

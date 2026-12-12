@@ -180,7 +180,7 @@ function start(canvas,name){
   if(!bg&&'IntersectionObserver'in window)new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;if(st.vis)run();}).observe(canvas);else run();
 }
 function injectBg(){
-  if(document.getElementById('mosta-bg')||document.body.hasAttribute('data-no-bg3d'))return;
+  if(document.getElementById('mosta-bg')||document.body.hasAttribute('data-no-bg3d')||document.documentElement.getAttribute('data-bg3d')==='webgl')return;
   const page=(location.pathname.split('/').pop()||'').replace(/\.html$/,''),c=document.createElement('canvas');
   c.id='mosta-bg';c.setAttribute('aria-hidden','true');c.dataset.scene3d=PAGE[page]||'field';c.dataset.bg='1';
   document.body.insertBefore(c,document.body.firstChild);
@@ -194,5 +194,6 @@ function init(){
     const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();start(c,name);}},{rootMargin:'200px'});o.observe(c);
   });
 }
+addEventListener('mosta:bg-fallback',init);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

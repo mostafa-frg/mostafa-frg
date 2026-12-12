@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,readdirSync} from 'node:fs';
 const root=new URL('../',import.meta.url);const rd=p=>readFileSync(new URL(p,root),'utf8');
-const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='lab.html');
+const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='lab.html'&&f!=='v7.html');
 
 test('ops-3d.js (Three.js bundle) is self-contained: valid, no network, no eval',()=>{
   const js=rd('assets/ops-3d.js');

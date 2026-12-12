@@ -11,20 +11,12 @@ test('home page keeps its dedicated EVOLVE particle experience', () => {
   assert.ok(html.includes('assets/mosta-3d.js'));
 });
 
-test('VESPER remains a standalone particle experience', () => {
-  const html = read('vesper.html');
-  assert.ok(html.includes('<title>VESPER — A Living Interface | MOSTA</title>'));
-  assert.ok(html.includes('id="vesperStage"'));
-  assert.ok(html.includes('assets/premium-scenes.js'));
-  assert.ok(html.includes('PARTICLE MOTION DESIGN'));
-});
-
 test('every interior route maps to a page-specific scene and a real host', () => {
   const js = read('assets/premium-scenes.js');
   const pages = [
     'tools.html','systems.html','terminal-tools.html','kali.html','termux.html',
     'projects.html','about.html','security.html','contact.html','auth.html',
-    'dashboard.html','404.html','vesper.html'
+    'dashboard.html','404.html'
   ];
   for (const page of pages) {
     assert.ok(js.includes("'"+page+"':["), 'missing page-specific scene: '+page);
@@ -32,7 +24,6 @@ test('every interior route maps to a page-specific scene and a real host', () =>
     assert.ok(html.includes('assets/premium-scenes.js'), page+' does not load the scene engine');
     assert.ok(html.includes('assets/premium-scenes.css'), page+' does not load scene styles');
   }
-  assert.ok(js.includes("document.querySelector('#vesperStage')"));
   assert.ok(js.includes("document.querySelector(page==='auth.html'?'.auth-card':'.dash-head')"));
   assert.ok(js.includes("document.querySelector('.portal-hero,.directory-hero,.hero')"));
   assert.ok(!js.includes("'lab.html':"), 'lab.html redirects and does not need its own scene');

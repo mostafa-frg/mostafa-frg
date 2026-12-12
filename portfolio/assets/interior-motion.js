@@ -3,7 +3,7 @@
 const path=String(location.pathname||'').replace(/\/+$/,'').split('/').pop()||'index.html';
 const route=path.endsWith('.html')?path:path+'.html';
 if(route==='index.html')return;
-const supported=new Set(['tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','about.html','security.html','contact.html','auth.html','dashboard.html','404.html','vesper.html']);
+const supported=new Set(['tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','about.html','security.html','contact.html','auth.html','dashboard.html','404.html']);
 if(!supported.has(route)||!document.body)return;
 const reducedQuery=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
 const reduced=!!(reducedQuery&&reducedQuery.matches);
@@ -12,7 +12,7 @@ body.dataset.mostaMotion=route.replace('.html','');
 body.classList.add('mosta-motion-enabled');
 const progress=document.createElement('div');
 progress.className='mosta-scroll-progress';progress.setAttribute('aria-hidden','true');body.prepend(progress);
-const hero=document.querySelector('.portal-hero,.directory-hero,.hero,#vesperStage,.auth-card,.dash-head');
+const hero=document.querySelector('.portal-hero,.directory-hero,.hero,.auth-card,.dash-head');
 if(hero)hero.classList.add('mosta-motion-hero');
 const heroCopy=hero&&hero.querySelector('.wrap, h1, .auth-title, .dash-title');
 if(heroCopy)heroCopy.classList.add('mosta-hero-copy');

@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 
 test('internal scene pages load both scene assets', () => {
-  const pages = ['tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','vesper.html','auth.html','dashboard.html','about.html','security.html','contact.html'];
+  const pages = ['tools.html','systems.html','terminal-tools.html','kali.html','termux.html','projects.html','auth.html','dashboard.html','about.html','security.html','contact.html'];
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /assets\/premium-scenes\.css/, page + ' must load scene CSS');

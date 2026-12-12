@@ -95,7 +95,7 @@ function terminal(){
 function field(){return {P:[],K:[],E:[],spin:0,osc:0,tilt:0,packets:0,scale:1};}
 const BUILD={sphere,shield,topology,gears,pipeline,terminal,field};
 /* page to background scene; the home hero already carries the sphere, so its background is the open field */
-const PAGE={'index':'field','':'field','404':'field','security':'shield','tools':'topology','contact':'topology','systems':'gears','kali':'terminal','termux':'terminal','terminal-tools':'terminal','projects':'pipeline','about':'sphere','vesper':'sphere','auth':'shield','dashboard':'topology','lab':'topology'};
+const PAGE={'index':'field','':'field','404':'field','security':'shield','tools':'topology','contact':'topology','systems':'gears','kali':'terminal','termux':'terminal','terminal-tools':'terminal','projects':'pipeline','about':'sphere','auth':'shield','dashboard':'topology','lab':'topology'};
 
 function rgb(hex,fb){const m=/^#?([0-9a-f]{6})$/i.exec((hex||'').trim());const v=m?parseInt(m[1],16):fb;return [v>>16&255,v>>8&255,v&255];}
 function sprite(c){const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),a='rgba('+c[0]+','+c[1]+','+c[2]+',';g.addColorStop(0,a+'1)');g.addColorStop(.22,a+'.5)');g.addColorStop(1,a+'0)');x.fillStyle=g;x.fillRect(0,0,64,64);return s;}

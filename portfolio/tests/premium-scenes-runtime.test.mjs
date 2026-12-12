@@ -7,7 +7,7 @@ const read = path => readFileSync(new URL(path, root), 'utf8');
 const pages = [
   'tools.html','systems.html','terminal-tools.html','kali.html','termux.html',
   'projects.html','about.html','security.html','contact.html','auth.html',
-  'dashboard.html','404.html','vesper.html'
+  'dashboard.html','404.html'
 ];
 
 test('every interior route declares a scene and an existing host contract', () => {
@@ -15,7 +15,6 @@ test('every interior route declares a scene and an existing host contract', () =
   for (const page of pages) {
     assert.ok(source.includes("'"+page+"':["), 'missing scene definition for '+page);
   }
-  assert.ok(source.includes("page==='vesper.html'?document.querySelector('#vesperStage')"));
   assert.ok(source.includes("document.querySelector(page==='auth.html'?'.auth-card':'.dash-head')"));
   assert.ok(source.includes("document.querySelector('.portal-hero,.directory-hero,.hero')"));
   assert.ok(source.includes("if(!host||host.dataset.sceneReady)return"));

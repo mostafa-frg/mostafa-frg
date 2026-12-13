@@ -1,3 +1,4 @@
+import { startHome } from './home-x.src.js';
 /* MOSTA ops room: a real WebGL (Three.js) background, one fixed canvas behind every page.
    The scene is a living automation pipeline: staged gates, nodes, curved links and packets that travel
    stage to stage. The camera flies through it with the page scroll and leans with the pointer.
@@ -274,5 +275,10 @@ function start() {
   return true;
 }
 
-const go = () => { try { start(); } catch (e) { root.removeAttribute('data-bg3d'); } };
+const go = () => {
+  // The home page has its own hero scene; skip the full-page background there so only one WebGL context runs.
+  const home = doc.getElementById('homeScene');
+  if (home) { try { startHome(home); } catch (e) { root.removeAttribute('data-home3d'); } return; }
+  try { start(); } catch (e) { root.removeAttribute('data-bg3d'); }
+};
 if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', go); else go();

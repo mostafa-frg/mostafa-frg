@@ -1,0 +1,28 @@
+/* Home: glowing 3D globe hero. Loaded after ops.css on index.html only. */
+html:root:root:root body.evolve-home{background:#050816!important;background-image:radial-gradient(900px 600px at 78% 8%,rgba(106,61,240,.28),transparent 60%),radial-gradient(700px 500px at 10% 40%,rgba(30,120,255,.14),transparent 60%)!important;background-attachment:fixed!important;--ops-cyan:#4fd1ff;--ops-blue:#7aa2ff}
+html:root:root:root body.evolve-home::before{display:none}
+html:root:root:root body.evolve-home .ops-hero{position:relative;overflow:hidden;min-height:min(94vh,860px)}
+html:root:root:root body.evolve-home .hx-scene{position:absolute;inset:0;z-index:0;pointer-events:none}
+html:root:root:root body.evolve-home .hx-scene canvas{display:block;width:100%;height:100%}
+html:root:root:root body.evolve-home .ops-hero-grid{position:relative;z-index:1;display:flex!important;flex-direction:column!important;gap:48px!important;align-items:stretch!important}
+html:root:root:root body.evolve-home .ops-hero-grid::before{display:none!important}
+html:root:root:root body.evolve-home .ops-copy{max-width:640px}
+html:root:root:root body.evolve-home .ops-hero h1{font-family:'Ops Display',sans-serif!important;font-size:clamp(42px,6.4vw,96px)!important;line-height:1.01!important;letter-spacing:-.035em!important;max-width:12ch}
+html:root:root:root body.evolve-home .ops-hero h1 em{background:linear-gradient(100deg,#4fd1ff,#9a6bff 70%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:none!important;filter:none!important}
+html:root:root:root body.evolve-home .ops-status, html:root:root:root body.evolve-home .ops-stats .hero-stat, html:root:root:root body.evolve-home .ops-console, html:root:root:root body.evolve-home .ops-step{background:rgba(12,18,44,.55)!important;border:1px solid rgba(130,160,255,.22)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px!important;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+html:root:root:root body.evolve-home .ops-btn{border-radius:12px;border:1px solid rgba(130,160,255,.35);background:rgba(12,18,44,.55);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+html:root:root:root body.evolve-home .ops-btn:hover{transform:translateY(-2px);border-color:#4fd1ff;box-shadow:0 0 28px rgba(79,209,255,.25)}
+html:root:root:root body.evolve-home .ops-btn.primary{background:linear-gradient(135deg,#1f7bff,#7a4dff);border-color:transparent;color:#fff}
+html:root:root:root body.evolve-home .ops-console{width:100%;max-width:none;animation:none;transform:none!important;perspective:none}
+html:root:root:root body.evolve-home .ops-console::before, html:root:root:root body.evolve-home .ops-console::after{display:none}
+html:root:root:root body.evolve-home .ops-flow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:20px;margin:0;list-style:none}
+html:root:root:root body.evolve-home .ops-flow::before{display:none!important}
+html:root:root:root body.evolve-home .ops-step{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px;box-shadow:none;transition:transform .2s ease,border-color .2s ease}
+html:root:root:root body.evolve-home .ops-step:hover{transform:translateY(-4px);border-color:rgba(79,209,255,.6)!important}
+html:root:root:root body.evolve-home .ops-step::before, html:root:root:root body.evolve-home .ops-step::after{display:none!important}
+html:root:root:root body.evolve-home .ops-step .ok{position:absolute;top:14px;right:14px}
+html:root:root:root body.evolve-home .hx-in{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+html:root:root:root body.evolve-home .hx-in.hx-show{opacity:1;transform:none}
+@media (max-width:900px){html:root:root:root body.evolve-home .ops-flow{grid-template-columns:repeat(2,minmax(0,1fr))}html:root:root:root body.evolve-home .ops-hero{min-height:0}html:root:root:root body.evolve-home .hx-scene{opacity:.55}}
+@media (max-width:520px){html:root:root:root body.evolve-home .ops-flow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html:root:root:root body.evolve-home .hx-in{opacity:1;transform:none;transition:none}html:root:root:root body.evolve-home .ops-btn,html:root:root:root body.evolve-home .ops-step{transition:none}}

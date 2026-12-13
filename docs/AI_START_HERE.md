@@ -8,3 +8,6 @@ Read this first, then `AI_STATUS.md`, `AI_TASKS.md` and `AI_WORKFLOW.md` (in tha
 - Hard rules: never merge or deploy without the owner's explicit approval for that PR ("ادمج #NN وانشر"); never push to `main`; never delete branches or the other account's work; no secrets anywhere in the repo (it is public); do not claim something works unless it was tested.
 - The repository is public. Nothing in these four files may contain tokens, cookies, passwords or private URLs.
 - Before touching anything, run the checklist in `AI_WORKFLOW.md` section 1.
+
+## Prompts Library
+Page `prompts.html`, MCP endpoint `/api/mcp`, docs in `docs/PROMPTS_LIBRARY.md`. Run `npm run test:prompts` in `backend/` after `test:security` on a fresh local DB.

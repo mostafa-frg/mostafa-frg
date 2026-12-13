@@ -1,0 +1,315 @@
+{
+ "format": "mosta-prompts/v1",
+ "prompts": [
+  {
+   "slug": "frontend-component-review",
+   "title": "Review a UI component for accessibility and performance",
+   "description": "Finds keyboard, focus, contrast and render-cost problems in one component.",
+   "content": "Review the {{framework}} component below.\nCheck, in this order: keyboard operation and focus order, accessible names and roles, colour contrast, reduced-motion handling, layout shift, and unnecessary re-renders.\nFor each problem give: the line, why it matters, and the smallest fix. Do not rewrite the whole component. If something is fine, say so in one line.\n\nComponent:\n{{code}}",
+   "category": "frontend",
+   "tags": [
+    "accessibility",
+    "performance",
+    "review"
+   ],
+   "language": "JavaScript",
+   "framework": "",
+   "task": "review",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "backend-endpoint-design",
+   "title": "Design a REST endpoint with validation and errors",
+   "description": "Turns a feature request into a small, safe endpoint spec.",
+   "content": "Design one HTTP endpoint for this need: {{need}}.\nReturn: method and path, request schema with limits, response schema, every error status with when it happens, authentication and authorisation rule, and rate-limit suggestion.\nReject unknown fields. State what must be validated on the server and never trusted from the client. Keep it under 40 lines.",
+   "category": "backend",
+   "tags": [
+    "api",
+    "validation"
+   ],
+   "language": "JavaScript",
+   "framework": "",
+   "task": "design",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "fullstack-feature-plan",
+   "title": "Plan a full-stack feature in small shippable steps",
+   "description": "Breaks a feature into database, API and UI steps with a test for each.",
+   "content": "I want to add: {{feature}}.\nExisting stack: {{stack}}.\nWrite a plan of at most 8 steps. Each step must be shippable alone and list: files likely to change, one automated test that proves it, and the rollback. Put database changes first and mark any step that needs my approval before it touches production data. Ask at most three questions, only if the answer changes the plan.",
+   "category": "fullstack",
+   "tags": [
+    "planning",
+    "testing"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "planning",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "uiux-heuristic-audit",
+   "title": "Run a heuristic UI/UX audit on a screen",
+   "description": "Structured audit using clear heuristics, ranked by user impact.",
+   "content": "Audit this screen: {{description}}.\nUse Nielsen's ten heuristics. List only real problems, ranked by how many users they affect. For each: what the user sees, what goes wrong, and a concrete change. Finish with the three changes that would help most. Do not praise; do not invent problems to fill the list.",
+   "category": "ui-ux",
+   "tags": [
+    "audit",
+    "usability"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "review",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "3d-web-scene-performance",
+   "title": "Make a Three.js scene fast on phones",
+   "description": "Checklist-driven pass to cut draw calls, memory and battery use.",
+   "content": "Here is my Three.js scene code:\n{{code}}\nFind what costs most on a mid-range phone. Check: draw calls, geometry and texture memory, pixel ratio cap, shadow and post-processing cost, animation running while the tab is hidden, and prefers-reduced-motion. Give the fixes ordered by saving per effort, with the expected effect of each. Add a safe fallback for devices without WebGL.",
+   "category": "3d-web",
+   "tags": [
+    "threejs",
+    "performance",
+    "webgl"
+   ],
+   "language": "JavaScript",
+   "framework": "Three.js",
+   "task": "optimisation",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "cyber-threat-model",
+   "title": "Threat-model a web feature you own",
+   "description": "Lists assets, entry points, abuse cases and mitigations for your own system.",
+   "content": "Threat-model this feature of a system I own and am authorised to assess: {{feature}}.\nList assets, trust boundaries, entry points, then abuse cases using STRIDE. For each risk give likelihood, impact and a defensive mitigation. Defence only: do not write exploit code. Mark which mitigations can be verified by an automated test.",
+   "category": "cybersecurity",
+   "tags": [
+    "threat-modeling",
+    "defence"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "security",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "network-troubleshoot-path",
+   "title": "Troubleshoot a network problem layer by layer",
+   "description": "A disciplined checklist from link to application.",
+   "content": "Symptom: {{symptom}}. Environment: {{environment}}.\nWork bottom-up: link, IP and routing, DNS, TCP or UDP reachability, TLS, then application. For each layer give one command to run, what a healthy result looks like, and what a bad result means. Stop at the first layer that fails and say what to do next. Do not suggest changes to production devices without telling me the risk first.",
+   "category": "networking",
+   "tags": [
+    "troubleshooting",
+    "dns",
+    "tcp"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "debugging",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "termux-setup-script",
+   "title": "Write a safe Termux setup script",
+   "description": "Idempotent script with checks and no destructive commands.",
+   "content": "Write a Termux setup script that installs: {{packages}}.\nRules: idempotent (safe to run twice), set -u, check each command exists before use, print what it does, no rm -rf, no curl piped to a shell, no sudo. Add a short comment on each block and a final verification step that prints versions.",
+   "category": "linux-termux",
+   "tags": [
+    "termux",
+    "bash",
+    "android"
+   ],
+   "language": "Bash",
+   "framework": "",
+   "task": "scripting",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "automation-cron-job",
+   "title": "Design a reliable scheduled automation",
+   "description": "Covers idempotency, failure alerts, locking and logs.",
+   "content": "I need to automate: {{task}} on this schedule: {{schedule}}.\nDesign it so a rerun is harmless. Cover: how it avoids running twice at once, what happens on partial failure, how I am told it failed, where logs go and how long they are kept, and what it must never do automatically. Give the final script or config.",
+   "category": "automation",
+   "tags": [
+    "scheduling",
+    "reliability"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "design",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "agent-spec-writer",
+   "title": "Write a clear spec for an AI agent task",
+   "description": "Gives an agent goals, limits, tools and a definition of done.",
+   "content": "Write a task brief for an AI agent. Goal: {{goal}}.\nInclude: context it needs, exact deliverable, tools it may use, actions that need my approval first, things it must not do, how it should report uncertainty, and a checklist that defines done. Keep it under one page and write instructions in plain imperative sentences.",
+   "category": "ai-agents",
+   "tags": [
+    "agents",
+    "spec"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "planning",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "claude-code-repo-onboarding",
+   "title": "Onboard Claude Code to a repository",
+   "description": "First-session prompt that makes Claude read before it changes.",
+   "content": "Before changing anything, read the repository's README, docs and CI config, then run git status and list branches and open PRs.\nReport back in under 15 lines: what the project is, how to run tests, what CI checks, which areas look fragile, and any work in progress by someone else.\nThen wait. Work on a new branch named {{branch}}, never on main, and do not merge or deploy without my explicit approval.",
+   "category": "claude-code",
+   "tags": [
+    "claude-code",
+    "onboarding"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "planning",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "mcp-server-checklist",
+   "title": "Review an MCP server before connecting it",
+   "description": "Security checklist for any third-party or in-house MCP server.",
+   "content": "I plan to connect this MCP server: {{server}}.\nReview it: who runs it, which tools it exposes and which can change data, how authentication works, whether tokens can be scoped and revoked, what leaves my machine, and whether tool output could carry prompt-injection text. Give a verdict of connect, connect read-only, or do not connect, with reasons.",
+   "category": "mcp-servers",
+   "tags": [
+    "mcp",
+    "security",
+    "review"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "review",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "cloudflare-worker-review",
+   "title": "Review a Cloudflare Worker for security and limits",
+   "description": "Checks bindings, secrets, CORS, caching and CPU limits.",
+   "content": "Review this Cloudflare Worker.\n{{code}}\nCheck: secrets come from bindings and never appear in code, every mutation checks origin and authentication on the server, D1 queries use bound parameters, error messages do not leak internals, cache headers on authenticated responses, request body size limits, and CPU time. List findings by severity with a minimal patch for each.",
+   "category": "cloudflare",
+   "tags": [
+    "workers",
+    "d1",
+    "security"
+   ],
+   "language": "JavaScript",
+   "framework": "Cloudflare Workers",
+   "task": "review",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "devops-ci-pipeline",
+   "title": "Improve a CI pipeline without breaking it",
+   "description": "Targets speed and safety with small, reversible changes.",
+   "content": "This is my CI workflow:\n{{workflow}}\nSuggest changes that make it faster or safer. Check caching, job parallelism, pinned action versions, least-privilege permissions, secrets exposure on pull requests from forks, and deploy gates. Give each change as a small diff, say how to verify it, and keep deployment behind a manual approval.",
+   "category": "devops",
+   "tags": [
+    "ci",
+    "github-actions"
+   ],
+   "language": "YAML",
+   "framework": "GitHub Actions",
+   "task": "optimisation",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "debug-root-cause",
+   "title": "Find the root cause of a bug",
+   "description": "Forces evidence before a fix.",
+   "content": "Bug: {{symptom}}.\nExpected: {{expected}}.\nEvidence so far: {{evidence}}.\nList three hypotheses, the cheapest check that would rule each in or out, and run them in that order. Do not propose a fix until one hypothesis is confirmed by evidence. When it is, explain the cause in two sentences, give the smallest fix, and add a test that fails without it.",
+   "category": "debugging",
+   "tags": [
+    "debugging",
+    "root-cause"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "debugging",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  },
+  {
+   "slug": "code-review-pr",
+   "title": "Review a pull request like a careful maintainer",
+   "description": "Correctness first, style last, with severity labels.",
+   "content": "Review this diff:\n{{diff}}\nReport by severity: blocking (bugs, security, data loss), should fix, nit. For each give file and line, the problem, and a suggested change. Check tests cover the new behaviour and that error paths are handled. Say what you could not verify from the diff alone. Do not comment on formatting a linter already enforces.",
+   "category": "code-review",
+   "tags": [
+    "review",
+    "pull-request"
+   ],
+   "language": "",
+   "framework": "",
+   "task": "review",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "author": "MOSTA"
+  }
+ ]
+}

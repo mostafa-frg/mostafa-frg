@@ -36,3 +36,6 @@ Commit them on the task's own branch. The other account must be able to continue
 - Claude account settings and local Claude Code configuration do not sync automatically. Both accounts use the same GitHub repository and these four files as the source of truth.
 - Shared MCP endpoint and Prompts Library: not configured yet (see blockers in `AI_STATUS.md`). When the owner provides them, record the location and the access method here, without credentials, and use the same prompt versions in both accounts. Search before creating a prompt so no duplicates are made.
 - An older copy of coordination notes lives on the branch `coordination/shared-handoff` (`docs/PROJECT_HANDOFF.md`). Keep it for history; these files are the current record.
+
+## 6. Prompts Library (shared)
+Both accounts use the same library through the MCP server (`docs/PROMPTS_LIBRARY.md`). Each account creates its own token in the admin screen and keeps it in an environment variable. Never share or commit tokens. Write tokens only propose prompts; an admin publishes them.

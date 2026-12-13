@@ -17,3 +17,6 @@ One line per task. Status: `open`, `claimed` (name the account and branch), `blo
 | Official Kali and tool logos | blocked | owner | none | Only if the owner sends the files. |
 | Shared Prompts Library integration | blocked | owner | none | No endpoint or config in the repo. |
 | Tools lane: more Phase 2 SOC, DFIR and Linux hardening tools | open | none | none | Claim first. Count tests expect 201; each new tool id must appear quoted in a test file. |
+| Prompts Library (page, API, MCP, tests) | in review | account A | draft PR from `feat/prompts-library` | Needs owner review. Do not merge or deploy without approval. |
+| Identify the external Prompts Library service | blocked | owner | none | Needs URL or docs; no sync is claimed meanwhile. |
+| Import starter prompts on production | blocked | owner | none | Admin button; production data change needs approval. |

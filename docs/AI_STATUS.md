@@ -34,3 +34,6 @@ Update this file at the end of every task. Newest entry first. Record only what 
 5. #80: close or keep.
 
 **Next recommended task:** none until blocker 1 is answered. If the owner asks only to lighten the site, the exact next task is to measure per-page weight and propose removing `ops-3d.js` from the pages that do not need it, as a PR, without deleting the other account's `mosta-fx` files.
+
+## Prompts Library (2026-12-13, branch `feat/prompts-library`, draft PR, not merged)
+Built by account A: page `prompts.html`, API in the Worker, MCP server at `/api/mcp`, migration 0007. Details: `docs/PROMPTS_LIBRARY.md`. Local results: backend security 120/120, prompts 105/105, front end 272/272. The migration touches production only after the owner approves a merge and deploy. Starter prompts are imported by the admin button, never automatically. The external "Prompts Library" provider is unidentified; only import/export exists. This branch contains the same four handoff files as #91; if #91 merges first, expect a trivial conflict in these files.

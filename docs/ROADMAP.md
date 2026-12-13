@@ -171,6 +171,3 @@ Owner asked for a radical change: an automation and cybersecurity "ops room", da
 - **Home:** new hero with a console (`.ops-console`). Its four sample runs use values checked against Python (62 usable hosts for 192.168.10.0/26, broadcast 192.168.10.63; sha256 of "mosta" starts c08f9376b2c87463; chmod 750 is rwxr-x---; base64 of MOSTA is TU9TVEE=) and are labelled SAMPLE. Inline `style=` attributes are blocked by the CSP: use classes.
 - **Tested:** frontend suite 265 passed (new `ops-room.test.mjs`: bundle has no network or eval, fallback contract, ops.css last on every page, no inline style or script, sample values). 13 pages at 390 and 768 and the home and section pages at 1440 in headless Chromium with software WebGL: no horizontal overflow, no JS errors, about 22 fps with no GPU. `auth.html` redirects to the platform origin, so it was not rendered locally.
 - **Not verified:** frame rate on a real phone or GPU, the live site, backend suite (CI only). Tool library content could not load locally (no API), so the tools page was seen empty.
-
-## Prompts Library (2026-12-13, branch feat/prompts-library)
-Implemented and tested locally; waiting for owner review. See `docs/PROMPTS_LIBRARY.md`.

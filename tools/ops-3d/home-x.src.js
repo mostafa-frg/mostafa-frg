@@ -12,15 +12,16 @@ function glowTexture() {
 }
 export function startHome(host) {
   const small = innerWidth < 700;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phones and reduced-motion users get a still frame (redrawn on scroll). No continuous loop, so no lag or battery drain.
+  const reduce = small || matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
   try { renderer = new WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1 : 2));
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement; canvas.setAttribute('aria-hidden', 'true'); host.appendChild(canvas);
   const scene = new Scene(), cam = new PerspectiveCamera(42, 1, .1, 60); cam.position.set(0, 0, 11);
   const g = new Group(); scene.add(g);
-  const N = small ? 380 : 780, R = 2.5, tex = glowTexture();
+  const N = small ? 220 : 780, R = 2.5, tex = glowTexture();
   const pos = [], col = [], a = new Color(0x4fd1ff), b = new Color(0x9a6bff), tmp = new Color();
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < N; i++) {
@@ -30,7 +31,7 @@ export function startHome(host) {
   }
   const pg = new BufferGeometry(); pg.setAttribute('position', new Float32BufferAttribute(pos, 3)); pg.setAttribute('color', new Float32BufferAttribute(col, 3));
   g.add(new Points(pg, new PointsMaterial({ size: small ? .16 : .13, map: tex, vertexColors: true, transparent: true, depthWrite: false, blending: AdditiveBlending })));
-  const seg = [], lim = small ? 700 : 1500, d2 = (R * .32) ** 2;
+  const seg = [], lim = small ? 260 : 1500, d2 = (R * .32) ** 2;
   for (let i = 0; i < N && seg.length / 6 < lim; i++) for (let j = i + 1; j < N && seg.length / 6 < lim; j++) {
     const dx = pos[i * 3] - pos[j * 3], dy = pos[i * 3 + 1] - pos[j * 3 + 1], dz = pos[i * 3 + 2] - pos[j * 3 + 2];
     if (dx * dx + dy * dy + dz * dz < d2) seg.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], pos[j * 3], pos[j * 3 + 1], pos[j * 3 + 2]);
@@ -65,7 +66,8 @@ export function startHome(host) {
   function loop(n) { S.raf = 0; if (!S.vis) return; frame((n - S.t0) / 1000); S.raf = requestAnimationFrame(loop); }
   const run = () => { if (reduce || S.raf || !S.vis) return; S.raf = requestAnimationFrame(loop); };
   addEventListener('pointermove', e => { S.tx = e.clientX / innerWidth * 2 - 1; S.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  addEventListener('scroll', () => { S.st = Math.min(1, scrollY / Math.max(1, innerHeight * 1.2)); if (reduce) frame(2); }, { passive: true });
+  let pend = 0;
+  addEventListener('scroll', () => { S.st = Math.min(1, scrollY / Math.max(1, innerHeight * 1.2)); if (reduce && !pend) { pend = requestAnimationFrame(() => { pend = 0; S.sc = S.st; frame(2); }); } }, { passive: true });
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (reduce) frame(2); }, 120); });
   // render only while the hero is visible and the tab is shown
   new IntersectionObserver(es => { S.vis = es[0].isIntersecting && !doc.hidden; if (S.vis) run(); }).observe(host);

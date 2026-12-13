@@ -171,3 +171,18 @@ Owner asked for a radical change: an automation and cybersecurity "ops room", da
 - **Home:** new hero with a console (`.ops-console`). Its four sample runs use values checked against Python (62 usable hosts for 192.168.10.0/26, broadcast 192.168.10.63; sha256 of "mosta" starts c08f9376b2c87463; chmod 750 is rwxr-x---; base64 of MOSTA is TU9TVEE=) and are labelled SAMPLE. Inline `style=` attributes are blocked by the CSP: use classes.
 - **Tested:** frontend suite 265 passed (new `ops-room.test.mjs`: bundle has no network or eval, fallback contract, ops.css last on every page, no inline style or script, sample values). 13 pages at 390 and 768 and the home and section pages at 1440 in headless Chromium with software WebGL: no horizontal overflow, no JS errors, about 22 fps with no GPU. `auth.html` redirects to the platform origin, so it was not rendered locally.
 - **Not verified:** frame rate on a real phone or GPU, the live site, backend suite (CI only). Tool library content could not load locally (no API), so the tools page was seen empty.
+
+## Handoff from account A (2026-12-13): read this before continuing
+Standing rules from the owner: never work on main; never merge or deploy without an explicit "ادمج #NN وانشر" (a plain "كمل" is not approval); no secrets in the public repo; do not claim untested things work; do not delete other branches or work; check `git status`, branches and open PRs first; owner prefers Arabic replies, short.
+
+What happened today (all squash-merged to main):
+- #86, #87 (ops room: WebGL pipeline background), #89 (blueprint home) earlier.
+- #94 Prompts Library + MCP, then **reverted by #95 at the owner's request**. It was built on a misunderstanding: the owner wanted the external app (shown in a reel from textura.eu) connected to Claude itself, not a library inside MOSTA. #93 (other account's version of the same feature) was closed unmerged; branch `feat/prompts-library` still exists, untouched. D1 tables from migration 0007 remain in production, empty and unused.
+- #96 **home page**: glowing 3D node globe hero (`#homeScene`), glass cards, scroll reveal. Files: `portfolio/assets/home-x.css`, `home-x.js`, scene source `tools/ops-3d/home-x.src.js` (imported by `ops-3d.src.js`; on the home page the full-page `#ops-bg` is skipped so only one WebGL context runs). Rebuild: `cd tools/ops-3d && npm run build`, commit the generated `portfolio/assets/ops-3d.js`. `home-bp.css` was deleted. Other pages still use the ops-room background.
+- Follow-up PR `feat/home-mobile-lite`: phones get a still globe (no animation loop), fewer nodes, no backdrop blur, and the sample console and stats are hidden to reduce clutter and lag. Owner has not yet seen the home on a PC.
+
+Open items: owner's design opinion on the new home (he rejected four earlier directions); extending the style to other pages only if he likes it; PR #91 (handoff docs, conflicts with his earlier #54 which removed them); #90 (v7 preview, draft); #80 (superseded). Vesper page was removed by the owner in #92.
+
+External "Prompts Library" = GetLayers AI (getlayers.ai). Its MCP is only on the Full Stack plan (paid) and, per its own page, generates images/video/3D rather than serving prompt text. Its terms forbid automated bulk copying of prompts, so do not scrape it. The owner wants everything free: use the free layers by manual copy. An original free prompt pack was delivered in chat ("MOSTA 3D website prompts.md").
+
+Not verified by account A: the live site (sandbox cannot reach workers.dev), real-phone performance.

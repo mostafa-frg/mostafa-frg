@@ -53,3 +53,9 @@ Not identified: no URL, documentation or screenshot was provided. Nothing is cla
 
 ## Not verified
 Production behaviour; a real Claude Code CLI session (SDK client only); performance on a real phone; the CI run of this branch until it finishes.
+
+## Claude Code Skill (optional)
+`portfolio/claude/mosta-prompts/SKILL.md` tells Claude when and how to use the MCP tools. Copy the folder to `.claude/skills/` or `~/.claude/skills/`. It needs the MCP server above; it does not replace it. Skill text taken from PR #93 (other account), adapted to this implementation.
+
+## Relation to PR #93
+#93 was a parallel implementation of the same feature. By owner decision (2026-12-13) this implementation is the single one; #93 was closed without merging and its branch kept. Its SQL starter-prompt migration was not carried over, so no production rows are written by a migration; the admin imports `assets/prompts-seed.json` by hand.

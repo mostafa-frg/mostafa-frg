@@ -150,6 +150,7 @@ jobs:
           fi
           node -e "const h=JSON.parse(require('fs').readFileSync('/tmp/mosta-health.json','utf8')); if(h.ok!==true || h.database!=='ok' || h.security!=='ok') process.exit(1)"
           npm run test:security
+          npm run test:prompts
 
   deploy:
     needs: [validate, security-tests]

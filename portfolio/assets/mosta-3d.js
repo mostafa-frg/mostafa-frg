@@ -180,7 +180,7 @@ function start(canvas,name){
   if(!bg&&'IntersectionObserver'in window)new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;if(st.vis)run();}).observe(canvas);else run();
 }
 function injectBg(){
-  if(document.getElementById('mosta-bg')||document.body.hasAttribute('data-no-bg3d')||document.documentElement.getAttribute('data-bg3d')==='webgl')return;
+  if(document.getElementById('mosta-bg')||document.getElementById('homeScene')||document.body.hasAttribute('data-no-bg3d')||document.documentElement.getAttribute('data-bg3d')==='webgl')return;
   const page=(location.pathname.split('/').pop()||'').replace(/\.html$/,''),c=document.createElement('canvas');
   c.id='mosta-bg';c.setAttribute('aria-hidden','true');c.dataset.scene3d=PAGE[page]||'field';c.dataset.bg='1';
   document.body.insertBefore(c,document.body.firstChild);
@@ -188,7 +188,7 @@ function injectBg(){
 function init(){
   injectBg();
   document.querySelectorAll('canvas[data-scene3d],#evolveCanvas').forEach(c=>{
-    if(c.dataset.ready)return;c.dataset.ready='1';
+    if(c.dataset.ready||(c.id==='evolveCanvas'&&document.getElementById('homeScene')))return;c.dataset.ready='1';
     const name=c.dataset.scene3d||'sphere';
     if(c.dataset.bg==='1'||!('IntersectionObserver'in window)){start(c,name);return;}
     const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();start(c,name);}},{rootMargin:'200px'});o.observe(c);

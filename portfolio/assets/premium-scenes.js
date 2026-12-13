@@ -1,6 +1,8 @@
 /* MOSTA — EVOLVE-grade, page-specific particle sculptures.
    Shared rendering language with the homepage; independent deterministic geometry per route. */
 (()=>{'use strict';
+// One WebGL scene per page: the ops-3d background owns rendering, so these hero scenes stay off when it is loaded.
+if(document.querySelector('script[src*="ops-3d.js"]'))return;
 function resolvePagePath(pathname){const route=String(pathname||'').replace(/\/+$/,'').split('/').pop();return !route?'index.html':route.endsWith('.html')?route:route+'.html'}
 const page=resolvePagePath(location.pathname);if(page==='index.html')return;
 const defs={

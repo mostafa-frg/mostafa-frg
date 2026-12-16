@@ -212,3 +212,18 @@ html:root:root body:not(.evolve-home) #ops-bg{opacity:.5}
 html:root:root body:not(.evolve-home)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,20,.78) 0%,rgba(5,9,20,.55) 45%,rgba(5,9,20,0) 80%)}
 html:root:root body :is(.hero,.directory-hero,.portal-hero,.terminal-hero,.vesper-hero,.platform-hero):not(.evolve-hero) h1{font-size:clamp(30px,3.4vw,50px)!important;max-width:22ch!important}
 html:root:root body .ws-bar,html:root:root body .ws-rail{backdrop-filter:blur(18px) saturate(1.2)}
+
+/* tools page: search-first compact header */
+html:root:root body .portal-hero.tools-compact{padding:clamp(18px,2.4vw,30px) 0 clamp(14px,1.8vw,22px)!important}
+html:root:root body .tools-compact .portal-kicker,html:root:root body .tools-compact .hero-stat:nth-child(2){display:none!important}
+html:root:root body .tools-compact h1{font-size:clamp(26px,3vw,38px)!important;margin:0 0 6px!important;max-width:none}
+html:root:root body .tools-compact .portal-lead{margin:0 0 14px!important;font-size:14px!important}
+html:root:root body .tools-compact .hero-row{align-items:flex-end;gap:16px}
+html:root:root body .tools-compact .hero-stat{padding:8px 14px!important}
+html:root:root body .tools-compact .hero-stat strong{font-size:22px!important}
+html:root:root body .tools-compact .portal-search{max-width:none}
+html:root:root body .tools-compact .hero-row{display:flex!important;flex-direction:row!important;justify-content:space-between;text-align:left;margin:0 0 12px}
+html:root:root body .tools-compact .hero-row>div:first-child{text-align:left}
+html:root:root body .tools-compact .hero-stats{margin:0!important;flex:none}
+html:root:root body .tools-compact .portal-lead{margin:0!important}
+html:root:root body #directorySubhead{display:none!important}
